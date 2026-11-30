@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "paper": {
+    "id": "2611.26587v2",
+    "title": "High-Accuracy Neural-Network Quantum States via Randomized Real-Time Dynamics",
+    "authors": "John M. Martyn, Rod Rofougaran, Samuel Stein, Di Luo",
+    "published": "2026-11-19T18:45:45Z",
+    "updated": "2026-11-23T02:56:24Z"
+  },
+  "source_url": "https://arxiv.org/html/2611.26587v2",
+  "source_sha256": "7d7cce19d91565403ef0dd3787397c0ff0d79b813e34e12611e05d0f3ddec4f7",
+  "extraction_model": "ChatGPT (automated source extraction; paper-associated data release)",
+  "results": [
+    {
+      "benchmark_id": null,
+      "system_description": "Mixed-field ferromagnetic Ising chain of 12 spin-1/2 sites with periodic boundaries: H = -sum_i sigma^z_i sigma^z_(i+1) - 1.25 sum_i sigma^x_i - 0.15 sum_i sigma^z_i, with i+12 identified with i and each nearest-neighbor bond counted once. Pauli operators with eigenvalues +/-1; J=1 sets the energy unit; no constant offset. Full spin Hilbert space (no fixed Sz or spin-inversion sector); the RBM is invariant under lattice translations (momentum zero). Energy and variance are totals.",
+      "method": "Translation-symmetric restricted Boltzmann machine",
+      "variant": "RBMSymm alpha=2, 27 complex parameters; final saved VMC checkpoint 2999; separate 4194304-sample evaluation",
+      "method_class": "rbm",
+      "method_type": "nqs",
+      "energy_type": "variational",
+      "reported_here": true,
+      "energy": "-18.45259938786221",
+      "energy_token": "-18.45259938786221",
+      "normalization": "total",
+      "unit": "J",
+      "uncertainty": "5.724088021857695e-6",
+      "uncertainty_type": "standard_error",
+      "variance": "0.00011679807632492104",
+      "source_location": "Paper Eq. (10), Experiments, Figs. 1 and 2(a), and Supplementary Material Details of Numerical Experiments; associated release https://github.com/rr637/DynamicalAveragingNQS/blob/80722555127bb8cef3d759d99836a9e0d932050f/Results/MixedIsing_L12_hx1.25_hz0.15_RBMSymm_alpha2_0914_1641/VMC_log_resampled_ExactFalse_ns4194304_sel20.json; Energy.iters=2999 (array index 19), Energy.Mean.real[19], Energy.Sigma[19], Energy.Variance[19].",
+      "eligibility_evidence": "Original ground-state RBM from the paper-linked data release. The released resampling metadata and resample_observables.py load each saved parameter set and evaluate vs.expect(H) with fresh MetropolisLocal samples, without parameter updates, energy clipping, time evolution or observable corrections. This row selects the terminal saved checkpoint only; it is a separately evaluated fixed neural state, not an optimization-trace mean. NetKet Sigma denotes the Monte Carlo standard error of the mean.",
+      "parameter_count": 27,
+      "notes": "Unmatched because the current registry has no 12-site mixed-field instance with hx=1.25 and hz=0.15; do not match to a pure transverse-field Ising instance. Decimal strings retain the release precision. The mean imaginary component -4.1791591835012333e-7 is consistent with zero compared with Sigma; the Hermitian energy is its real component. Evaluation: 4194304 samples, 4096 chains, 32 discarded sweeps per chain, sweep_size=12; R_hat=1.0006202840635217. Parameter count is complex parameters, as stated by the paper. Data commit 80722555127bb8cef3d759d99836a9e0d932050f; energy file SHA-256 b2bd45b2dce517e5827cc6478db4dec91da3f4f4cf3a35092e82b69f38857d44; metadata file Results/MixedIsing_L12_hx1.25_hz0.15_RBMSymm_alpha2_0914_1641/VMC_metadata_resampled_ExactFalse_ns4194304_sel20.json, SHA-256 7b94ee21b53655b151e34026ca07339bdd4c04c182aa74d4e0286903642209cf. Paper-associated release is primary evidence under CONTRIBUTING.md; source-token validation used the exact retrieved release JSON. Exact reference printed in the released notebook is -18.452612689696554 J total; independently reproduced by diagonalizing Eq. (10). This estimate is above it by 2.32383469352783 standard errors, passing the three-error lower-bound consistency rule. No normalization, unit or spin-convention conversion applied."
+    }
+  ],
+  "issues": [
+    "Needs curator definition of the mixed-field Ising instance before publication.",
+    "Only the independently resampled terminal saved checkpoint is proposed. Intermediate optimization checkpoints, raw training estimates, time-evolved states and dynamical-averaging corrections are not proposed. The release has no separately tabulated final fixed-state energy/error pair for the paper’s 2D ViT or XXZ examples."
+  ]
+}
