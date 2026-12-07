@@ -28066,6 +28066,144 @@
     "wiki": "molecules"
   },
   {
+    "id": "mol-hf-r-1p733-bohr-s0",
+    "name": "Atoms and molecules",
+    "family": "Atoms and molecules",
+    "part": "HF",
+    "category": "continuum-electrons",
+    "sites": 10,
+    "per": "system",
+    "group": "HF",
+    "geometry": "3D electrons, N = 10, in free space; nuclei (bohr): H (0, 0, 0); F (0, 0, 1.733)",
+    "hamiltonian": "H = sum_i (-1/2 nabla_i^2 - sum_A Z_A/|r_i - R_A|) + sum_{i<j} 1/|r_i - r_j| + sum_{A<B} Z_A Z_B/|R_A - R_B|; nuclei fixed (Born-Oppenheimer), all electrons, nonrelativistic; Hartree atomic units",
+    "sector": "N↑ = 5, N↓ = 5 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "HF, R = 1.733 bohr.",
+    "hamiltonian_latex": "H=\\sum_i\\Big(-\\tfrac12\\nabla_i^2-\\sum_A\\frac{Z_A}{|\\mathbf r_i-\\mathbf R_A|}\\Big)+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\sum_{A<B}\\frac{Z_AZ_B}{|\\mathbf R_A-\\mathbf R_B|}",
+    "instance_label": "HF · R = 1.733 bohr · charge 0 · N↑ = 5, N↓ = 5",
+    "lattice_size": "10 electrons, 2 nuclei (HF)",
+    "boundary_conditions": "Free space (open)",
+    "parameters_latex": "N_\\uparrow=5,\\qquad N_\\downarrow=5",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 5,
+          "down": 5
+        }
+      ],
+      "space": {
+        "type": "free"
+      },
+      "external": {
+        "type": "fixed nuclei",
+        "coordinate_units": "bohr",
+        "geometry": "R = 1.733 bohr",
+        "nuclei": [
+          {
+            "Z": 1,
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "Z": 9,
+            "position": [
+              0,
+              0,
+              1.733
+            ]
+          }
+        ],
+        "charge": 0
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "system",
+      "preset": "molecule",
+      "name": "HF"
+    },
+    "wiki": "molecules"
+  },
+  {
+    "id": "mol-h3-d3h-r-1p9711-bohr-s1",
+    "name": "Atoms and molecules",
+    "family": "Atoms and molecules",
+    "part": "H₃",
+    "category": "continuum-electrons",
+    "sites": 3,
+    "per": "system",
+    "group": "H₃",
+    "geometry": "3D electrons, N = 3, in free space; nuclei (bohr): H (0, 0, 0); H (1.9711, 0, 0); H (0.98555, 1.707023, 0)",
+    "hamiltonian": "H = sum_i (-1/2 nabla_i^2 - sum_A Z_A/|r_i - R_A|) + sum_{i<j} 1/|r_i - r_j| + sum_{A<B} Z_A Z_B/|R_A - R_B|; nuclei fixed (Born-Oppenheimer), all electrons, nonrelativistic; Hartree atomic units",
+    "sector": "N↑ = 2, N↓ = 1 (partially polarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "H₃, D3h, R = 1.9711 bohr.",
+    "hamiltonian_latex": "H=\\sum_i\\Big(-\\tfrac12\\nabla_i^2-\\sum_A\\frac{Z_A}{|\\mathbf r_i-\\mathbf R_A|}\\Big)+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\sum_{A<B}\\frac{Z_AZ_B}{|\\mathbf R_A-\\mathbf R_B|}",
+    "instance_label": "H₃ · D3h, R = 1.9711 bohr · charge 0 · N↑ = 2, N↓ = 1",
+    "lattice_size": "3 electrons, 3 nuclei (H3)",
+    "boundary_conditions": "Free space (open)",
+    "parameters_latex": "N_\\uparrow=2,\\qquad N_\\downarrow=1",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 2,
+          "down": 1
+        }
+      ],
+      "space": {
+        "type": "free"
+      },
+      "external": {
+        "type": "fixed nuclei",
+        "coordinate_units": "bohr",
+        "geometry": "D3h, R = 1.9711 bohr",
+        "nuclei": [
+          {
+            "Z": 1,
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "Z": 1,
+            "position": [
+              1.9711,
+              0,
+              0
+            ]
+          },
+          {
+            "Z": 1,
+            "position": [
+              0.98555,
+              1.707023,
+              0
+            ]
+          }
+        ],
+        "charge": 0
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "system",
+      "preset": "molecule",
+      "name": "H₃"
+    },
+    "wiki": "molecules"
+  },
+  {
     "id": "solid-hydrogen-bcc-rs-1p31-2x2x2-conventional-cells-gamma",
     "name": "Solids",
     "family": "Solids",
