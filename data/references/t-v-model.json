@@ -2,6 +2,56 @@
   "schema_version": 1,
   "references": [
     {
+      "benchmark_id": "tv-square-4x4-pbc-v0p01-n5",
+      "method": "Exact diagonalization",
+      "kind": "exact",
+      "energy_token": "-11.980026283471341",
+      "normalization": "total",
+      "unit": "t",
+      "source": "Varbench data release (arXiv:2302.04919), file tV/square_16_P_5_0.01.md, row Exact diagonalization (commit 390a21e)",
+      "notes": "Total energy in units of t, periodic boundaries. Computed with NetKet (methods script scripts/tV/square_16_P_5_0.01/ed_netket.sh)."
+    },
+    {
+      "benchmark_id": "tv-square-4x4-pbc-v0p1-n5",
+      "method": "Exact diagonalization",
+      "kind": "exact",
+      "energy_token": "-11.802611098111115",
+      "normalization": "total",
+      "unit": "t",
+      "source": "Varbench data release (arXiv:2302.04919), file tV/square_16_P_5_0.1.md, row Exact diagonalization (commit 390a21e)",
+      "notes": "Total energy in units of t, periodic boundaries. Computed with NetKet (methods script scripts/tV/square_16_P_5_0.1/ed_netket.sh). The DMRG row of the same file, -11.802611098109091, agrees to 2e-12."
+    },
+    {
+      "benchmark_id": "tv-square-4x4-pbc-v1-n5",
+      "method": "Exact diagonalization",
+      "kind": "exact",
+      "energy_token": "-10.240650492312078",
+      "normalization": "total",
+      "unit": "t",
+      "source": "Varbench data release (arXiv:2302.04919), file tV/square_16_P_5_1.md, row Exact diagonalization (commit 390a21e)",
+      "notes": "Total energy in units of t, periodic boundaries. Computed with NetKet (methods script scripts/tV/square_16_P_5_1/ed_netket.sh). The DMRG row of the same file, -10.240650492312072, agrees to 1e-14."
+    },
+    {
+      "benchmark_id": "tv-square-4x4-pbc-v10-n5",
+      "method": "Exact diagonalization",
+      "kind": "exact",
+      "energy_token": "-4.052055274410362",
+      "normalization": "total",
+      "unit": "t",
+      "source": "Varbench data release (arXiv:2302.04919), file tV/square_16_P_5_10.md, row Exact diagonalization (commit 390a21e)",
+      "notes": "Total energy in units of t, periodic boundaries. Computed with NetKet (methods script scripts/tV/square_16_P_5_10/ed_netket.sh). The DMRG row of the same file, -4.052055274410367, agrees to 1e-14."
+    },
+    {
+      "benchmark_id": "tv-square-6x6-pbc-v0p01-n13",
+      "method": "Exact diagonalization",
+      "kind": "exact",
+      "energy_token": "-27.933405318364226",
+      "normalization": "total",
+      "unit": "t",
+      "source": "Varbench data release (arXiv:2302.04919), file tV/square_36_P_13_0.01.md, row Exact diagonalization (commit 390a21e)",
+      "notes": "Total energy in units of t, periodic boundaries. Computed with lattice-symmetries (methods script scripts/tV/square_36_P_13_0.01/ed_lattice_symmetries.sh)."
+    },
+    {
       "benchmark_id": "tv-square-6x6-pbc-v0p1-n13",
       "method": "Exact diagonalization",
       "kind": "exact",
@@ -10,6 +60,26 @@
       "unit": "t",
       "source": "Varbench data release (arXiv:2302.04919), file tV/square_36_P_13_0.1.md, row Exact diagonalization (commit 390a21e)",
       "notes": "Total energy in units of t, periodic boundaries."
+    },
+    {
+      "benchmark_id": "tv-square-6x6-pbc-v1-n13",
+      "method": "Exact diagonalization",
+      "kind": "exact",
+      "energy_token": "-22.07737235783086",
+      "normalization": "total",
+      "unit": "t",
+      "source": "Varbench data release (arXiv:2302.04919), file tV/square_36_P_13_1.md, row Exact diagonalization (commit 390a21e)",
+      "notes": "Total energy in units of t, periodic boundaries. Computed with lattice-symmetries (methods script scripts/tV/square_36_P_13_1/ed_lattice_symmetries.sh). The DMRG row of the same file (bond dimension 4096), -22.076147854622903, lies above it, as a variational energy should."
+    },
+    {
+      "benchmark_id": "tv-square-6x6-pbc-v10-n13",
+      "method": "Exact diagonalization",
+      "kind": "exact",
+      "energy_token": "-7.928026240978371",
+      "normalization": "total",
+      "unit": "t",
+      "source": "Varbench data release (arXiv:2302.04919), file tV/square_36_P_13_10.md, row Exact diagonalization (commit 390a21e)",
+      "notes": "Total energy in units of t, periodic boundaries. Computed with lattice-symmetries (methods script scripts/tV/square_36_P_13_10/ed_lattice_symmetries.sh). The DMRG row of the same file (bond dimension 4096), -7.924461196776301, lies above it, as a variational energy should."
     },
     {
       "benchmark_id": "tv-square-6x6-pbc-v1-n9",
