@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "paper": {
+    "id": "2612.17286v1",
+    "title": "Sampling Pauli-Propagated Operators with Neural Quantum States: Real-Time Correlations and Excitation Spectra of 2D Quantum Magnets",
+    "authors": "Arnab Bachhar; Tushar Kumar Jain; Raghav G. Jha; Alexander F. Kemper; Nicholas J. Mayhall",
+    "published": "2026-12-10T18:47:06Z",
+    "updated": "2026-12-10T18:47:06Z"
+  },
+  "source_url": "https://arxiv.org/html/2612.17286v1",
+  "source_sha256": "342233f7eb11ccb672b052d2eedc4bf1c6ac81dd9ffe40a8605ff5f98adf1f71",
+  "extraction_model": "ChatGPT manual tool-assisted extraction (automated; no paid model API)",
+  "results": [
+    {
+      "benchmark_id": "heisenberg-square-8x8-pbc-sz0",
+      "system_description": "64 spin-1/2 sites on an 8 by 8 square torus, periodic in both directions; nearest-neighbor antiferromagnetic exchange, each bond once, no constant shift. Source Eq. (2): H = sum_<ij> (X_i X_j + Y_i Y_j + Z_i Z_j) = 4 sum_<ij> S_i dot S_j, with J_ij = 1 and Pauli X,Y,Z. Total Sz = 0; translation-invariant k = 0 state. Printed energy per site in the source Pauli convention; benchmark uses S = sigma/2.",
+      "method": "PP-NQS ground-state RBM",
+      "variant": "Complex translation-shared RBM, alpha=8, Marshall sign; no point-group projection; spin-penalty training, independently checked final state",
+      "method_class": "rbm",
+      "method_type": "nqs",
+      "energy_type": "variational",
+      "reported_here": true,
+      "energy": "-2.68959",
+      "energy_token": "-2.68959(26)",
+      "normalization": "per_site",
+      "unit": "J",
+      "uncertainty": "0.00026",
+      "uncertainty_type": "unspecified",
+      "variance": null,
+      "source_location": "Appendix E.2, Setup (absolute energy); Appendix E.4, 8x8 independent-check paragraph; Eq. (2) and Appendix A.1 for Hamiltonian, sector and ansatz.",
+      "eligibility_evidence": "Appendix E.2 reports the authors' own fixed ground-state RBM energy before dynamical evolution. Appendix E.4 identifies the final 8x8 alpha=8 state at +0.16% above QMC as an independent energy check, with <S^2>=0.058. The neural amplitude is explicitly represented; the Marshall sign is a closed-form prior, not an exact-diagonalization sign. Pauli propagation evolves operators for spectroscopy and is not the source of this ground-state energy.",
+      "parameter_count": 512,
+      "notes": "Convention factor 0.25 follows exactly from source Eq. (2), H_Pauli = 4 H_spin. Preserve -2.68959(26) and its 0.00026 printed uncertainty; the converted value is -0.6723975 +/- 0.000065 per site before display rounding. Parentheses are retained with uncertainty_type unspecified because the meaning of this particular error bar is not explicitly defined. The 512 independent parameters are the complex translation-shared couplings as counted in Appendix E.2; no conversion to a real-parameter count is assumed. The spin penalty is used for training only; the reported energy is of Eq. (2). The comparison to the registered QMC reference -0.673487(4) is above the reference, so the below-exact-energy consistency exclusion is not triggered. No variance for this specific state is printed alongside this energy.",
+      "convention_factor": "0.25"
+    }
+  ],
+  "issues": [
+    "Only the original absolute ground-state energy in Appendix E.2 is entered. Table 1 contains optimization-trace averages and is excluded. Other independent ground-state checks print relative errors rather than absolute energies; excitation energies, prior-work comparisons, and digitized spectral values are excluded."
+  ]
+}
