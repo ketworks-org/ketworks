@@ -4179,6 +4179,63 @@
     "parameters_latex": "t=1,\\qquad U/t=8,\\qquad t^{\\prime}=0"
   },
   {
+    "id": "hubbard-rectangular-16x8-pbc-u8-tp-0p2-n112-sz0",
+    "name": "t–t′ Hubbard",
+    "family": "t–t′ Hubbard",
+    "part": "Square",
+    "category": "lattice-fermions",
+    "sites": 128,
+    "geometry": "16 by 8 rectangular lattice; periodic in both directions; nearest-neighbor hopping t and next-nearest-neighbor (diagonal) hopping t'",
+    "hamiltonian": "H = -t sum_<ij>,s (c†_is c_js + h.c.) - t' sum_<<ij>>,s (c†_is c_js + h.c.) + U sum_i n_iup n_idown; t = 1; t' = -0.2; U = 8; no chemical-potential term or constant shift",
+    "sector": "Nup = 56; Ndown = 56; 112 electrons (1/8 hole doping); ground-state variational calculation",
+    "unit": "t",
+    "description": "Interacting fermions on a square lattice with nearest- and next-nearest-neighbor hopping.",
+    "hamiltonian_latex": "H=-t\\!\\sum_{\\langle i,j\\rangle,\\sigma}\\!\\left(c^\\dagger_{i\\sigma}c_{j\\sigma}+\\mathrm{h.c.}\\right)-t'\\!\\sum_{\\langle\\!\\langle i,j\\rangle\\!\\rangle,\\sigma}\\!\\left(c^\\dagger_{i\\sigma}c_{j\\sigma}+\\mathrm{h.c.}\\right)+U\\sum_i n_{i\\uparrow}n_{i\\downarrow}",
+    "instance_label": "16 × 8 · U/t = 8 · t′/t = −0.2 · periodic · N↑ = N↓ = 56",
+    "lattice_size": "16 × 8 · 128 sites",
+    "boundary_conditions": "Periodic in both directions",
+    "parameters_latex": "t=1,\\qquad t'/t=-0.2,\\qquad U/t=8",
+    "wiki": "t-tprime-hubbard"
+  },
+  {
+    "id": "hubbard-rectangular-24x8-pbc-u8-tp-0p2-n168-sz0",
+    "name": "t–t′ Hubbard",
+    "family": "t–t′ Hubbard",
+    "part": "Square",
+    "category": "lattice-fermions",
+    "sites": 192,
+    "geometry": "24 by 8 rectangular lattice; periodic in both directions; nearest-neighbor hopping t and next-nearest-neighbor (diagonal) hopping t'",
+    "hamiltonian": "H = -t sum_<ij>,s (c†_is c_js + h.c.) - t' sum_<<ij>>,s (c†_is c_js + h.c.) + U sum_i n_iup n_idown; t = 1; t' = -0.2; U = 8; no chemical-potential term or constant shift",
+    "sector": "Nup = 84; Ndown = 84; 168 electrons (1/8 hole doping); ground-state variational calculation",
+    "unit": "t",
+    "description": "Interacting fermions on a square lattice with nearest- and next-nearest-neighbor hopping.",
+    "hamiltonian_latex": "H=-t\\!\\sum_{\\langle i,j\\rangle,\\sigma}\\!\\left(c^\\dagger_{i\\sigma}c_{j\\sigma}+\\mathrm{h.c.}\\right)-t'\\!\\sum_{\\langle\\!\\langle i,j\\rangle\\!\\rangle,\\sigma}\\!\\left(c^\\dagger_{i\\sigma}c_{j\\sigma}+\\mathrm{h.c.}\\right)+U\\sum_i n_{i\\uparrow}n_{i\\downarrow}",
+    "instance_label": "24 × 8 · U/t = 8 · t′/t = −0.2 · periodic · N↑ = N↓ = 84",
+    "lattice_size": "24 × 8 · 192 sites",
+    "boundary_conditions": "Periodic in both directions",
+    "parameters_latex": "t=1,\\qquad t'/t=-0.2,\\qquad U/t=8",
+    "wiki": "t-tprime-hubbard"
+  },
+  {
+    "id": "hubbard-rectangular-32x8-pbc-u8-tp-0p2-n224-sz0",
+    "name": "t–t′ Hubbard",
+    "family": "t–t′ Hubbard",
+    "part": "Square",
+    "category": "lattice-fermions",
+    "sites": 256,
+    "geometry": "32 by 8 rectangular lattice; periodic in both directions; nearest-neighbor hopping t and next-nearest-neighbor (diagonal) hopping t'",
+    "hamiltonian": "H = -t sum_<ij>,s (c†_is c_js + h.c.) - t' sum_<<ij>>,s (c†_is c_js + h.c.) + U sum_i n_iup n_idown; t = 1; t' = -0.2; U = 8; no chemical-potential term or constant shift",
+    "sector": "Nup = 112; Ndown = 112; 224 electrons (1/8 hole doping); ground-state variational calculation",
+    "unit": "t",
+    "description": "Interacting fermions on a square lattice with nearest- and next-nearest-neighbor hopping.",
+    "hamiltonian_latex": "H=-t\\!\\sum_{\\langle i,j\\rangle,\\sigma}\\!\\left(c^\\dagger_{i\\sigma}c_{j\\sigma}+\\mathrm{h.c.}\\right)-t'\\!\\sum_{\\langle\\!\\langle i,j\\rangle\\!\\rangle,\\sigma}\\!\\left(c^\\dagger_{i\\sigma}c_{j\\sigma}+\\mathrm{h.c.}\\right)+U\\sum_i n_{i\\uparrow}n_{i\\downarrow}",
+    "instance_label": "32 × 8 · U/t = 8 · t′/t = −0.2 · periodic · N↑ = N↓ = 112",
+    "lattice_size": "32 × 8 · 256 sites",
+    "boundary_conditions": "Periodic in both directions",
+    "parameters_latex": "t=1,\\qquad t'/t=-0.2,\\qquad U/t=8",
+    "wiki": "t-tprime-hubbard"
+  },
+  {
     "id": "tv-square-4x4-pbc-v0p01-n5",
     "name": "t–V",
     "family": "t–V",
@@ -8292,6 +8349,1156 @@
         "type": "periodic",
         "cell": "60-degree rhombic (triangular-lattice)",
         "r_s": "30",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-bcc-n64-unpol-rs100",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 64,
+    "per": "electron",
+    "group": "N↑ = 32, N↓ = 32 · body-centred cubic",
+    "geometry": "3D electrons, N = 64, in a body-centred cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 100, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 32, N↓ = 32 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 32, N↓ = 32 · rₛ = 100 · body-centred cubic · Γ",
+    "lattice_size": "N = 64 electrons (N↑ = 32, N↓ = 32) · rₛ = 100",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=32,\\qquad N_\\downarrow=32,\\qquad r_s=100",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 32,
+          "down": 32
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "body-centred cubic",
+        "r_s": "100",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-fcc-n130-unpol-rs30",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 130,
+    "per": "electron",
+    "group": "N↑ = 65, N↓ = 65 · face-centred cubic",
+    "geometry": "3D electrons, N = 130, in a face-centred cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 30, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 65, N↓ = 65 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 65, N↓ = 65 · rₛ = 30 · face-centred cubic · Γ",
+    "lattice_size": "N = 130 electrons (N↑ = 65, N↓ = 65) · rₛ = 30",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=65,\\qquad N_\\downarrow=65,\\qquad r_s=30",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 65,
+          "down": 65
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "face-centred cubic",
+        "r_s": "30",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-fcc-n226-unpol-rs100",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 226,
+    "per": "electron",
+    "group": "N↑ = 113, N↓ = 113 · face-centred cubic",
+    "geometry": "3D electrons, N = 226, in a face-centred cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 100, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 113, N↓ = 113 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 113, N↓ = 113 · rₛ = 100 · face-centred cubic · Γ",
+    "lattice_size": "N = 226 electrons (N↑ = 113, N↓ = 113) · rₛ = 100",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=113,\\qquad N_\\downarrow=113,\\qquad r_s=100",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 113,
+          "down": 113
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "face-centred cubic",
+        "r_s": "100",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n16-unpol-rs85",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 16,
+    "per": "electron",
+    "group": "N↑ = 8, N↓ = 8 · simple cubic",
+    "geometry": "3D electrons, N = 16, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 85, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 8, N↓ = 8 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 8, N↓ = 8 · rₛ = 85 · simple cubic · Γ",
+    "lattice_size": "N = 16 electrons (N↑ = 8, N↓ = 8) · rₛ = 85",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=8,\\qquad N_\\downarrow=8,\\qquad r_s=85",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 8,
+          "down": 8
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "85",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n16-unpol-rs100",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 16,
+    "per": "electron",
+    "group": "N↑ = 8, N↓ = 8 · simple cubic",
+    "geometry": "3D electrons, N = 16, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 100, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 8, N↓ = 8 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 8, N↓ = 8 · rₛ = 100 · simple cubic · Γ",
+    "lattice_size": "N = 16 electrons (N↑ = 8, N↓ = 8) · rₛ = 100",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=8,\\qquad N_\\downarrow=8,\\qquad r_s=100",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 8,
+          "down": 8
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "100",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n16-unpol-rs105",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 16,
+    "per": "electron",
+    "group": "N↑ = 8, N↓ = 8 · simple cubic",
+    "geometry": "3D electrons, N = 16, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 105, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 8, N↓ = 8 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 8, N↓ = 8 · rₛ = 105 · simple cubic · Γ",
+    "lattice_size": "N = 16 electrons (N↑ = 8, N↓ = 8) · rₛ = 105",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=8,\\qquad N_\\downarrow=8,\\qquad r_s=105",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 8,
+          "down": 8
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "105",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n16-unpol-rs120",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 16,
+    "per": "electron",
+    "group": "N↑ = 8, N↓ = 8 · simple cubic",
+    "geometry": "3D electrons, N = 16, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 120, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 8, N↓ = 8 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 8, N↓ = 8 · rₛ = 120 · simple cubic · Γ",
+    "lattice_size": "N = 16 electrons (N↑ = 8, N↓ = 8) · rₛ = 120",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=8,\\qquad N_\\downarrow=8,\\qquad r_s=120",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 8,
+          "down": 8
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "120",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n16-unpol-rs150",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 16,
+    "per": "electron",
+    "group": "N↑ = 8, N↓ = 8 · simple cubic",
+    "geometry": "3D electrons, N = 16, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 150, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 8, N↓ = 8 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 8, N↓ = 8 · rₛ = 150 · simple cubic · Γ",
+    "lattice_size": "N = 16 electrons (N↑ = 8, N↓ = 8) · rₛ = 150",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=8,\\qquad N_\\downarrow=8,\\qquad r_s=150",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 8,
+          "down": 8
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "150",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n38-unpol-rs100",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 38,
+    "per": "electron",
+    "group": "N↑ = 19, N↓ = 19 · simple cubic",
+    "geometry": "3D electrons, N = 38, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 100, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 19, N↓ = 19 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 19, N↓ = 19 · rₛ = 100 · simple cubic · Γ",
+    "lattice_size": "N = 38 electrons (N↑ = 19, N↓ = 19) · rₛ = 100",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=19,\\qquad N_\\downarrow=19,\\qquad r_s=100",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 19,
+          "down": 19
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "100",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n54-unpol-rs85",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 54,
+    "per": "electron",
+    "group": "N↑ = 27, N↓ = 27 · simple cubic",
+    "geometry": "3D electrons, N = 54, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 85, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 27, N↓ = 27 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 27, N↓ = 27 · rₛ = 85 · simple cubic · Γ",
+    "lattice_size": "N = 54 electrons (N↑ = 27, N↓ = 27) · rₛ = 85",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=27,\\qquad N_\\downarrow=27,\\qquad r_s=85",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 27,
+          "down": 27
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "85",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n54-unpol-rs105",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 54,
+    "per": "electron",
+    "group": "N↑ = 27, N↓ = 27 · simple cubic",
+    "geometry": "3D electrons, N = 54, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 105, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 27, N↓ = 27 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 27, N↓ = 27 · rₛ = 105 · simple cubic · Γ",
+    "lattice_size": "N = 54 electrons (N↑ = 27, N↓ = 27) · rₛ = 105",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=27,\\qquad N_\\downarrow=27,\\qquad r_s=105",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 27,
+          "down": 27
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "105",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n54-unpol-rs120",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 54,
+    "per": "electron",
+    "group": "N↑ = 27, N↓ = 27 · simple cubic",
+    "geometry": "3D electrons, N = 54, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 120, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 27, N↓ = 27 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 27, N↓ = 27 · rₛ = 120 · simple cubic · Γ",
+    "lattice_size": "N = 54 electrons (N↑ = 27, N↓ = 27) · rₛ = 120",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=27,\\qquad N_\\downarrow=27,\\qquad r_s=120",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 27,
+          "down": 27
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "120",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n54-unpol-rs150",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 54,
+    "per": "electron",
+    "group": "N↑ = 27, N↓ = 27 · simple cubic",
+    "geometry": "3D electrons, N = 54, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 150, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 27, N↓ = 27 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 27, N↓ = 27 · rₛ = 150 · simple cubic · Γ",
+    "lattice_size": "N = 54 electrons (N↑ = 27, N↓ = 27) · rₛ = 150",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=27,\\qquad N_\\downarrow=27,\\qquad r_s=150",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 27,
+          "down": 27
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "150",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n66-unpol-rs100",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 66,
+    "per": "electron",
+    "group": "N↑ = 33, N↓ = 33 · simple cubic",
+    "geometry": "3D electrons, N = 66, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 100, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 33, N↓ = 33 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 33, N↓ = 33 · rₛ = 100 · simple cubic · Γ",
+    "lattice_size": "N = 66 electrons (N↑ = 33, N↓ = 33) · rₛ = 100",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=33,\\qquad N_\\downarrow=33,\\qquad r_s=100",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 33,
+          "down": 33
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "100",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n114-unpol-rs85",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 114,
+    "per": "electron",
+    "group": "N↑ = 57, N↓ = 57 · simple cubic",
+    "geometry": "3D electrons, N = 114, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 85, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 57, N↓ = 57 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 57, N↓ = 57 · rₛ = 85 · simple cubic · Γ",
+    "lattice_size": "N = 114 electrons (N↑ = 57, N↓ = 57) · rₛ = 85",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=57,\\qquad N_\\downarrow=57,\\qquad r_s=85",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 57,
+          "down": 57
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "85",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n114-unpol-rs100",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 114,
+    "per": "electron",
+    "group": "N↑ = 57, N↓ = 57 · simple cubic",
+    "geometry": "3D electrons, N = 114, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 100, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 57, N↓ = 57 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 57, N↓ = 57 · rₛ = 100 · simple cubic · Γ",
+    "lattice_size": "N = 114 electrons (N↑ = 57, N↓ = 57) · rₛ = 100",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=57,\\qquad N_\\downarrow=57,\\qquad r_s=100",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 57,
+          "down": 57
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "100",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n114-unpol-rs105",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 114,
+    "per": "electron",
+    "group": "N↑ = 57, N↓ = 57 · simple cubic",
+    "geometry": "3D electrons, N = 114, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 105, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 57, N↓ = 57 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 57, N↓ = 57 · rₛ = 105 · simple cubic · Γ",
+    "lattice_size": "N = 114 electrons (N↑ = 57, N↓ = 57) · rₛ = 105",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=57,\\qquad N_\\downarrow=57,\\qquad r_s=105",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 57,
+          "down": 57
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "105",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n114-unpol-rs120",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 114,
+    "per": "electron",
+    "group": "N↑ = 57, N↓ = 57 · simple cubic",
+    "geometry": "3D electrons, N = 114, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 120, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 57, N↓ = 57 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 57, N↓ = 57 · rₛ = 120 · simple cubic · Γ",
+    "lattice_size": "N = 114 electrons (N↑ = 57, N↓ = 57) · rₛ = 120",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=57,\\qquad N_\\downarrow=57,\\qquad r_s=120",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 57,
+          "down": 57
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "120",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n114-unpol-rs150",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 114,
+    "per": "electron",
+    "group": "N↑ = 57, N↓ = 57 · simple cubic",
+    "geometry": "3D electrons, N = 114, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 150, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 57, N↓ = 57 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 57, N↓ = 57 · rₛ = 150 · simple cubic · Γ",
+    "lattice_size": "N = 114 electrons (N↑ = 57, N↓ = 57) · rₛ = 150",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=57,\\qquad N_\\downarrow=57,\\qquad r_s=150",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 57,
+          "down": 57
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "150",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n128-unpol-rs85",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 128,
+    "per": "electron",
+    "group": "N↑ = 64, N↓ = 64 · simple cubic",
+    "geometry": "3D electrons, N = 128, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 85, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 64, N↓ = 64 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 64, N↓ = 64 · rₛ = 85 · simple cubic · Γ",
+    "lattice_size": "N = 128 electrons (N↑ = 64, N↓ = 64) · rₛ = 85",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=64,\\qquad N_\\downarrow=64,\\qquad r_s=85",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 64,
+          "down": 64
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "85",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n128-unpol-rs100",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 128,
+    "per": "electron",
+    "group": "N↑ = 64, N↓ = 64 · simple cubic",
+    "geometry": "3D electrons, N = 128, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 100, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 64, N↓ = 64 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 64, N↓ = 64 · rₛ = 100 · simple cubic · Γ",
+    "lattice_size": "N = 128 electrons (N↑ = 64, N↓ = 64) · rₛ = 100",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=64,\\qquad N_\\downarrow=64,\\qquad r_s=100",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 64,
+          "down": 64
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "100",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n128-unpol-rs105",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 128,
+    "per": "electron",
+    "group": "N↑ = 64, N↓ = 64 · simple cubic",
+    "geometry": "3D electrons, N = 128, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 105, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 64, N↓ = 64 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 64, N↓ = 64 · rₛ = 105 · simple cubic · Γ",
+    "lattice_size": "N = 128 electrons (N↑ = 64, N↓ = 64) · rₛ = 105",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=64,\\qquad N_\\downarrow=64,\\qquad r_s=105",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 64,
+          "down": 64
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "105",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n128-unpol-rs120",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 128,
+    "per": "electron",
+    "group": "N↑ = 64, N↓ = 64 · simple cubic",
+    "geometry": "3D electrons, N = 128, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 120, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 64, N↓ = 64 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 64, N↓ = 64 · rₛ = 120 · simple cubic · Γ",
+    "lattice_size": "N = 128 electrons (N↑ = 64, N↓ = 64) · rₛ = 120",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=64,\\qquad N_\\downarrow=64,\\qquad r_s=120",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 64,
+          "down": 64
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "120",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n128-unpol-rs150",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 128,
+    "per": "electron",
+    "group": "N↑ = 64, N↓ = 64 · simple cubic",
+    "geometry": "3D electrons, N = 128, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 150, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 64, N↓ = 64 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 64, N↓ = 64 · rₛ = 150 · simple cubic · Γ",
+    "lattice_size": "N = 128 electrons (N↑ = 64, N↓ = 64) · rₛ = 150",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=64,\\qquad N_\\downarrow=64,\\qquad r_s=150",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 64,
+          "down": 64
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "150",
+        "twist": "Gamma"
+      },
+      "external": {
+        "type": "uniform background"
+      },
+      "interaction": {
+        "type": "coulomb"
+      },
+      "unit": "Ha",
+      "per": "electron",
+      "preset": "heg"
+    },
+    "wiki": "homogeneous-electron-gas"
+  },
+  {
+    "id": "heg3d-sc-n186-unpol-rs100",
+    "name": "Electron gas",
+    "family": "Electron gas",
+    "part": "3D",
+    "category": "continuum-electrons",
+    "sites": 186,
+    "per": "electron",
+    "group": "N↑ = 93, N↓ = 93 · simple cubic",
+    "geometry": "3D electrons, N = 186, in a simple cubic cell of volume N (4 pi / 3) r_s^3 (r_s = 100, lengths in Bohr); periodic boundary conditions, Gamma point (no twist)",
+    "hamiltonian": "H = -1/2 sum_i nabla_i^2 + sum_{i<j} 1/|r_i - r_j| + uniform neutralizing background; Coulomb sums by Ewald summation with the Madelung self-image term included; Hartree atomic units",
+    "sector": "N↑ = 93, N↓ = 93 (unpolarized); ground-state variational calculation",
+    "unit": "Ha",
+    "description": "Electrons in a uniform neutralizing background (jellium).",
+    "hamiltonian_latex": "H=-\\tfrac12\\sum_i\\nabla_i^2+\\sum_{i<j}\\frac{1}{|\\mathbf r_i-\\mathbf r_j|}+\\text{background}",
+    "instance_label": "3D · N↑ = 93, N↓ = 93 · rₛ = 100 · simple cubic · Γ",
+    "lattice_size": "N = 186 electrons (N↑ = 93, N↓ = 93) · rₛ = 100",
+    "boundary_conditions": "Periodic, Gamma point (no twist)",
+    "parameters_latex": "N_\\uparrow=93,\\qquad N_\\downarrow=93,\\qquad r_s=100",
+    "system": {
+      "dimension": 3,
+      "particles": [
+        {
+          "name": "electrons",
+          "up": 93,
+          "down": 93
+        }
+      ],
+      "space": {
+        "type": "periodic",
+        "cell": "simple cubic",
+        "r_s": "100",
         "twist": "Gamma"
       },
       "external": {
