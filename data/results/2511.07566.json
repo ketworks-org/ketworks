@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "paper": {
-    "id": "2511.07566v1",
+    "id": "2511.07566v2",
     "title": "Superconductivity in the two-dimensional Hubbard model revealed by neural quantum states",
     "authors": "Christopher Roth, Ao Chen, Anirvan Sengupta, Antoine Georges",
     "published": "2025-11-10T19:21:58Z",
-    "updated": "2025-11-10T19:21:58Z"
+    "updated": "2026-12-22T15:16:13Z"
   },
-  "source_url": "https://arxiv.org/pdf/2511.07566v1",
+  "source_url": "https://arxiv.org/pdf/2511.07566v2",
   "source_sha256": "0200b57987eafe4a9fbd88e3fd4cbfbfc87ae859039e97a8f74b09cb2f7c33ab",
   "extraction_model": "human",
   "results": [
@@ -27,10 +27,10 @@
       "uncertainty": "0.0001",
       "uncertainty_type": "unspecified",
       "variance": "0.07623",
-      "source_location": "Table V, p. 20 (row t' = -0.2, column Half-filled stripe + SC)",
+      "source_location": "Table XI (row t' = -0.2, column Half-filled stripe + SC)",
       "eligibility_evidence": "Variational energy of the converged NQS on the 256-site (16 × 16) periodic cluster at U = 8, 1/8 doping; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "Variance per site from Table VI, p. 20, which lists the variances of the states in Table V (same rows and columns). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from Table XII, p. 20, which lists the variances of the states in Table XI (same rows and columns). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-16x16-pbc-u8-tp-0p2-n224-sz0",
@@ -48,10 +48,10 @@
       "uncertainty": "0.0001",
       "uncertainty_type": "unspecified",
       "variance": "0.05810",
-      "source_location": "Table V, p. 20 (row t' = -0.2, column Filled Stripe)",
+      "source_location": "Table XI (row t' = -0.2, column Filled Stripe)",
       "eligibility_evidence": "Variational energy of the filled-stripe NQS solution on the 16 × 16 periodic cluster at t' = -0.2.",
       "parameter_count": null,
-      "notes": "Variance per site from Table VI, p. 20, which lists the variances of the states in Table V (same rows and columns). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from Table XII, p. 20, which lists the variances of the states in Table XI (same rows and columns). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-16x16-pbc-u8-n224-sz0",
@@ -69,10 +69,10 @@
       "uncertainty": "0.0001",
       "uncertainty_type": "unspecified",
       "variance": "0.06379",
-      "source_location": "Table V, p. 20 (row t' = 0.0, column Filled Stripe)",
+      "source_location": "Table XI (row t' = 0.0, column Filled Stripe)",
       "eligibility_evidence": "Variational energy of the filled-stripe NQS solution on the 16 × 16 periodic cluster at t' = 0.",
       "parameter_count": null,
-      "notes": "Variance per site from Table VI, p. 20, which lists the variances of the states in Table V (same rows and columns). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from Table XII, p. 20, which lists the variances of the states in Table XI (same rows and columns). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-16x16-pbc-u8-n224-sz0",
@@ -90,10 +90,10 @@
       "uncertainty": "0.0001",
       "uncertainty_type": "unspecified",
       "variance": "0.07838",
-      "source_location": "Table V, p. 20 (row t' = 0.0, column Half-filled stripe + SC)",
+      "source_location": "Table XI (row t' = 0.0, column Half-filled stripe + SC)",
       "eligibility_evidence": "Variational energy of the half-filled-stripe superconducting NQS solution at t' = 0.",
       "parameter_count": null,
-      "notes": "Variance per site from Table VI, p. 20, which lists the variances of the states in Table V (same rows and columns). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from Table XII, p. 20, which lists the variances of the states in Table XI (same rows and columns). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-16x16-pbc-u8-n224-sz0",
@@ -111,10 +111,10 @@
       "uncertainty": "0.0003",
       "uncertainty_type": "unspecified",
       "variance": "0.1450",
-      "source_location": "Table V (tab:energies stripe), row t' = 0.0, column Half-filled stripe + No SC",
+      "source_location": "Table XI (tab:energies stripe), row t' = 0.0, column Half-filled stripe + No SC",
       "eligibility_evidence": "Variational energy of the converged NQS on the 256-site (16 × 16) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "Variance per site from Table VI (tab:variance stripe), same row and column. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from Table XII (tab:variance stripe), same row and column. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-16x16-pbc-u8-tp-0p1-n224-sz0",
@@ -132,10 +132,10 @@
       "uncertainty": "0.0001",
       "uncertainty_type": "unspecified",
       "variance": "0.05291",
-      "source_location": "Table V (tab:energies stripe), row t' = -0.1, column Filled Stripe",
+      "source_location": "Table XI (tab:energies stripe), row t' = -0.1, column Filled Stripe",
       "eligibility_evidence": "Variational energy of the converged NQS on the 256-site (16 × 16) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "Variance per site from Table VI (tab:variance stripe), same row and column. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from Table XII (tab:variance stripe), same row and column. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-16x16-pbc-u8-tp-0p1-n224-sz0",
@@ -153,10 +153,10 @@
       "uncertainty": "0.0001",
       "uncertainty_type": "unspecified",
       "variance": "0.07245",
-      "source_location": "Table V (tab:energies stripe), row t' = -0.1, column Half-filled stripe + SC",
+      "source_location": "Table XI (tab:energies stripe), row t' = -0.1, column Half-filled stripe + SC",
       "eligibility_evidence": "Variational energy of the converged NQS on the 256-site (16 × 16) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "Variance per site from Table VI (tab:variance stripe), same row and column. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from Table XII (tab:variance stripe), same row and column. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-16x16-pbc-u8-tp-0p3-n224-sz0",
@@ -174,10 +174,10 @@
       "uncertainty": "0.0003",
       "uncertainty_type": "unspecified",
       "variance": "0.1487",
-      "source_location": "Table V (tab:energies stripe), row t' = -0.3, column Half-filled stripe + No SC",
+      "source_location": "Table XI (tab:energies stripe), row t' = -0.3, column Half-filled stripe + No SC",
       "eligibility_evidence": "Variational energy of the converged NQS on the 256-site (16 × 16) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "Variance per site from Table VI (tab:variance stripe), same row and column. Table I prints the same two t' = -0.3 states with more digits (Delta_0 = 0: -0.72452(5); Delta_0 = 0.5: -0.73752(4)); they are not recorded twice. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from Table XII (tab:variance stripe), same row and column. Table VII prints the same two t' = -0.3 states with more digits (Delta_0 = 0: -0.72452(5); Delta_0 = 0.5: -0.73752(4)); they are not recorded twice. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-16x16-pbc-u8-tp-0p3-n224-sz0",
@@ -195,10 +195,10 @@
       "uncertainty": "0.0001",
       "uncertainty_type": "unspecified",
       "variance": "0.07968",
-      "source_location": "Table V (tab:energies stripe), row t' = -0.3, column Half-filled stripe + SC",
+      "source_location": "Table XI (tab:energies stripe), row t' = -0.3, column Half-filled stripe + SC",
       "eligibility_evidence": "Variational energy of the converged NQS on the 256-site (16 × 16) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "Variance per site from Table VI (tab:variance stripe), same row and column. Table I prints the same two t' = -0.3 states with more digits (Delta_0 = 0: -0.72452(5); Delta_0 = 0.5: -0.73752(4)); they are not recorded twice. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from Table XII (tab:variance stripe), same row and column. Table VII prints the same two t' = -0.3 states with more digits (Delta_0 = 0: -0.72452(5); Delta_0 = 0.5: -0.73752(4)); they are not recorded twice. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-16x16-pbc-u8-tp-0p3-n224-sz0",
@@ -216,10 +216,10 @@
       "uncertainty": "0.00004",
       "uncertainty_type": "unspecified",
       "variance": null,
-      "source_location": "Table I (tab: initialization strong coupling), column Delta_0 = 0.2",
+      "source_location": "Table VII (tab: initialization strong coupling), column Delta_0 = 0.2",
       "eligibility_evidence": "Variational energy of the converged NQS on the 256-site (16 × 16) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "A third local minimum, between the two t' = -0.3 states of Table V; Table I lists energies for three initializations, of which Delta_0 = 0 and 0.5 are the Table V states. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "A third local minimum, between the two t' = -0.3 states of Table XI; Table VII lists energies for three initializations, of which Delta_0 = 0 and 0.5 are the Table XI states. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-12x12-pbc-u2-n120-sz0",
@@ -237,10 +237,10 @@
       "uncertainty": "0.00003",
       "uncertainty_type": "unspecified",
       "variance": "0.02243",
-      "source_location": "Table VII (tab:energy small), row U = 2",
+      "source_location": "Table XV (tab:energy small), row U = 2",
       "eligibility_evidence": "Variational energy of the converged NQS on the 144-site (12 × 12) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "Variance per site from the same Table VII, column sigma^2/N. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from the same Table XV, column sigma^2/N. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-12x12-pbc-u4-n120-sz0",
@@ -258,10 +258,10 @@
       "uncertainty": "0.00004",
       "uncertainty_type": "unspecified",
       "variance": "0.04779",
-      "source_location": "Table VII (tab:energy small), row U = 4",
+      "source_location": "Table XV (tab:energy small), row U = 4",
       "eligibility_evidence": "Variational energy of the converged NQS on the 144-site (12 × 12) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "Variance per site from the same Table VII, column sigma^2/N. Table II prints the same state as -1.0751(1) (bold row, Delta_0 = 0.5, U_0 = 3). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from the same Table XV, column sigma^2/N. Table V prints the same state as -1.0751(1) (bold row, Delta_0 = 0.5, U_0 = 3). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-12x12-pbc-u6-n120-sz0",
@@ -279,10 +279,10 @@
       "uncertainty": "0.00005",
       "uncertainty_type": "unspecified",
       "variance": "0.07778",
-      "source_location": "Table VII (tab:energy small), row U = 6",
+      "source_location": "Table XV (tab:energy small), row U = 6",
       "eligibility_evidence": "Variational energy of the converged NQS on the 144-site (12 × 12) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "Variance per site from the same Table VII, column sigma^2/N. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from the same Table XV, column sigma^2/N. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-12x12-pbc-u10-n120-sz0",
@@ -300,10 +300,10 @@
       "uncertainty": "0.00005",
       "uncertainty_type": "unspecified",
       "variance": "0.06394",
-      "source_location": "Table VII (tab:energy small), row U = 10",
+      "source_location": "Table XV (tab:energy small), row U = 10",
       "eligibility_evidence": "Variational energy of the converged NQS on the 144-site (12 × 12) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "Variance per site from the same Table VII, column sigma^2/N. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from the same Table XV, column sigma^2/N. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-12x12-pbc-u15-n120-sz0",
@@ -321,10 +321,10 @@
       "uncertainty": "0.00005",
       "uncertainty_type": "unspecified",
       "variance": "0.05883",
-      "source_location": "Table VII (tab:energy small), row U = 15",
+      "source_location": "Table XV (tab:energy small), row U = 15",
       "eligibility_evidence": "Variational energy of the converged NQS on the 144-site (12 × 12) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "Variance per site from the same Table VII, column sigma^2/N. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from the same Table XV, column sigma^2/N. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-12x12-pbc-u4-n120-sz0",
@@ -342,10 +342,10 @@
       "uncertainty": "0.0002",
       "uncertainty_type": "unspecified",
       "variance": null,
-      "source_location": "Table II (tab:initialization weak coupling), row Delta_0 = 0.0, U_0 = 1",
+      "source_location": "Table V (tab:initialization weak coupling), row Delta_0 = 0.0, U_0 = 1",
       "eligibility_evidence": "Variational energy of the converged NQS on the 144-site (12 × 12) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "One of several local minima reached from different initial Pfaffian orbitals; the lowest one is recorded from Table VII. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "One of several local minima reached from different initial Pfaffian orbitals; the lowest one is recorded from Table XV. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-12x12-pbc-u4-n120-sz0",
@@ -363,10 +363,10 @@
       "uncertainty": "0.0001",
       "uncertainty_type": "unspecified",
       "variance": null,
-      "source_location": "Table II (tab:initialization weak coupling), row Delta_0 = 0.2, U_0 = 3",
+      "source_location": "Table V (tab:initialization weak coupling), row Delta_0 = 0.2, U_0 = 3",
       "eligibility_evidence": "Variational energy of the converged NQS on the 144-site (12 × 12) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "One of several local minima reached from different initial Pfaffian orbitals; the lowest one is recorded from Table VII. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "One of several local minima reached from different initial Pfaffian orbitals; the lowest one is recorded from Table XV. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-12x12-pbc-u4-n120-sz0",
@@ -384,10 +384,10 @@
       "uncertainty": "0.0001",
       "uncertainty_type": "unspecified",
       "variance": null,
-      "source_location": "Table II (tab:initialization weak coupling), row Delta_0 = 1.0, U_0 = 3",
+      "source_location": "Table V (tab:initialization weak coupling), row Delta_0 = 1.0, U_0 = 3",
       "eligibility_evidence": "Variational energy of the converged NQS on the 144-site (12 × 12) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "One of several local minima reached from different initial Pfaffian orbitals; the lowest one is recorded from Table VII. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "One of several local minima reached from different initial Pfaffian orbitals; the lowest one is recorded from Table XV. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-12x12-pbc-u4-n120-sz0",
@@ -405,10 +405,10 @@
       "uncertainty": "0.0002",
       "uncertainty_type": "unspecified",
       "variance": null,
-      "source_location": "Table II (tab:initialization weak coupling), row Delta_0 = 0.0, U_0 = 3",
+      "source_location": "Table V (tab:initialization weak coupling), row Delta_0 = 0.0, U_0 = 3",
       "eligibility_evidence": "Variational energy of the converged NQS on the 144-site (12 × 12) periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "One of several local minima reached from different initial Pfaffian orbitals; the lowest one is recorded from Table VII. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "One of several local minima reached from different initial Pfaffian orbitals; the lowest one is recorded from Table XV. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-288-tilted-pbc-u2-n240-sz0",
@@ -426,10 +426,10 @@
       "uncertainty": "0.00003",
       "uncertainty_type": "unspecified",
       "variance": "0.04165",
-      "source_location": "Table VIII (tab:energies big), row U = 2",
+      "source_location": "Table XVI (tab:energies big), row U = 2",
       "eligibility_evidence": "Variational energy of the converged NQS on the 288-site periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "Variance per site from the same Table VIII. The paper names the cluster 12√2 × 12√2 (Table IV) with nearest neighbours rotated by 45 degrees relative to the 144-site cluster (caption of the real-space pairing figure); periodic boundaries are stated for all clusters (Methods). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from the same Table XVI. The paper names the cluster 12√2 × 12√2 (Table IV) with nearest neighbours rotated by 45 degrees relative to the 144-site cluster (caption of the real-space pairing figure); periodic boundaries are stated for all clusters (Methods). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-288-tilted-pbc-u4-n240-sz0",
@@ -447,10 +447,10 @@
       "uncertainty": "0.00005",
       "uncertainty_type": "unspecified",
       "variance": "0.11256",
-      "source_location": "Table VIII (tab:energies big), row U = 4",
+      "source_location": "Table XVI (tab:energies big), row U = 4",
       "eligibility_evidence": "Variational energy of the converged NQS on the 288-site periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "Variance per site from the same Table VIII. The paper names the cluster 12√2 × 12√2 (Table IV) with nearest neighbours rotated by 45 degrees relative to the 144-site cluster (caption of the real-space pairing figure); periodic boundaries are stated for all clusters (Methods). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from the same Table XVI. The paper names the cluster 12√2 × 12√2 (Table IV) with nearest neighbours rotated by 45 degrees relative to the 144-site cluster (caption of the real-space pairing figure); periodic boundaries are stated for all clusters (Methods). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-square-288-tilted-pbc-u6-n240-sz0",
@@ -468,10 +468,10 @@
       "uncertainty": "0.00006",
       "uncertainty_type": "unspecified",
       "variance": "0.19935",
-      "source_location": "Table VIII (tab:energies big), row U = 6",
+      "source_location": "Table XVI (tab:energies big), row U = 6",
       "eligibility_evidence": "Variational energy of the converged NQS on the 288-site periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
-      "notes": "Variance per site from the same Table VIII. The paper names the cluster 12√2 × 12√2 (Table IV) with nearest neighbours rotated by 45 degrees relative to the 144-site cluster (caption of the real-space pairing figure); periodic boundaries are stated for all clusters (Methods). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+      "notes": "Variance per site from the same Table XVI. The paper names the cluster 12√2 × 12√2 (Table IV) with nearest neighbours rotated by 45 degrees relative to the 144-site cluster (caption of the real-space pairing figure); periodic boundaries are stated for all clusters (Methods). Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     },
     {
       "benchmark_id": "hubbard-rectangular-24x4-pbc-u4-n80-sz0",
@@ -489,7 +489,7 @@
       "uncertainty": "0.00003",
       "uncertainty_type": "unspecified",
       "variance": null,
-      "source_location": "Table III (tab:energies asymmetric), column Filled Stripe",
+      "source_location": "Table IX (tab:energies asymmetric), column Filled Stripe",
       "eligibility_evidence": "Variational energy of the converged NQS on the 24 × 4 periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
       "notes": "Competing phases trained on the same torus. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
@@ -510,11 +510,119 @@
       "uncertainty": "0.00005",
       "uncertainty_type": "unspecified",
       "variance": null,
-      "source_location": "Table III (tab:energies asymmetric), column Superconductor",
+      "source_location": "Table IX (tab:energies asymmetric), column Superconductor",
       "eligibility_evidence": "Variational energy of the converged NQS on the 24 × 4 periodic cluster; competing phases are separate variational states.",
       "parameter_count": null,
       "notes": "Competing phases trained on the same torus. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+    },
+    {
+      "benchmark_id": "hubbard-square-12x12-pbc-u10-n120-sz0",
+      "system_description": "12x12 square lattice (144 sites), periodic in both directions; U/t = 10, t' = 0; 120 electrons (60 up, 60 down), 1/6 hole doping",
+      "method": "Neural-network backflow with pairing (Pfaffian-type)",
+      "variant": "stripe state, transfer-learned from the U = 4 ansatz and trained longer",
+      "method_class": "backflow",
+      "method_type": "nqs",
+      "energy_type": "variational",
+      "reported_here": true,
+      "energy": "-0.75723",
+      "energy_token": "-0.75723(6)",
+      "normalization": "per_site",
+      "unit": "t",
+      "uncertainty": "0.00006",
+      "uncertainty_type": "unspecified",
+      "variance": null,
+      "source_location": "Table VI (tab:initialization strong U), row Phase = Stripe, column E/N",
+      "eligibility_evidence": "Variational energy of the converged NQS on the 144-site (12 × 12) periodic cluster; competing phases are separate variational states.",
+      "parameter_count": null,
+      "notes": "One of three local minima at U = 10; the lowest (SC/Stripe, -0.76179(5)) is already recorded from Table XV. The E_gfmc/N column of the same table is a GFMC projector result and is not entered. New in v2. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+    },
+    {
+      "benchmark_id": "hubbard-square-12x12-pbc-u10-n120-sz0",
+      "system_description": "12x12 square lattice (144 sites), periodic in both directions; U/t = 10, t' = 0; 120 electrons (60 up, 60 down), 1/6 hole doping",
+      "method": "Neural-network backflow with pairing (Pfaffian-type)",
+      "variant": "uniform BCS-like superconductor, transfer-learned from the U = 4 state for a short period",
+      "method_class": "backflow",
+      "method_type": "nqs",
+      "energy_type": "variational",
+      "reported_here": true,
+      "energy": "-0.75593",
+      "energy_token": "-0.75593(8)",
+      "normalization": "per_site",
+      "unit": "t",
+      "uncertainty": "0.00008",
+      "uncertainty_type": "unspecified",
+      "variance": null,
+      "source_location": "Table VI (tab:initialization strong U), row Phase = SC, column E/N",
+      "eligibility_evidence": "Variational energy of the converged NQS on the 144-site (12 × 12) periodic cluster; competing phases are separate variational states.",
+      "parameter_count": null,
+      "notes": "One of three local minima at U = 10, a uniform superconductor that stays in the U = 4 minimum. The E_gfmc/N column of the same table is a GFMC projector result and is not entered. New in v2. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+    },
+    {
+      "benchmark_id": "hubbard-square-12x12-pbc-u4-n120-sz0",
+      "system_description": "12x12 square lattice (144 sites), periodic in both directions; U/t = 4, t' = 0; 120 electrons (60 up, 60 down), 1/6 hole doping",
+      "method": "Neural-network backflow with pairing (Pfaffian-type)",
+      "variant": "larger network (36 features, 8 layers, n_hid = 16, about 3M parameters), after 2000 training iterations",
+      "method_class": "backflow",
+      "method_type": "nqs",
+      "energy_type": "variational",
+      "reported_here": true,
+      "energy": "-1.0747",
+      "energy_token": "-1.0747(1)",
+      "normalization": "per_site",
+      "unit": "t",
+      "uncertainty": "0.0001",
+      "uncertainty_type": "unspecified",
+      "variance": "0.04675",
+      "source_location": "Table VIII (tab: energy vs model size), row features = 36",
+      "eligibility_evidence": "Variational energy of the converged NQS on the 144-site (12 × 12) periodic cluster; competing phases are separate variational states.",
+      "parameter_count": null,
+      "notes": "Model-size comparison at U = 4; the smaller (750K) network of the same table gives -1.0751(1), the Delta_0 = 0.5 state of Table V. The caption says energies and variances 'after 2000 training iterations'; whether this is a final measurement or a training-window average is not stated. Variance per site from the same table. New in v2. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+    },
+    {
+      "benchmark_id": "hubbard-square-8x8-pbc-u8-tp-0p3-n56-sz0",
+      "system_description": "8x8 square lattice, periodic in both directions; U/t = 8, t'/t = -0.3; 56 electrons (28 up, 28 down), 1/8 hole doping",
+      "method": "Neural-network backflow with pairing (Pfaffian-type)",
+      "variant": "partially filled stripe",
+      "method_class": "backflow",
+      "method_type": "nqs",
+      "energy_type": "variational",
+      "reported_here": true,
+      "energy": "-0.73961",
+      "energy_token": "-0.73961(10)",
+      "normalization": "per_site",
+      "unit": "t",
+      "uncertainty": "0.00010",
+      "uncertainty_type": "unspecified",
+      "variance": null,
+      "source_location": "Table XIV (tab: partially filled stripe energies), row 8x8",
+      "eligibility_evidence": "Variational energy of the converged NQS on the 64-site (8 × 8) periodic cluster; competing phases are separate variational states.",
+      "parameter_count": null,
+      "notes": "Torus: translation vectors (8,0) and (0,8) (App. Torus geometries). The caption states that parentheses give uncertainties in the last digits. New in v2. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
+    },
+    {
+      "benchmark_id": "hubbard-square-128-tilted-pbc-u8-tp-0p3-n112-sz0",
+      "system_description": "128-site 8√2 x 8√2 tilted square-lattice torus, periodic; U/t = 8, t'/t = -0.3; 112 electrons (56 up, 56 down), 1/8 hole doping",
+      "method": "Neural-network backflow with pairing (Pfaffian-type)",
+      "variant": "partially filled stripe",
+      "method_class": "backflow",
+      "method_type": "nqs",
+      "energy_type": "variational",
+      "reported_here": true,
+      "energy": "-0.73882",
+      "energy_token": "-0.73882(6)",
+      "normalization": "per_site",
+      "unit": "t",
+      "uncertainty": "0.00006",
+      "uncertainty_type": "unspecified",
+      "variance": null,
+      "source_location": "Table XIV (tab: partially filled stripe energies), row 8√2 x 8√2",
+      "eligibility_evidence": "Variational energy of the converged NQS on the 128-site tilted periodic cluster; competing phases are separate variational states.",
+      "parameter_count": null,
+      "notes": "Torus: translation vectors (8,8) and (-8,8), N = 2 L^2 = 128 sites (App. Torus geometries); the instance uses the equivalent vectors (8,8) and (8,-8). The caption states that parentheses give uncertainties in the last digits. New in v2. Transcribed from the cited location of the versioned arXiv source and checked against the printed token; curator review pending. Parenthesized uncertainties are recorded as reported, with their meaning left unspecified unless the paper states it."
     }
   ],
-  "issues": []
+  "issues": [
+    "Repinned from v1 to v2 (2026-12-22): every v1 value is printed unchanged in v2; the tables were renumbered (v1 Table I-VIII became VII, V, IX, -, XI, XII, XV, XVI) and source locations follow v2.",
+    "Not entered: the GFMC energies (E_gfmc/N columns, a projector method), the literature rows of Table XIII (quoted from other papers), and the 16x16 partially filled stripe of Table XIV, -0.73752(4), which is the Delta_0 = 0.5 state of Table VII already represented by -0.7375(1) from Table XI."
+  ]
 }
