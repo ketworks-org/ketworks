@@ -4287,7 +4287,8 @@
     "instance_label": "4 × 4 · V/t = 0.01 · periodic · N = 5",
     "lattice_size": "4 × 4 · 16 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=0.01"
+    "parameters_latex": "t=1,\\qquad V/t=0.01",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-4x4-pbc-v0p1-n5",
@@ -4305,7 +4306,8 @@
     "instance_label": "4 × 4 · V/t = 0.1 · periodic · N = 5",
     "lattice_size": "4 × 4 · 16 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=0.1"
+    "parameters_latex": "t=1,\\qquad V/t=0.1",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-4x4-pbc-v1-n5",
@@ -4323,7 +4325,8 @@
     "instance_label": "4 × 4 · V/t = 1 · periodic · N = 5",
     "lattice_size": "4 × 4 · 16 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=1"
+    "parameters_latex": "t=1,\\qquad V/t=1",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-4x4-pbc-v10-n5",
@@ -4341,7 +4344,8 @@
     "instance_label": "4 × 4 · V/t = 10 · periodic · N = 5",
     "lattice_size": "4 × 4 · 16 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=10"
+    "parameters_latex": "t=1,\\qquad V/t=10",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-6x6-pbc-v0p01-n13",
@@ -4359,7 +4363,8 @@
     "instance_label": "6 × 6 · V/t = 0.01 · periodic · N = 13",
     "lattice_size": "6 × 6 · 36 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=0.01"
+    "parameters_latex": "t=1,\\qquad V/t=0.01",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-6x6-pbc-v1-n13",
@@ -4377,7 +4382,8 @@
     "instance_label": "6 × 6 · V/t = 1 · periodic · N = 13",
     "lattice_size": "6 × 6 · 36 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=1"
+    "parameters_latex": "t=1,\\qquad V/t=1",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-6x6-pbc-v10-n13",
@@ -4395,7 +4401,8 @@
     "instance_label": "6 × 6 · V/t = 10 · periodic · N = 13",
     "lattice_size": "6 × 6 · 36 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=10"
+    "parameters_latex": "t=1,\\qquad V/t=10",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-6x6-pbc-v0p1-n13",
@@ -4413,7 +4420,8 @@
     "instance_label": "6 × 6 · V/t = 0.1 · periodic · N = 13",
     "lattice_size": "6 × 6 · 36 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=0.1"
+    "parameters_latex": "t=1,\\qquad V/t=0.1",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-8x8-pbc-v1-n32",
@@ -4431,7 +4439,8 @@
     "instance_label": "8 × 8 · V/t = 1 · periodic · N = 32",
     "lattice_size": "8 × 8 · 64 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=1"
+    "parameters_latex": "t=1,\\qquad V/t=1",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-8x8-pbc-v2-n32",
@@ -4449,7 +4458,8 @@
     "instance_label": "8 × 8 · V/t = 2 · periodic · N = 32",
     "lattice_size": "8 × 8 · 64 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=2"
+    "parameters_latex": "t=1,\\qquad V/t=2",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-8x8-pbc-v4-n32",
@@ -4467,7 +4477,8 @@
     "instance_label": "8 × 8 · V/t = 4 · periodic · N = 32",
     "lattice_size": "8 × 8 · 64 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=4"
+    "parameters_latex": "t=1,\\qquad V/t=4",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-6x6-pbc-v1-n9",
@@ -4485,7 +4496,8 @@
     "instance_label": "6 × 6 · V/t = 1 · periodic · N = 9",
     "lattice_size": "6 × 6 · 36 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=1"
+    "parameters_latex": "t=1,\\qquad V/t=1",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-6x6-pbc-v3-n9",
@@ -4503,7 +4515,8 @@
     "instance_label": "6 × 6 · V/t = 3 · periodic · N = 9",
     "lattice_size": "6 × 6 · 36 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=3"
+    "parameters_latex": "t=1,\\qquad V/t=3",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-6x6-pbc-v6-n9",
@@ -4521,7 +4534,8 @@
     "instance_label": "6 × 6 · V/t = 6 · periodic · N = 9",
     "lattice_size": "6 × 6 · 36 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=6"
+    "parameters_latex": "t=1,\\qquad V/t=6",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-6x6-pbc-v1-n12",
@@ -4539,7 +4553,8 @@
     "instance_label": "6 × 6 · V/t = 1 · periodic · N = 12",
     "lattice_size": "6 × 6 · 36 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=1"
+    "parameters_latex": "t=1,\\qquad V/t=1",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-6x6-pbc-v3-n12",
@@ -4557,7 +4572,8 @@
     "instance_label": "6 × 6 · V/t = 3 · periodic · N = 12",
     "lattice_size": "6 × 6 · 36 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=3"
+    "parameters_latex": "t=1,\\qquad V/t=3",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-6x6-pbc-v6-n12",
@@ -4575,7 +4591,8 @@
     "instance_label": "6 × 6 · V/t = 6 · periodic · N = 12",
     "lattice_size": "6 × 6 · 36 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=6"
+    "parameters_latex": "t=1,\\qquad V/t=6",
+    "wiki": "t-v-model"
   },
   {
     "id": "tv-square-6x6-pbc-v6-n15",
@@ -4593,7 +4610,8 @@
     "instance_label": "6 × 6 · V/t = 6 · periodic · N = 15",
     "lattice_size": "6 × 6 · 36 sites",
     "boundary_conditions": "Periodic in both directions",
-    "parameters_latex": "t=1,\\qquad V/t=6"
+    "parameters_latex": "t=1,\\qquad V/t=6",
+    "wiki": "t-v-model"
   },
   {
     "id": "holstein-chain-4-apbc-w1-g1p5-n2",
