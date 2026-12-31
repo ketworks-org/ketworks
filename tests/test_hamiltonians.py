@@ -1,16 +1,18 @@
 """Ketboard public identifiers, conventions and per-instance downloads."""
 
 from copy import deepcopy
+from fractions import Fraction
 from itertools import combinations
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
 import ketworks as kw
 from nqsbot.build import build
 from nqsbot.check_revisions import check_ids
-from nqsbot.hamiltonians import definitions, fingerprint, source_fingerprint
+from nqsbot.hamiltonians import checked_model, definitions, fingerprint, source_fingerprint
 from nqsbot.schema import ROOT, benchmarks
 
 
@@ -52,6 +54,65 @@ class HamiltonianTests(unittest.TestCase):
                 self.assertEqual(doc["operator"], operator)
                 self.assertEqual(doc["constant_shift"], 0)
                 self.assertEqual(doc["energy_per"], "site")
+
+    def test_every_operator_matches_its_benchmark_key(self):
+        # Read the parameters from the key and count valid, distinct bonds. Neither the
+        # generator nor the parameters stored in the mapping enter the expectation.
+        docs = definitions(ROOT, self.registry)
+        self.assertEqual(len(docs), len(self.entries))
+        for key, doc in docs.items():
+            with self.subTest(key=key):
+                m = re.fullmatch(r"(heisenberg|j1j2|hubbard)-square-(\d+)x\2-(pbc|obc)"
+                                 r"(?:-j2-([\dp]+))?(?:-u(-?[\dp]+)-n(\d+))?-sz0", key)
+                model, length, periodic = m[1], int(m[2]), m[3] == "pbc"
+                operator, n = doc["operator"], length ** 2
+                self.assertEqual(operator["sites"], n)
+                if model == "hubbard":
+                    self.assertEqual(operator["counts"], [int(m[6]) // 2] * 2)
+                    grid = re.search(r"10\^\((-?\d+)/(\d+)\)", self.registry[key]["hamiltonian"])
+                    if grid:  # The key shortens a coupling of a logarithmic grid.
+                        value = 10 ** (int(grid[1]) / int(grid[2]))
+                        self.assertAlmostEqual(float(Fraction(operator["U"])), value, places=9)
+                        self.assertAlmostEqual(value, float(m[5].replace("p", ".")), places=4)
+                    else:
+                        self.assertEqual(Fraction(operator["U"]), Fraction(m[5].replace("p", ".")))
+                else:
+                    self.assertEqual(operator["counts"], [n // 2])
+                    self.assertNotIn("U", operator)
+                near = diagonal = 0
+                for a, b, weight in operator["bonds"]:
+                    dx, dy = abs(a % length - b % length), abs(a // length - b // length)
+                    if periodic:
+                        dx, dy = min(dx, length - dx), min(dy, length - dy)
+                    self.assertLess(a, b)
+                    if dx + dy == 1:
+                        near += 1
+                        self.assertEqual(weight, 1)
+                    else:
+                        diagonal += 1
+                        self.assertEqual((dx, dy), (1, 1))
+                        self.assertEqual(Fraction(weight), Fraction(m[4].replace("p", ".")))
+                self.assertEqual(len({(a, b) for a, b, _ in operator["bonds"]}), near + diagonal)
+                self.assertEqual(near, 2 * n if periodic else 2 * length * (length - 1))
+                expected = 2 * n if periodic else 2 * (length - 1) ** 2
+                self.assertEqual(diagonal, expected if model == "j1j2" else 0)
+
+    def test_coupling_must_match_the_page(self):
+        by_key = {e["benchmark_id"]: e["square"] for e in self.entries}
+        for key, field, value in (("j1j2-square-10x10-pbc-j2-0p5-sz0", "J2", "11/20"),
+                                  ("hubbard-square-8x8-pbc-u8-n56-sz0", "U", 7),
+                                  ("hubbard-square-8x8-pbc-u-8-n56-sz0", "U", 8),
+                                  ("hubbard-square-4x4-pbc-u3p59381-n8-sz0", "U", "18/5")):
+            row, square = self.registry[key], by_key[key]
+            checked_model(row, square)
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "coupling differs"):
+                checked_model(row, {**square, field: value})
+        row = dict(row, hamiltonian=row["hamiltonian"].replace("tprime = 0", "tprime = -0.2"))
+        with self.assertRaisesRegex(ValueError, "unsupported Hamiltonian text"):
+            checked_model(row, square)
+        self.assertEqual(kw.models.Hubbard(L=4, U=3.593813664, n_up=4, n_down=4).id,
+                         next(e["short_id"] for e in self.entries
+                              if e["benchmark_id"] == "hubbard-square-4x4-pbc-u3p59381-n8-sz0"))
 
     def test_reject_drift_and_ambiguous_keys(self):
         with tempfile.TemporaryDirectory() as tmp:

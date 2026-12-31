@@ -5,14 +5,29 @@ of the instance links to that page. Choose **Download Hamiltonian (JSON)** for
 the complete bond list and sector. The original key is under **Full geometry
 and conventions**. Existing links and result files still use that key.
 
-| ID | Square lattice | Boundaries | Parameters | Sector |
-| --- | --- | --- | --- | --- |
-| [KW-0001](https://ketworks.org/#benchmarks?system=KW-0001) | 10 × 10 | Periodic | J₁ = 1, J₂ = 1/2 | Sᶻ = 0 |
-| [KW-0002](https://ketworks.org/#benchmarks?system=KW-0002) | 16 × 16 | Periodic | t = 1, U = 8 | N↑ = N↓ = 112 |
-| [KW-0003](https://ketworks.org/#benchmarks?system=KW-0003) | 10 × 10 | Periodic | J = 1 | Sᶻ = 0 |
-| [KW-0004](https://ketworks.org/#benchmarks?system=KW-0004) | 6 × 6 | Periodic | J = 1 | Sᶻ = 0 |
-| [KW-0005](https://ketworks.org/#benchmarks?system=KW-0005) | 6 × 6 | Open | J = 1 | Sᶻ = 0 |
-| [KW-0006](https://ketworks.org/#benchmarks?system=KW-0006) | 8 × 8 | Periodic | t = 1, U = 8 | N↑ = N↓ = 28 |
+The catalogue covers the L × L square lattices of three models with J = J₁ = t = 1.
+The spin models have Sᶻ = 0. The Hubbard instances fix N↑ and N↓.
+
+| IDs | Model | Boundaries | L |
+| --- | --- | --- | --- |
+| KW-0003, KW-0004, KW-0007 to KW-0015 | Heisenberg | Periodic | 6 to 32 |
+| KW-0005, KW-0016 to KW-0035 | Heisenberg | Open | 6 to 52 |
+| KW-0001, KW-0036 to KW-0073 | J₁–J₂ | Periodic | 4 to 20 |
+| KW-0074 to KW-0090 | J₁–J₂ | Open | 8 to 12 |
+| KW-0002, KW-0006, KW-0091 to KW-0121 | Hubbard | Periodic | 4 to 32 |
+| KW-0122 to KW-0125 | Hubbard | Open | 4 to 16 |
+
+[KW-0001](https://ketworks.org/#benchmarks?system=KW-0001), for example, is the periodic
+10 × 10 J₁–J₂ model at J₂ = 1/2. The page of an instance shows its ID, and
+[the mapping](../ketworks/hamiltonians.json) lists the parameters of each one.
+New IDs take the next free number, so later additions will not follow these ranges.
+
+Seven 4 × 4 Hubbard instances have a coupling on the logarithmic grid U = 10^(k/9).
+Their operators use the value printed on the page, such as U = 3.593813664 for 10^(5/9).
+Pass that decimal, since `kw.identify` does not match the unrounded `10 ** (5 / 9)`.
+
+Rectangular and tilted clusters, cylinders, antiperiodic boundaries and other
+models have no ID yet.
 
 ## Work with exact operators in Python
 
@@ -97,7 +112,7 @@ operator uses numerical coefficients. The default dictionary keeps exact values.
   uses NetKet's down-then-up mode blocks. The API names the populations
   explicitly and converts their order. When moving configurations between
   conventions, exchange the two blocks. The graph is the spatial lattice.
-- `kw.identify(H)` requires a unique match among the six catalogue
+- `kw.identify(H)` requires a unique match among the catalogue
   definitions. It checks the fixed sector and compares the complete local
   spin terms, normal-ordered `FermionOperator2nd` strings, or the JAX
   representation of a freshly constructed `FermiHubbardJax` in the same
@@ -146,7 +161,8 @@ reduced fraction strings.
 1. Review the instance in [the benchmark catalogue](../data/benchmarks.json).
    Give the square-lattice definition a fresh ID in [the mapping](../ketworks/hamiltonians.json).
    IDs do not encode physical parameters or depend on list order.
-2. Compare every coupling, sector, boundary and unit with the page. Check
+2. Compare every coupling, sector, boundary and unit with the page. The build
+   checks them against the Hamiltonian text, sector and boundaries. Check
    the bond list independently. The build computes `source_sha256` from the
    fields of the source row that state the problem (`SOURCE_FIELDS` in
    [nqsbot/hamiltonians.py](../nqsbot/hamiltonians.py)) and `operator_sha256` from the expanded `operator`.

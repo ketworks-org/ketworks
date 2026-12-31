@@ -13,6 +13,17 @@ SOURCE_FIELDS = ("sites", "geometry", "hamiltonian", "hamiltonian_latex", "param
                  "instance_label", "lattice_size", "boundary_conditions", "unit", "per")
 
 
+# The complete Hamiltonian text of each supported family. The group is the coupling that varies.
+# A coupling on a logarithmic grid, "U = 10^(5/9) = 3.593813664", takes the printed decimal value.
+HAMILTONIANS = {
+    "Heisenberg": r"H = J sum_<ij> S_i · S_j; spin-1/2 operators S = sigma/2; J = 1; no constant shift",
+    "J₁–J₂ Heisenberg": r"H = J1 sum_<ij> S_i · S_j \+ J2 sum_<<ij>> S_i · S_j; spin-1/2 operators S = sigma/2; "
+                        r"J1 = 1; J2 = (-?[0-9]+(?:\.[0-9]+)?); no constant shift",
+    "Hubbard": r"H = -t sum_<ij>,s \(c†_is c_js \+ h\.c\.\) \+ U sum_i n_iup n_idown; t = 1; "
+               r"U = (?:10\^\(-?[0-9]+/[0-9]+\) = )?(-?[0-9]+(?:\.[0-9]+)?); tprime = 0; no chemical-potential term or constant shift",
+}
+
+
 def source_fingerprint(row):
     return fingerprint({field: row[field] for field in SOURCE_FIELDS if field in row})
 
@@ -61,6 +72,11 @@ def checked_model(row, spec):
             raise ValueError(f"{key}: inconsistent particle sector")
     if nearest != 1:
         raise ValueError(f"{key}: expected unit nearest-neighbor coupling")
+    text = re.fullmatch(HAMILTONIANS[row["family"]], row["hamiltonian"])
+    if not text:
+        raise ValueError(f"{key}: unsupported Hamiltonian text")
+    if text.groups() and Fraction(text[1]) != Fraction(_exact(spec["J2" if spin else "U"])):
+        raise ValueError(f"{key}: coupling differs from the Hamiltonian text")
 
     return from_square(spec)
 

@@ -4,6 +4,7 @@ from importlib.util import find_spec
 import unittest
 
 import ketworks as kw
+from ketworks.catalogue import _catalogue
 
 if find_spec("netket"):
     import netket as nk
@@ -74,6 +75,14 @@ class NativeOperators(unittest.TestCase):
                     )
                 self.assertEqual(kw.identify(external), p)
                 p.check_hamiltonian(external)
+
+    def test_whole_catalogue_round_trips(self):
+        # Larger lattices repeat the same construction and only take longer.
+        problems = [p for p in _catalogue()[1] if p.sites <= 144]
+        self.assertGreater(len(problems), 80)
+        for p in problems:
+            with self.subTest(code=p.id):
+                self.assertEqual(kw.identify(p.hamiltonian(backend="netket")), p)
 
     def test_matrix_elements(self):
         cases = [
