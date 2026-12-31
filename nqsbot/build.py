@@ -9,6 +9,7 @@ import subprocess
 from urllib.parse import quote
 
 from .energies import Tables
+from .hamiltonians import definitions, write_definitions
 from .schema import CATEGORIES, ROOT, per_site, validate_tree, variance_per_site
 
 
@@ -196,6 +197,10 @@ def build(root=ROOT, destination=None):
             home_html = home_html.replace(f"https://github.com/ketworks-org/ketworks/{action}/main/", f"https://github.com/ketworks-org/ketworks/{action}/{quote(source_ref, safe='/')}/")
             home_html = home_html.replace(f"https://github.com/ketworks-org/ketworks/{action}/main?", f"https://github.com/ketworks-org/ketworks/{action}/{quote(source_ref, safe='/')}?")
         home.write_text(home_html)
+    documents = definitions(root, registry)
+    write_definitions(destination, documents)
+    for key, doc in documents.items():
+        registry[key] = {**registry[key], "short_id": doc["short_id"]}
     # Proposal files and extraction artifacts never enter the public payload.
     payload = {"source_ref": source_ref, "benchmarks": [{**b, "hamiltonian_html": equations.get(b["id"]), "parameters_html": equations.get(b["id"] + ":parameters")} for b in registry.values()], "wiki": wiki, "results": rows, "papers": records, "paper_count": len(papers), "categories": CATEGORIES}
     (destination / "data.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")

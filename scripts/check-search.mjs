@@ -8,6 +8,8 @@ import {createTagger, encode} from '../site/search-tagger.mjs';
 
 const benchmarks = orderInstances(JSON.parse(readFileSync(new URL('../data/benchmarks.json', import.meta.url), 'utf8')));
 const categories = {'lattice-spins': 'Lattice spins', 'lattice-fermions': 'Lattice fermions', 'lattice-bosons': 'Lattice bosons', 'continuum-electrons': 'Continuum electrons'};
+const definitions = JSON.parse(readFileSync(new URL('../data/hamiltonians.json', import.meta.url), 'utf8'));
+for (const d of definitions) benchmarks.find(b => b.id === d.benchmark_id).short_id = d.short_id;
 const index = buildIndex(benchmarks, categories);
 const byId = new Map(index.facets.map(f => [f.id, f]));
 const param = (f, base) => f.params.find(p => p.base === base)?.value;
@@ -43,6 +45,15 @@ assert.deepEqual(tokenize('Kagomé (open)').map(t => [t.text, t.raw]), [['kagome
 // Queries, run with the rules alone and again with the learned tagger: the tagger only reads words the rules do not
 // know, so every one of these must hold either way.
 function queryChecks() {
+for (const {short_id, benchmark_id} of definitions) {
+  assert.deepEqual(ids(short_id), [benchmark_id]);
+  assert.deepEqual(ids('  ' + short_id.toLowerCase() + '  '), [benchmark_id]);
+  assert.deepEqual(chips(short_id), [short_id]);
+}
+for (const query of ['KW-000', 'KW-999999', 'KW-0001 Hubbard']) {
+  assert.deepEqual(ids(query), []);
+  assert.deepEqual(search(query).nearest, []);
+}
 // The question that started this: J1-J2 on the square lattice at J2 = 0.5.
 const main = search('the j1-j2 instances on the square lattice at j2=0.5');
 assert.deepEqual(main.filters.map(f => describeFilter(f, index)), ['Model: J₁–J₂ Heisenberg', 'Lattice: square', 'J₂/J₁ = 0.5']);

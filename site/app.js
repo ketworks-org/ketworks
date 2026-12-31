@@ -74,6 +74,13 @@ function lattice(kind = 'square') {
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) dot(at(i, j));
   return svg;
 }
+// The stable ID is for readers. Result rows and form values retain the original key.
+function instanceFor(key) {
+  if (!key) return undefined;
+  return dataset?.benchmarks.find(b => b.id === key || b.short_id === String(key).toUpperCase());
+}
+const instanceLink = b => '#benchmarks?system=' + encodeURIComponent(b.short_id || b.id);
+
 function route() {
   const requested = location.hash.slice(1).split('?')[0] || 'overview';
   // In-page anchors such as the skip link are not routes; leave the current view alone.
@@ -83,9 +90,9 @@ function route() {
   document.querySelectorAll('[data-nav]').forEach(el => { if (el.dataset.nav === name) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
   const params = new URLSearchParams(location.hash.split('?')[1] || '');
   const system = RENAMED_INSTANCES[params.get('system')] || params.get('system');
-  const benchmark = dataset?.benchmarks.find(b => b.id === system);
+  const benchmark = instanceFor(system);
   // A query (#benchmarks?q=…) replaces the model index with the instances it finds.
-  const query = (params.get('q') || '').trim();
+  const query = (params.get('q') || (!benchmark && /^kw-/i.test(system) ? system : '')).trim();
   $('board-search').hidden = Boolean(benchmark);
   $('board-overview').hidden = name !== 'benchmarks' || Boolean(benchmark) || Boolean(query);
   $('search-results').hidden = name !== 'benchmarks' || Boolean(benchmark) || !query;
@@ -97,7 +104,7 @@ function route() {
     renderBoardOverview(family, RENAMED_CATEGORIES[params.get('category')] || params.get('category'), part); markFamily(family, part);
   }
   $('board-detail').hidden = !benchmark;
-  const like = dataset?.benchmarks.find(b => b.id === params.get('like'));
+  const like = instanceFor(params.get('like'));
   if (name === 'submit' && like && prefilled !== location.hash) { prefilled = location.hash; prefillFrom(like); }
   if (name === 'submit' && !params.get('like')) { prefilled = null; $('prefill-note').hidden = true; }
   if (benchmark) {
@@ -151,7 +158,7 @@ function instanceTable(entries, sortId) {
   let current = instanceSorts.get(sortId) || {key: 'sites', direction: 'asc'};
   const rows = new Map(entries.map(entry => {
     const {benchmark, count, best} = entry;
-    const tr = document.createElement('tr'), cell = text('td', ''), link = text('a', benchmark.instance_label || benchmark.id, 'instance-link'); link.href = '#benchmarks?system=' + encodeURIComponent(benchmark.id); cell.append(link);
+    const tr = document.createElement('tr'), cell = text('td', ''), link = text('a', benchmark.instance_label || benchmark.id, 'instance-link'); link.href = instanceLink(benchmark); cell.append(link);
     const shown = best ? withErrorBar(best.energy_per_site, best.uncertainty_per_site, best.uncertainty_type) : {text: '—'}, energy = text('td', shown.text, 'num energy');
     if (best) energy.append(text('small', `${best.method} · ${classLabel(best.method_class)} · arXiv:${best.paper.id}${shown.missing ? ' · no error bar printed' : ''}`));
     tr.append(cell, text('td', String(benchmark.sites), 'num mono'), text('td', formatCount(count), 'num mono'), energy);
@@ -401,7 +408,13 @@ function currentRows() {
 function renderResults() {
   const b = dataset.benchmarks.find(b => b.id === $('system-select').value); if (!b) return;
   $('system-name').textContent = `${b.family} · ${b.part}`; const back = document.querySelector('#board-detail .back-link'); if (back) { back.href = partLink(b.family, b.part); back.textContent = `All instances: ${b.family} · ${b.part}`; }
-  $('instance-label').textContent = b.instance_label || ''; $('system-key').textContent = b.id;
+  $('instance-label').textContent = b.instance_label || ''; $('system-key').replaceChildren();
+  if (b.short_id) {
+    const permalink = text('a', b.short_id);
+    permalink.href = instanceLink(b);
+    permalink.title = 'Permanent link to this benchmark';
+    $('system-key').append(permalink);
+  } else $('system-key').textContent = b.id;
   $('system-wiki').hidden = !b.wiki; if (b.wiki) $('system-wiki').href = `wiki/${b.wiki}/`;
   $('add-like').href = '#submit?like=' + encodeURIComponent(b.id);
   if (location.hash.startsWith('#benchmarks')) markFamily(b.family, b.part);
@@ -415,6 +428,14 @@ function renderResults() {
   const per = b.per || 'site'; document.querySelectorAll('.per-suffix').forEach(el => el.textContent = perSuffix(per));
   [[per === 'site' ? 'Lattice size' : 'Size', b.lattice_size || `${b.sites} sites`], ['Boundaries', b.boundary_conditions || b.geometry], ['Sector', b.sector], ['Units', per === 'system' ? `${b.unit}, total energy of the system` : `${b.unit} per ${perWord(per)}`]].forEach(([k, v]) => dl.append(text('dt', k), text('dd', v)));
   const conventions = document.createElement('details'); conventions.className = 'instance-conventions'; conventions.append(text('summary', 'Full geometry and conventions'), text('p', b.geometry), text('p', b.hamiltonian));
+  if (b.short_id) {
+    const file = text('a', 'Download Hamiltonian (JSON)', 'text-link');
+    file.href = 'hamiltonians/' + b.short_id + '.json';
+    file.download = b.short_id + '.json';
+    const value = text('dd', ''); value.append(file);
+    dl.append(text('dt', 'Operator'), value);
+    conventions.append(text('p', 'Result key'), text('code', b.id, 'key'));
+  }
   $('system-definition').append(dl, conventions);
   const rows = currentRows(), ranks = rankByEnergy(rows); $('results').replaceChildren();
   renderEnergyChart($('energy-chart'), rows, {
@@ -551,8 +572,8 @@ function prepareSubmission(event) {
 // Rows in data.json carry display fields (per-site values, paper, source URL) that are not part of the stored record.
 function stripRow(row) { const {energy_per_site, uncertainty_per_site, variance_per_site, paper, source_url, ...stored} = row; return stored; }
 window.addEventListener('hashchange', () => { route(); document.getElementById('site-nav')?.classList.remove('open'); $('nav-toggle')?.setAttribute('aria-expanded', 'false'); });
-$('model-select').addEventListener('change', () => { if (!dataset) return; renderInstances('model-select', 'system-select'); location.hash = '#benchmarks?system=' + encodeURIComponent($('system-select').value); });
-$('system-select').addEventListener('change', () => location.hash = '#benchmarks?system=' + encodeURIComponent($('system-select').value));
+$('model-select').addEventListener('change', () => { if (!dataset) return; renderInstances('model-select', 'system-select'); location.hash = instanceLink(instanceFor($('system-select').value)); });
+$('system-select').addEventListener('change', () => location.hash = instanceLink(instanceFor($('system-select').value)));
 $('submit-model').addEventListener('change', () => { if (dataset) renderInstances('submit-model', 'submit-system'); });
 $('submit-category').addEventListener('change', () => { if (!dataset) return; renderSubmitModels(); renderInstances('submit-model', 'submit-system'); syncInstanceForm(); });
 ['search', 'class-filter'].forEach(id => $(id).addEventListener('input', () => { if (dataset) renderResults(); }));
@@ -566,7 +587,7 @@ $('board-query').addEventListener('input', () => {
 $('board-search').addEventListener('submit', event => {
   event.preventDefault(); clearTimeout(searchTimer); if (!dataset) return;
   setQuery($('board-query').value);
-  if (lastSearch?.results.length === 1) location.hash = '#benchmarks?system=' + encodeURIComponent(lastSearch.results[0].id);
+  if (lastSearch?.results.length === 1) location.hash = instanceLink(lastSearch.results[0].benchmark);
 });
 document.querySelectorAll('.board .sort').forEach(button => button.addEventListener('click', () => {
   const key = button.dataset.sort;

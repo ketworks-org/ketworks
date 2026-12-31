@@ -1,0 +1,82 @@
+[
+  {
+    "short_id": "KW-0001",
+    "benchmark_id": "j1j2-square-10x10-pbc-j2-0p5-sz0",
+    "square": {
+      "length": 10,
+      "boundary": "periodic",
+      "J1": 1,
+      "J2": "1/2",
+      "n_up": 50
+    },
+    "source_sha256": "03888b76b8492591add51411aa22c4117bbeecc951a068e64619f2d5604b4007",
+    "operator_sha256": "57e0270c2b76e5260782cb4963102d32821d5838a7e54c186c1b080b77682584"
+  },
+  {
+    "short_id": "KW-0002",
+    "benchmark_id": "hubbard-square-16x16-pbc-u8-n224-sz0",
+    "square": {
+      "length": 16,
+      "boundary": "periodic",
+      "t": 1,
+      "U": 8,
+      "n_up": 112,
+      "n_down": 112
+    },
+    "source_sha256": "fe71a654b5948c4bf56130800db2cd05bfcad5dba3f117a674bcb02a73d422e9",
+    "operator_sha256": "df48dc66acace96d7727ef35e21adc64aba5d5005bb79fdb7325d46ef748bb9e"
+  },
+  {
+    "short_id": "KW-0003",
+    "benchmark_id": "heisenberg-square-10x10-pbc-sz0",
+    "square": {
+      "length": 10,
+      "boundary": "periodic",
+      "J1": 1,
+      "J2": 0,
+      "n_up": 50
+    },
+    "source_sha256": "bc515784c473c7d29459edf37307109a1567bc26fd8373cdd9db82bc63d4b2bb",
+    "operator_sha256": "cd2d00b6626c58aa3de582249fce2c32d574e1293dbe6c1334d48bff41cf50e6"
+  },
+  {
+    "short_id": "KW-0004",
+    "benchmark_id": "heisenberg-square-6x6-pbc-sz0",
+    "square": {
+      "length": 6,
+      "boundary": "periodic",
+      "J1": 1,
+      "J2": 0,
+      "n_up": 18
+    },
+    "source_sha256": "2e43692075a17abbef760a3c19befa56b951e58c81f232fe4eb0bf135ee29372",
+    "operator_sha256": "0a056fc72b10e2ad446f2674089d7ca3435670cd4198a63bb1e60e51fc911506"
+  },
+  {
+    "short_id": "KW-0005",
+    "benchmark_id": "heisenberg-square-6x6-obc-sz0",
+    "square": {
+      "length": 6,
+      "boundary": "open",
+      "J1": 1,
+      "J2": 0,
+      "n_up": 18
+    },
+    "source_sha256": "e9882e4bb08aae63dd75f15edcb33804e8bb748f20595cbb27d68370ecbb0eab",
+    "operator_sha256": "36deed76bc40c0a8abac08de992b2f78026a34983d53eab1848e4c5cea24195c"
+  },
+  {
+    "short_id": "KW-0006",
+    "benchmark_id": "hubbard-square-8x8-pbc-u8-n56-sz0",
+    "square": {
+      "length": 8,
+      "boundary": "periodic",
+      "t": 1,
+      "U": 8,
+      "n_up": 28,
+      "n_down": 28
+    },
+    "source_sha256": "9e4db58d50bfa2870d5bfd3aae44d9acf26d74a3287eef5281a0a8c34cf4e3c7",
+    "operator_sha256": "1c50226b5d248936bf498d1c058aa03cc5016a057b9a8e48e3adb66d3a1940cf"
+  }
+]
