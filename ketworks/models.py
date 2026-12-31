@@ -61,14 +61,32 @@ class _Square:
 
         return graph(self)
 
-    def hamiltonian(self, *, hilbert=None):
-        """Return a native NetKet total Hamiltonian on the specified sector."""
+    def hamiltonian(self, *, backend="spec", hilbert=None):
+        """Return the exact operator dictionary or opt into a native NetKet operator.
+
+        The default is the operator section of the JSON download. Only
+        backend="netket" accepts an existing NetKet Hilbert space.
+        """
+        if backend == "spec":
+            if hilbert is not None:
+                raise ValueError('hilbert requires backend="netket"')
+            return self.spec()
+        if backend != "netket":
+            raise ValueError('Expected backend="spec" or backend="netket"')
+
         from ._netket import hamiltonian
 
         return hamiltonian(self, hilbert)
 
     def check_hamiltonian(self, operator):
-        """Raise ValueError if a native operator does not match this problem."""
+        """Check an exact operator dictionary or a supported NetKet operator."""
+        if isinstance(operator, dict):
+            from .catalogue import fingerprint
+
+            if fingerprint(operator) != fingerprint(self.spec()):
+                raise ValueError("Different Hamiltonian specification")
+            return
+
         from ._netket import matches
 
         if not matches(self, operator):

@@ -11,23 +11,28 @@ Six square-lattice instances have [short benchmark IDs and downloadable Hamilton
 
 Pages are marked as drafts until a maintainer has reviewed them.
 
-## NetKet
+## Python interface
 
-If NetKet already works, run `python -m pip install .` from this checkout.
-For a fresh environment, use `python -m pip install '.[netket]'` or
-`python -m pip install '.[netket322]'` for NetKet 3.22.4.
+Run `python -m pip install .` from this checkout. The default Hamiltonian
+is an exact, JSON-compatible dictionary. It needs no numerical libraries.
 
 ```python
 import ketworks as kw
 
 problem = kw.benchmark("KW-0001")
-H = problem.hamiltonian()             # Native NetKet total Hamiltonian
-assert kw.identify(H).id == "KW-0001"
+operator = problem.hamiltonian()
+assert kw.identify(operator).id == "KW-0001"
 other = problem.replace(L=20, J2=0.45)
 ```
 
-See [NetKet conventions and supported models](docs/hamiltonians.md#use-an-existing-netket-workflow)
-for the spin normalization, fermion ordering and sector checks.
+With NetKet installed, request a native operator explicitly.
+
+```python
+H = problem.hamiltonian(backend="netket")
+```
+
+See [NetKet installation and conventions](docs/hamiltonians.md#use-an-existing-netket-workflow)
+for supported versions, spin normalization, fermion ordering and sector checks.
 
 ## Contributing
 

@@ -12,7 +12,7 @@ if find_spec("netket"):
 
 def reference_matrix(problem, hi):
     """Direct action on a tiny occupation basis, including the fermionic parity string."""
-    spec = problem.spec()
+    spec = problem.hamiltonian()
     rows = np.asarray(hi.all_states())
     lookup = {tuple(x): i for i, x in enumerate(rows)}
     matrix = np.zeros((len(rows), len(rows)))
@@ -47,7 +47,7 @@ class NativeOperators(unittest.TestCase):
         for i in range(1, 7):
             p = kw.benchmark(f"KW-{i:04d}")
             with self.subTest(code=p.id):
-                op = p.hamiltonian()
+                op = p.hamiltonian(backend="netket")
                 self.assertIsInstance(op, nk.operator.DiscreteJaxOperator)
                 self.assertEqual(kw.identify(op), p)
                 # Build an independent NetKet graph using distances and colors.
@@ -83,7 +83,7 @@ class NativeOperators(unittest.TestCase):
         ]
         for problem in cases:
             with self.subTest(problem=problem):
-                op = problem.hamiltonian()
+                op = problem.hamiltonian(backend="netket")
                 if isinstance(problem, kw.models.Hubbard):
                     self.assertEqual(op.hilbert.n_fermions_per_spin, (1, 2))
                 else:
@@ -96,7 +96,7 @@ class NativeOperators(unittest.TestCase):
 
     def test_netket_expectation(self):
         problem = kw.models.J1J2(L=3, J2="1/2", sz="1/2")
-        op = problem.hamiltonian()
+        op = problem.hamiltonian(backend="netket")
         state = nk.vqs.FullSumState(
             op.hilbert, nk.models.RBM(alpha=1, param_dtype=float), seed=16
         )
@@ -107,26 +107,30 @@ class NativeOperators(unittest.TestCase):
     def test_existing_hilbert_space_and_mismatches(self):
         problem = kw.benchmark("KW-0004")
         hi = nk.hilbert.Spin(0.5, N=36, total_sz=0)
-        op = problem.hamiltonian(hilbert=hi)
+        op = problem.hamiltonian(backend="netket", hilbert=hi)
         self.assertIs(op.hilbert, hi)
         problem.check_hamiltonian(op.to_numba_operator())
         for bad in (
             op * 4,
             op + 1,
             nk.operator.Heisenberg(hi, problem.graph(), sign_rule=True) / 4,
-            problem.replace(pbc=False).hamiltonian(),
-            problem.replace(sz=1).hamiltonian(),
+            problem.replace(pbc=False).hamiltonian(backend="netket"),
+            problem.replace(sz=1).hamiltonian(backend="netket"),
         ):
             with self.assertRaises(ValueError):
                 problem.check_hamiltonian(bad)
         with self.assertRaises(ValueError):
-            problem.hamiltonian(hilbert=nk.hilbert.Spin(0.5, N=36, total_sz=1))
+            problem.hamiltonian(
+                backend="netket", hilbert=nk.hilbert.Spin(0.5, N=36, total_sz=1)
+            )
         with self.assertRaises(ValueError):
-            kw.identify(kw.benchmark("KW-0006").replace(U=7).hamiltonian())
+            kw.identify(
+                kw.benchmark("KW-0006").replace(U=7).hamiltonian(backend="netket")
+            )
 
     def test_fermion_strings(self):
         problem = kw.benchmark("KW-0006")
-        hi = problem.hamiltonian().hilbert
+        hi = problem.hamiltonian(backend="netket").hilbert
         n = problem.sites
         terms, weights = [], []
         for a, b in nk.graph.Hypercube(length=8, n_dim=2, pbc=True).edges():

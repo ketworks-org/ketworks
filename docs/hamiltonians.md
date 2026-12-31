@@ -14,6 +14,29 @@ and conventions**. Existing links and result files still use that key.
 | [KW-0005](https://ketworks.org/#benchmarks?system=KW-0005) | 6 × 6 | Open | J = 1 | Sᶻ = 0 |
 | [KW-0006](https://ketworks.org/#benchmarks?system=KW-0006) | 8 × 8 | Periodic | t = 1, U = 8 | N↑ = N↓ = 28 |
 
+## Work with exact operators in Python
+
+Run `python -m pip install .` from this checkout with Python 3.11 or newer.
+The catalogue ships with the package and works offline.
+
+```python
+import ketworks as kw
+
+problem = kw.benchmark("KW-0001")
+operator = problem.hamiltonian()
+assert operator["sites"] == 100
+assert kw.identify(operator) == problem
+problem.check_hamiltonian(operator)
+```
+
+The default `backend="spec"` returns a fresh dictionary matching the
+`operator` section of the download. It is equivalent to `problem.spec()`.
+Changing the returned dictionary leaves the problem unchanged.
+`kw.identify` and `check_hamiltonian` compare the exact dictionary,
+including bond order and fraction spelling. To load a complete downloaded
+file, use `kw.load("KW-0001.json")`. Its metadata and operator must match
+the installed catalogue.
+
 ## Use an existing NetKet workflow
 
 From a checkout, use Python 3.11 or newer. Choose the command that fits
@@ -23,26 +46,24 @@ your environment.
 - For a new environment, `python -m pip install '.[netket]'` installs NetKet 3.23 or later in the 3.x series. This extra limits JAX to 0.12.0.1 or earlier because Flax 0.12.12 fails to import with JAX 0.12.2.
 - For a new environment with NetKet 3.22.4, `python -m pip install '.[netket322]'` installs the tested stack with JAX 0.10.1. NetKet 3.22.4 has a separate import failure with JAX 0.12.0.1.
 
-The catalogue ships with the package. Lookups work offline. The website
-build and exact JSON export require no numerical dependencies.
+Request a native operator with `backend="netket"`. The separate `graph()`
+method builds the NetKet spatial graph.
 
 ```python
 import ketworks as kw
 
 problem = kw.benchmark("KW-0001")
-H = problem.hamiltonian()
+H = problem.hamiltonian(backend="netket")
 hi = H.hilbert
 graph = problem.graph()
 assert kw.identify(H).id == "KW-0001"
 ```
 
 For an existing NetKet state on the same Hilbert space, use
-`H = problem.hamiltonian(hilbert=vstate.hilbert)` and
+`H = problem.hamiltonian(backend="netket", hilbert=vstate.hilbert)` and
 `vstate.expect(H).mean / problem.sites` to estimate energy per site.
 If you already have an operator, `problem.check_hamiltonian(H)` raises
-`ValueError` on a mismatch. A downloaded file can also be loaded with
-`kw.load("KW-0001.json")`. This requires the document to match the installed
-catalogue version, including its metadata.
+`ValueError` on a mismatch. Passing `hilbert` requires the NetKet backend.
 
 ### Vary the physics
 
@@ -55,8 +76,7 @@ assert spin.replace(J2=0).id == "KW-0003"
 
 open_square = kw.models.Heisenberg(L=6, pbc=False)
 fermions = kw.models.Hubbard(L=8, U=8, n_up=28, n_down=28)
-H_custom = custom.hamiltonian()
-exact = custom.spec()
+exact = custom.hamiltonian()
 ```
 
 Models are immutable. A replacement resolves its ID from the new parameters.
@@ -65,7 +85,7 @@ boundaries. The spin models use J₁ = 1 and default to total `sz=0`. For odd
 lengths give a half-integer sector, for example `sz="1/2"`. Hubbard uses
 t = 1 and requires both particle counts. A decimal such as 0.45 means 9/20.
 Pass a fraction string for an exact rational like `"1/3"`. The NetKet
-operator uses numerical coefficients. Use `.spec()` for exact values.
+operator uses numerical coefficients. The default dictionary keeps exact values.
 
 ### NetKet conventions and scope
 

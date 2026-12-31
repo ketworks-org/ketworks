@@ -107,12 +107,40 @@ class HamiltonianTests(unittest.TestCase):
                     self.assertEqual(doc["operator_sha256"], fingerprint(doc["operator"]))
                     self.assertEqual(doc["source_sha256"], fingerprint(self.registry[key]))
                     self.assertNotIn("operator", row)
-                    self.assertEqual(kw.load(path), kw.benchmark(ids[key]))
+                    problem = kw.load(path)
+                    self.assertEqual(problem, kw.benchmark(ids[key]))
+                    self.assertEqual(problem.hamiltonian(), doc["operator"])
+                    self.assertEqual(kw.identify(doc["operator"]), problem)
                     doc["operator"]["bonds"][0][2] = -1
                     doc["operator_sha256"] = fingerprint(doc["operator"])
                     path.write_text(json.dumps(doc))
                     with self.assertRaises(ValueError):
                         kw.load(path)
+
+    def test_default_is_an_independent_exact_dictionary(self):
+        problem = kw.benchmark("KW-0001")
+        spec = problem.hamiltonian()
+        self.assertEqual(spec, problem.hamiltonian(backend="spec"))
+        self.assertEqual(spec, json.loads(json.dumps(problem.spec())))
+        problem.check_hamiltonian(spec)
+        spec["bonds"][0][2] = True  # Python treats True and 1 as equal.
+        with self.assertRaises(ValueError):
+            problem.check_hamiltonian(spec)
+        with self.assertRaises(ValueError):
+            kw.identify(spec)
+        self.assertEqual(kw.identify(problem.hamiltonian()), problem)
+        custom = problem.replace(J2="1/3")
+        self.assertIn([0, 11, "1/3"], custom.hamiltonian()["bonds"])
+        custom.check_hamiltonian(custom.hamiltonian())
+        with self.assertRaises(ValueError):
+            kw.identify(custom.hamiltonian())
+
+    def test_explicit_backend_required_for_hilbert(self):
+        problem = kw.benchmark("KW-0002")
+        with self.assertRaisesRegex(ValueError, "hilbert requires"):
+            problem.hamiltonian(hilbert=object())
+        with self.assertRaisesRegex(ValueError, "backend"):
+            problem.hamiltonian(backend="typo")
 
     def test_change_parameters_resolves_the_new_identity(self):
         initial = kw.benchmark("KW-0001")

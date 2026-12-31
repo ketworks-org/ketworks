@@ -92,10 +92,15 @@ def load(path):
 
 
 def identify(operator):
-    """Return the exact supported Ketboard match for an existing NetKet operator."""
-    from ._netket import matches
+    """Identify an exact operator dictionary or an existing NetKet operator."""
+    by_id, by_model = _catalogue()
+    if isinstance(operator, dict):
+        digest = fingerprint(operator)
+        found = [p for p, entry in by_id.values() if entry["operator_sha256"] == digest]
+    else:
+        from ._netket import matches
 
-    found = [p for p in _catalogue()[1] if matches(p, operator)]
+        found = [p for p in by_model if matches(p, operator)]
     if len(found) != 1:
-        raise ValueError("No unique exact Ketboard match for this NetKet operator")
+        raise ValueError("No unique exact Ketboard match for this operator")
     return benchmark(found[0].id)
