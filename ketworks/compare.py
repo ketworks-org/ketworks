@@ -1,0 +1,380 @@
+"""Compare Hamiltonians by their terms, however they were written.
+
+Spin operators are expanded in Pauli strings. Fermion operators are expanded in products
+of 1, Z = 1 - 2n, c and c† on each mode. Both sets are orthogonal under the trace, so the
+Hilbert-Schmidt distance of two operators follows from the coefficients alone. No basis
+state is enumerated.
+"""
+
+from collections import defaultdict
+from dataclasses import dataclass, field
+from fractions import Fraction
+from itertools import product
+import math
+
+from .models import _Problem
+
+# Relative accuracy up to which two operators count as equal, in double and single precision.
+DOUBLE, SINGLE = 1e-9, 1e-6
+
+# Products of ladder operators on one mode, as 2 x 2 matrices in the basis (empty, occupied).
+_LADDER = {0: (0, 1, 0, 0), 1: (0, 0, 1, 0)}
+
+
+@dataclass
+class Expansion:
+    """Coefficients of an operator in an orthogonal basis.
+
+    space is ("spin", sites, up spins), ("fermion", modes per species, counts) or
+    ("boson", sites, particles). A count is None where the number is not conserved. A key of terms is a
+    tuple of (mode, symbol) in ascending order of the modes. Up modes precede down modes.
+    """
+
+    space: tuple
+    terms: dict = field(default_factory=lambda: defaultdict(complex))
+    accuracy: float = DOUBLE
+
+    def add(self, key, value):
+        self.terms[key] += value
+
+    def add_word(self, word, value):
+        """Add a product of ladder operators, given as (mode, dagger) from left to right."""
+        order = sorted(range(len(word)), key=lambda k: word[k][0])
+        value *= _parity(order)
+        by_mode = defaultdict(lambda: (1, 0, 0, 1))
+        for k in order:
+            mode, dagger = word[k]
+            (a, b, c, d), (e, f, g, h) = by_mode[mode], _LADDER[int(dagger)]
+            by_mode[mode] = (a * e + b * g, a * f + b * h, c * e + d * g, c * f + d * h)
+        factors = []
+        for mode, (a, b, c, d) in by_mode.items():
+            parts = [(None, (a + d) / 2), ("Z", (a - d) / 2), ("-", b), ("+", c)]
+            factors.append([(mode, s, x) for s, x in parts if x])
+        for choice in product(*factors):
+            key = tuple((m, s) for m, s, _ in choice if s)
+            self.add(key, value * math.prod(x for *_, x in choice))
+
+    def reduced(self):
+        """Replace the conserved total of Z by its value in the sector.
+
+        A chemical potential or a field along z is then a constant, as it is for every
+        state of the sector.
+        """
+        kind, n, counts = self.space
+        terms = defaultdict(complex, self.terms)
+        if kind != "boson" and counts is not None:
+            for species, count in enumerate(counts):
+                if count is None:
+                    continue
+                keys = [((m, "Z"),) for m in range(species * n, (species + 1) * n)]
+                mean = sum(terms.get(k, 0) for k in keys) / n
+                if mean:
+                    for k in keys:
+                        terms[k] -= mean
+                    # Z is +1 for an up spin and for an empty mode.
+                    total = 2 * count - n if kind == "spin" else n - 2 * count
+                    terms[()] += mean * total
+        return Expansion(self.space, terms, self.accuracy)
+
+    def norm(self, constant=True):
+        return math.sqrt(
+            sum(
+                abs(v) ** 2 / 2 ** sum(s in "+-" for _, s in k)
+                for k, v in self.terms.items()
+                if constant or k
+            )
+        )
+
+    def minus(self, other, scale=1):
+        terms = defaultdict(complex, self.terms)
+        for k, v in other.terms.items():
+            terms[k] -= scale * v
+        return Expansion(self.space, terms, max(self.accuracy, other.accuracy))
+
+
+def _parity(order):
+    """Sign of a permutation."""
+    order, sign = list(order), 1
+    for i in range(len(order)):
+        while order[i] != i:
+            j = order[i]
+            order[i], order[j] = order[j], order[i]
+            sign = -sign
+    return sign
+
+
+def _expand_spec(spec):
+    try:
+        kind, n = spec["kind"], spec["sites"]
+        bonds = [(i, j, float(Fraction(w))) for i, j, w in spec["bonds"]]
+        counts = spec.get("counts")
+        value = {k: float(Fraction(spec[k])) for k in ("U", "V", "h") if k in spec}
+        if kind == "spin":
+            out = Expansion(("spin", n, tuple(counts)))
+            for i, j, w in bonds:
+                for p in "XYZ":
+                    out.add(((i, p), (j, p)), w / 4)
+        elif kind == "ising":
+            out = Expansion(("spin", n, None))
+            for i, j, w in bonds:
+                out.add(((i, "Z"), (j, "Z")), -w)
+            for i in range(n):
+                out.add(((i, "X"),), -value["h"])
+        elif kind in ("hubbard", "spinless"):
+            out = Expansion(("fermion", n, tuple(counts)))
+            for i, j, w in bonds:
+                for s in range(len(counts)):
+                    a, b = i + s * n, j + s * n
+                    out.add_word(((a, 1), (b, 0)), -w)
+                    out.add_word(((b, 1), (a, 0)), -w)
+            pairs = (
+                [(i, i + n, value["U"]) for i in range(n)]
+                if kind == "hubbard"
+                else [(i, j, value["V"]) for i, j, _ in bonds]
+            )
+            for a, b, w in pairs:
+                out.add_word(((a, 1), (a, 0), (b, 1), (b, 0)), w)
+        elif kind == "boson":
+            out = Expansion(("boson", n, tuple(counts)))
+            for i, j, w in bonds:
+                add_boson_hop(out, i, j, -w)
+            for i in range(n):
+                out.add(((i, "n(n-1)"),), value["U"] / 2)
+        else:
+            raise ValueError(f"Unknown kind {kind!r}")
+    except (KeyError, TypeError) as exc:
+        raise ValueError("Expected an operator dictionary") from exc
+    return out
+
+
+def add_boson_hop(out, i, j, value):
+    out.add(((i, "+"), (j, "-")), value)
+    out.add(((i, "-"), (j, "+")), value)
+
+
+def expand(operator):
+    """Expand a problem, an operator dictionary or a supported NetKet operator."""
+    if isinstance(operator, _Problem):
+        operator = operator.spec()
+    if isinstance(operator, dict):
+        return _expand_spec(operator).reduced()
+    from ._netket import expand as expand_netket
+
+    return expand_netket(operator).reduced()
+
+
+def distance(a, b):
+    """Hilbert-Schmidt distance of two Hamiltonians, in their energy unit.
+
+    This is sqrt(Tr |A - B|² / D) over the D states without particle-number constraint.
+    It vanishes when the operators agree on the sector, whatever classes, order of terms or
+    normal ordering were used to write them. Terms that are constant in the sector count
+    through their value. For bosons, whose trace diverges, it is the norm of the difference
+    of the coefficients.
+
+    Site numbering, sign rules, constants and units matter: see `recognize`.
+    """
+    a, b = expand(a), expand(b)
+    if a.space != b.space:
+        raise ValueError(
+            f"Different Hilbert spaces or sectors: {a.space} and {b.space}"
+        )
+    return a.minus(b).norm()
+
+
+def same(a, b):
+    """Whether two expansions agree within the numerical accuracy of their couplings."""
+    if a.space != b.space:
+        return False
+    difference = a.minus(b)
+    return difference.norm() <= difference.accuracy * max(b.norm(), a.norm())
+
+
+@dataclass(frozen=True)
+class Match:
+    """operator = scale * problem + shift, after relabeling and signs.
+
+    Site i of the operator is site sites[i] of the problem. signs[m] = -1 where the basis
+    differs by a sign: a rotation by π about z for a spin, c → -c for a fermion mode. Modes
+    are numbered as in the operator dictionary, up before down.
+    """
+
+    problem: _Problem
+    scale: float
+    shift: float
+    sites: tuple
+    signs: tuple
+
+    def energy(self, value):
+        """Convert an energy of the operator to the unit and total energy of the problem."""
+        return (value - self.shift) / self.scale
+
+
+def _flips(kind, symbol):
+    return symbol in ("XY" if kind == "spin" else "+-")
+
+
+def _relabel(a, sites):
+    """Move site i to sites[i], with the sign of reordering fermions."""
+    kind, n, _ = a.space
+    out = Expansion(a.space, accuracy=a.accuracy)
+    for key, value in a.terms.items():
+        moved = [(sites[m % n] + m // n * n, s) for m, s in key]
+        if kind == "fermion":
+            odd = [m for m, s in moved if s in "+-"]
+            rank = {m: r for r, m in enumerate(sorted(odd))}
+            value = value * _parity([rank[m] for m in odd])
+        out.add(tuple(sorted(moved)), value)
+    return out
+
+
+def _gauge(a, b):
+    """Signs on the modes that bring a as close to b as a spanning tree allows."""
+    kind, n, counts = a.space
+    modes = n * (len(counts) if kind == "fermion" else 1)
+    if kind == "boson":
+        kind = "fermion"
+    links = defaultdict(list)
+    for key, value in a.terms.items():
+        ends = [m for m, s in key if _flips(kind, s)]
+        target = b.terms.get(key, 0)
+        ratio = (value * complex(target).conjugate()).real
+        if ratio and len(ends) in (1, 2):
+            # A term on a single mode fixes its sign relative to an extra node.
+            i, j = ends if len(ends) == 2 else (ends[0], modes)
+            links[i].append((j, 1 if ratio > 0 else -1))
+            links[j].append((i, 1 if ratio > 0 else -1))
+    signs = [0] * (modes + 1)
+    for root in [modes, *range(modes)]:
+        if signs[root]:
+            continue
+        signs[root] = 1
+        stack = [root]
+        while stack:
+            i = stack.pop()
+            for j, s in links[i]:
+                if not signs[j]:
+                    signs[j] = signs[i] * s
+                    stack.append(j)
+    out = Expansion(a.space, accuracy=a.accuracy)
+    for key, value in a.terms.items():
+        out.add(key, value * math.prod(signs[m] for m, s in key if _flips(kind, s)))
+    return out, tuple(signs[:modes])
+
+
+def _coupling_graph(a, scale):
+    """Sites and pairs of sites, each labeled by the size of its couplings."""
+    n = a.space[1]
+    labels = defaultdict(list)
+    for key, value in a.terms.items():
+        size = abs(value) / scale
+        if not key or size < 10 * a.accuracy:
+            continue
+        support = sorted({m % n for m, _ in key})
+        if len(support) > 2:
+            return None
+        text = tuple((support.index(m % n), m // n, s) for m, s in key)
+        labels[tuple(support)].append((text, round(size, 5)))
+    out = {}
+    for support, terms in labels.items():
+        swapped = [(tuple(sorted((1 - p, f, s) for p, f, s in t)), v) for t, v in terms]
+        plain = [(tuple(sorted(t)), v) for t, v in terms]
+        out[support] = repr(
+            min(sorted(plain), sorted(swapped)) if len(support) == 2 else sorted(plain)
+        )
+    return out
+
+
+def _relabelings(a, b, scale):
+    """Candidate site maps from a to b: the identity, then graph isomorphisms."""
+    n = a.space[1]
+    yield tuple(range(n))
+    first, second = _coupling_graph(a, scale), _coupling_graph(b, 1)
+    if first is None or second is None:
+        return
+    if sorted(first.values()) != sorted(second.values()):
+        return
+    try:
+        import igraph
+    except ImportError as exc:
+        raise ImportError(
+            "Matching site numberings needs igraph (part of NetKet)"
+        ) from exc
+    palette = {t: k + 1 for k, t in enumerate(sorted(set(first.values())))}
+
+    def build(graph):
+        # Bliss colors vertices only, so each coupling becomes a vertex between its sites.
+        pairs = [s for s in graph if len(s) == 2]
+        colors = [palette.get(graph.get((i,)), 0) for i in range(n)]
+        colors += [len(palette) + palette[graph[p]] for p in pairs]
+        edges = [(i, n + k) for k, p in enumerate(pairs) for i in p]
+        return igraph.Graph(n=n + len(pairs), edges=edges), colors
+
+    (g, cg), (h, ch) = build(first), build(second)
+    if g.vcount() != h.vcount():
+        return
+    found, *maps = g.isomorphic_bliss(
+        h, color1=cg, color2=ch, return_mapping_12=True, return_mapping_21=True
+    )
+    if not found:
+        return
+    # Releases of igraph disagree on which map is which. Keep the one that carries edges.
+    edges = {frozenset(e) for e in h.get_edgelist()}
+    maps = [
+        p
+        for p in maps
+        if all(frozenset((p[i], p[j])) in edges for i, j in g.get_edgelist())
+    ]
+    if not maps:
+        return
+    sites = maps[0][:n]
+    # Sizes of couplings do not show signs, such as the direction of an antiperiodic
+    # boundary. Follow the map by symmetries of the target, up to a fixed number.
+    generators = h.automorphism_group(color=ch)
+    queue, seen = [tuple(sites)], {tuple(sites)}
+    for sites in queue:
+        yield sites
+        for generator in generators:
+            image = tuple(generator[s] for s in sites)
+            if image not in seen and len(seen) < 64:
+                seen.add(image)
+                queue.append(image)
+
+
+def recognize(operator, problems=None):
+    """Find the benchmark that an operator represents up to a change of convention.
+
+    Beyond `identify`, this allows a constant, a positive overall factor, another site
+    numbering and signs of the basis states, such as Marshall's rule. The result converts
+    energies: `recognize(H).energy(E) / problem.sites`. Candidates are the catalogue or
+    the given problems.
+
+    A negative factor, a particle-hole transformation or an exchange of up and down spins
+    in a polarized sector is not tried, so a failure does not prove that two models differ.
+    """
+    if problems is None:
+        from .catalogue import _catalogue
+
+        problems = _catalogue()[1]
+    a = expand(operator)
+    size = a.norm(constant=False)
+    if not size:
+        raise ValueError("The operator is a constant")
+    for problem in problems:
+        if problem._space() != a.space:
+            continue
+        b = expand(problem)
+        reference = b.norm(constant=False)
+        scale = size / reference
+        limit = max(a.accuracy, b.accuracy) * size
+        for sites in _relabelings(a, b, scale):
+            moved, signs = _gauge(_relabel(a, sites), b)
+            difference = moved.minus(b, scale)
+            if difference.norm(constant=False) <= limit:
+                shift = difference.terms.get((), 0)
+                n = a.space[1]
+                signs = tuple(
+                    signs[sites[m % n] + m // n * n] for m in range(len(signs))
+                )
+                return Match(problem, scale, complex(shift).real, sites, signs)
+    raise ValueError("No Ketboard match for this operator up to convention")

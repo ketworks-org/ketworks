@@ -6,7 +6,7 @@ from importlib.resources import files
 import json
 from pathlib import Path
 
-from .models import Hubbard, J1J2
+from .models import MODELS
 
 
 def fingerprint(value):
@@ -21,35 +21,34 @@ def _unique(pairs):
     return obj
 
 
-def from_square(spec):
-    length = spec["length"]
-    pbc = spec["boundary"] == "periodic"
-    if "U" in spec:
-        return Hubbard(
-            L=length, pbc=pbc, U=spec["U"], n_up=spec["n_up"], n_down=spec["n_down"]
-        )
-    return J1J2(L=length, pbc=pbc, J2=spec["J2"], sz=spec["n_up"] - length**2 / 2)
+def from_description(data):
+    """Build the problem stored in a catalogue entry."""
+    if type(data) is not dict or data.get("model") not in MODELS:
+        raise ValueError("Unknown model in Hamiltonian catalogue")
+    arguments = {k: v for k, v in data.items() if k != "model"}
+    try:
+        problem = MODELS[data["model"]](**arguments)
+    except TypeError as exc:
+        raise ValueError(f"Invalid arguments for {data['model']}") from exc
+    # Exactly one spelling per problem: no floats, booleans for numbers or missing fields.
+    if fingerprint(problem.describe()) != fingerprint(data):
+        raise ValueError("Problem is not in its canonical form")
+    return problem
 
 
 def document(entry, problem):
     operator = problem.spec()
     if fingerprint(operator) != entry["operator_sha256"]:
         raise ValueError(f"{entry['short_id']}: changed Hamiltonian")
-    spin = isinstance(problem, J1J2)
-    unit = ("J1" if problem.J2 else "J") if spin else "t"
     return {
         **entry,
         "schema_version": 1,
         "operator": operator,
-        "unit": unit,
+        "unit": problem.unit,
         "energy_per": "site",
         "constant_shift": 0,
-        "site_order": "i = x + length*y, zero-based",
-        "convention": (
-            "S = Pauli/2, J S_i · S_j once per bond, no exchange sign reversal"
-            if spin
-            else "Up modes then down modes, -t hopping both ways per spin, onsite U only"
-        ),
+        "site_order": problem._cluster.order(),
+        "convention": problem.convention,
     }
 
 
@@ -62,7 +61,7 @@ def _catalogue():
     by_id, by_model = {}, {}
     for entry in entries:
         code = entry["short_id"]
-        model = from_square(entry["square"])
+        model = from_description(entry["problem"])
         if code in by_id or model in by_model:
             raise ValueError("Ambiguous benchmark mapping")
         by_id[code] = (model, entry)
@@ -102,9 +101,12 @@ def identify(operator):
         digest = fingerprint(operator)
         found = [p for p, entry in by_id.values() if entry["operator_sha256"] == digest]
     else:
-        from ._netket import matches
+        from .compare import expand, same
 
-        found = [p for p in by_model if matches(p, operator)]
+        a = expand(operator)
+        found = [p for p in by_model if p._space() == a.space and same(a, expand(p))]
     if len(found) != 1:
-        raise ValueError("No unique exact Ketboard match for this operator")
+        raise ValueError(
+            "No unique exact Ketboard match. kw.recognize allows other conventions"
+        )
     return benchmark(found[0].id)

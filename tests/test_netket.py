@@ -1,5 +1,6 @@
 """Integration checks against native NetKet. Run on CPU in a separate CI job."""
 
+from fractions import Fraction
 from importlib.util import find_spec
 import unittest
 
@@ -14,29 +15,52 @@ if find_spec("netket"):
 def reference_matrix(problem, hi):
     """Direct action on a tiny occupation basis, including the fermionic parity string."""
     spec = problem.hamiltonian()
+    kind, n = spec["kind"], problem.sites
+    bonds = [(a, b, float(Fraction(w))) for a, b, w in spec["bonds"]]
+    value = {k: float(Fraction(spec[k])) for k in ("U", "V", "h") if k in spec}
     rows = np.asarray(hi.all_states())
     lookup = {tuple(x): i for i, x in enumerate(rows)}
     matrix = np.zeros((len(rows), len(rows)))
-    n = problem.sites
     for i, x in enumerate(rows):
-        if spec["kind"] == "spin":
-            for a, b, j in spec["bonds"]:
-                j = 0.5 if j == "1/2" else j
+
+        def connect(y, element):
+            matrix[i, lookup[tuple(y)]] += element
+
+        if kind == "spin":
+            for a, b, j in bonds:
                 matrix[i, i] += j * x[a] * x[b] / 4
                 if x[a] != x[b]:
                     y = x.copy()
                     y[a], y[b] = x[b], x[a]
-                    matrix[i, lookup[tuple(y)]] += j / 2
+                    connect(y, j / 2)
+        elif kind == "ising":
+            matrix[i, i] = -sum(j * x[a] * x[b] for a, b, j in bonds)
+            for a in range(n):
+                y = x.copy()
+                y[a] = -x[a]
+                connect(y, -value["h"])
+        elif kind == "boson":
+            matrix[i, i] = value["U"] / 2 * np.sum(x * (x - 1.0))
+            for a, b, j in bonds:
+                for c, d in ((a, b), (b, a)):
+                    if x[d]:
+                        y = x.copy()
+                        y[c], y[d] = x[c] + 1, x[d] - 1
+                        connect(y, -j * ((x[c] + 1) * x[d]) ** 0.5)
         else:
-            matrix[i, i] = spec["U"] * np.dot(x[:n], x[n:])
-            for a, b, t in spec["bonds"]:
-                for k in (0, n):
+            blocks = (0, n) if kind == "hubbard" else (0,)
+            if kind == "hubbard":
+                matrix[i, i] = value["U"] * np.dot(x[:n], x[n:])
+            else:
+                matrix[i, i] = value["V"] * sum(x[a] * x[b] for a, b, _ in bonds)
+            for a, b, t in bonds:
+                for k in blocks:
                     if x[a + k] == x[b + k]:
                         continue
                     y = x.copy()
                     y[a + k], y[b + k] = x[b + k], x[a + k]
                     odd = int(x[a + k + 1 : b + k].sum()) % 2
-                    matrix[i, lookup[tuple(y)]] += t if odd else -t
+                    connect(y, t if odd else -t)
     return matrix
 
 
@@ -78,8 +102,8 @@ class NativeOperators(unittest.TestCase):
 
     def test_whole_catalogue_round_trips(self):
         # Larger lattices repeat the same construction and only take longer.
-        problems = [p for p in _catalogue()[1] if p.sites <= 144]
-        self.assertGreater(len(problems), 80)
+        problems = [p for p in _catalogue()[1] if p.sites <= 108]
+        self.assertGreater(len(problems), 150)
         for p in problems:
             with self.subTest(code=p.id):
                 self.assertEqual(kw.identify(p.hamiltonian(backend="netket")), p)
@@ -102,6 +126,202 @@ class NativeOperators(unittest.TestCase):
                 np.testing.assert_array_equal(
                     op.to_dense(), reference_matrix(problem, op.hilbert)
                 )
+
+    def test_matrix_elements_of_every_model_and_lattice(self):
+        m = kw.models
+        # Lengths of all bonds are checked without NetKet. Each case compiles its operator,
+        # so keep one per combination of terms, boundary and kind of cluster.
+        cases = [
+            m.J1J2(L=4, lattice="triangular", pbc=False, sz=6, J2=0.125),
+            m.Heisenberg(L=((3, 0), (-2, 2)), lattice="kagome", sz=7),
+            m.ShastrySutherland(L=4, J=0.8, sz=6),
+            m.Ising(L=3, h=3),
+            m.Hubbard(L=((3, 1), (-1, 3)), U=4, n_up=2, n_down=1),
+            m.Hubbard(L=(3, 4), pbc=(True, "anti"), U=8, tp=-0.25, n_up=1, n_down=2),
+            m.TV(L=(3, 4), pbc=(True, "anti"), V=1.5, n=2),
+            m.BoseHubbard(L=3, U=17, n=3),
+        ]
+        for problem in cases:
+            with self.subTest(problem=problem):
+                op = problem.hamiltonian(backend="netket")
+                expected = reference_matrix(problem, op.hilbert)
+                np.testing.assert_allclose(op.to_dense(), expected, atol=1e-12)
+                problem.check_hamiltonian(op)
+                self.assertLess(kw.distance(op, problem), 1e-12)
+
+    def test_distance_is_the_trace_norm(self):
+        # Without a sector the definition can be evaluated on dense matrices.
+        hi = nk.hilbert.Spin(0.5, N=4)
+        x, y, z = (
+            nk.operator.spin.sigmax,
+            nk.operator.spin.sigmay,
+            nk.operator.spin.sigmaz,
+        )
+        a = 0.3 * x(hi, 0) @ y(hi, 2) + z(hi, 1) @ z(hi, 3) - 2.0 * y(hi, 1)
+        a = a + 0.7 * x(hi, 3) @ y(hi, 1) @ z(hi, 0)
+        b = nk.operator.PauliStrings(
+            hi, ["XIYI", "IZIZ", "IYII", "ZYIX", "IIII"], [0.1, 1.5, -2.0, 0.7, 0.25]
+        )
+        fermi = nk.hilbert.SpinOrbitalFermions(4)
+        create, destroy = nk.operator.fermion.create, nk.operator.fermion.destroy
+        c = create(fermi, 0) @ destroy(fermi, 2) + 0.4 * create(fermi, 3) @ create(
+            fermi, 1
+        )
+        c = c + 2.0 * destroy(fermi, 1) @ create(fermi, 1) @ create(fermi, 2) @ destroy(
+            fermi, 3
+        )
+        d = 0.5 * nk.operator.fermion.number(fermi, 1) - 1.0 * destroy(
+            fermi, 2
+        ) @ create(fermi, 0)
+        for first, second in ((a, b), (c, d)):
+            delta = first.to_dense() - second.to_dense()
+            expected = (np.sum(np.abs(delta) ** 2) / len(delta)) ** 0.5
+            self.assertAlmostEqual(kw.distance(first, second), expected)
+
+    def test_same_operator_written_differently(self):
+        m, op = kw.models, nk.operator
+        ising = m.Ising(L=4, h=3)
+        hi = ising.hamiltonian(backend="netket").hilbert
+        bonds = ising.graph().edges()
+        z, x = op.spin.sigmaz, op.spin.sigmax
+        local = sum(
+            (-1.0 * z(hi, i) @ z(hi, j) for i, j in bonds), start=op.LocalOperator(hi)
+        )
+        local = local - 3.0 * sum(
+            (x(hi, i) for i in range(16)), start=op.LocalOperator(hi)
+        )
+        strings = ["".join("Z" if k in e else "I" for k in range(16)) for e in bonds]
+        fields = ["".join("X" if k == i else "I" for k in range(16)) for i in range(16)]
+        pauli = op.PauliStrings(hi, strings + fields, [-1.0] * len(bonds) + [-3.0] * 16)
+        mixed = 0.5 * local + 0.5 * pauli
+        native = op.Ising(hi, ising.graph(), h=3.0, J=-1.0)
+        for other in (local, pauli, mixed, native, native.to_numba_operator()):
+            with self.subTest(operator=type(other).__name__):
+                ising.check_hamiltonian(other)
+        self.assertAlmostEqual(kw.distance(native, ising.replace(h=2)), 4)
+
+        spin = kw.benchmark("KW-0004")
+        hi, g = spin.hamiltonian(backend="netket").hilbert, spin.graph()
+        sm, sp = op.spin.sigmam, op.spin.sigmap
+        flips = sum(
+            (
+                0.5 * (sp(hi, i) @ sm(hi, j) + sm(hi, i) @ sp(hi, j))
+                + 0.25 * op.spin.sigmaz(hi, i) @ op.spin.sigmaz(hi, j)
+                for i, j in g.edges()
+            ),
+            start=op.LocalOperator(hi, dtype=complex),
+        )
+        # A uniform field is a constant at total Sz = 0.
+        field = sum(
+            (op.spin.sigmaz(hi, i) for i in range(36)), start=op.LocalOperator(hi)
+        )
+        self.assertEqual(kw.identify(flips), spin)
+        self.assertEqual(kw.identify(flips + 0.7 * field), spin)
+
+        hubbard = kw.benchmark("KW-0006")
+        H = hubbard.hamiltonian(backend="netket")
+        hi, g = H.hilbert, hubbard.graph()
+        c, cd, n = op.fermion.destroy, op.fermion.create, op.fermion.number
+        hop, repulsion = 0.0, 0.0
+        for i, j in g.edges():
+            for s in (-1, 1):
+                hop = hop + cd(hi, i, s) @ c(hi, j, s) + cd(hi, j, s) @ c(hi, i, s)
+        for i in range(64):
+            repulsion = repulsion + (n(hi, i, 1) - 0.5) @ (n(hi, i, -1) - 0.5)
+        symmetric = -1.0 * hop + 8.0 * repulsion
+        # The particle-hole symmetric form differs by U (N/4 - N_e/2) in the sector.
+        self.assertAlmostEqual(
+            kw.distance(symmetric, hubbard), 8 * abs(64 / 4 - 56 / 2)
+        )
+        match = kw.recognize(symmetric)
+        self.assertEqual(match.problem, hubbard)
+        self.assertAlmostEqual(match.shift, 8 * (64 / 4 - 56 / 2))
+        self.assertEqual(kw.identify(symmetric - match.shift), hubbard)
+
+    def test_recognize_other_conventions(self):
+        m, op = kw.models, nk.operator
+        # NetKet's defaults: Pauli matrices, Marshall signs and its own site numbering.
+        graph = nk.graph.Grid((6, 6), pbc=False)
+        hi = nk.hilbert.Spin(0.5, N=36, total_sz=0)
+        netket = op.Heisenberg(hi, graph, sign_rule=True) + 2.5
+        with self.assertRaises(ValueError):
+            kw.identify(netket)
+        match = kw.recognize(netket)
+        self.assertEqual(match.problem.id, "KW-0005")
+        self.assertAlmostEqual(match.scale, 4)
+        self.assertAlmostEqual(match.shift, 2.5)
+        self.assertAlmostEqual(match.energy(4 * -21.0 + 2.5), -21.0)
+
+        small = [
+            (
+                op.Heisenberg(
+                    nk.hilbert.Spin(0.5, N=12, total_sz=0),
+                    nk.graph.Grid((4, 3), pbc=False),
+                ),
+                m.Heisenberg(L=(3, 4), pbc=False),
+            ),
+            (
+                op.Heisenberg(
+                    nk.hilbert.Spin(0.5, N=12, total_sz=0),
+                    nk.graph.Kagome((2, 2)),
+                    sign_rule=False,
+                ),
+                m.Heisenberg(L=2, lattice="kagome"),
+            ),
+            (
+                op.Ising(
+                    nk.hilbert.Spin(0.5, N=12),
+                    nk.graph.Grid((4, 3), pbc=False),
+                    h=-2.0,
+                    J=-2.0,
+                ),
+                m.Ising(L=(4, 3), pbc=False, h=1),
+            ),
+            (
+                op.FermiHubbardJax(
+                    nk.hilbert.SpinOrbitalFermions(
+                        12, s=0.5, n_fermions_per_spin=(1, 2)
+                    ),
+                    nk.graph.Grid((4, 3), pbc=[True, True]),
+                    t=[-2.0] * 24,
+                    U=6.0,
+                ),
+                None,
+            ),
+        ]
+        for operator, problem in small[:3]:
+            with self.subTest(problem=problem):
+                match = kw.recognize(operator, [problem])
+                self.check_map(operator, match)
+        # Odd rings are not bipartite, so the sign of the hopping matters there.
+        problem = m.Hubbard(L=(4, 3), U=3, n_up=2, n_down=1)
+        with self.assertRaises(ValueError):
+            kw.recognize(small[3][0], [problem])
+        # On a 4 x 4 torus it does not. Relabel the sites and flip the antiperiodic direction.
+        problem = m.Hubbard(L=4, pbc=(True, "anti"), U=3, n_up=1, n_down=1)
+        turned = {(i % 4 * 4 + i // 4): i for i in range(16)}
+        hopping = {
+            tuple(sorted((turned[i], turned[j]))): -2.0 * float(w)
+            for i, j, w in problem.spec()["bonds"]
+        }
+        graph = nk.graph.Graph(edges=list(hopping), n_nodes=16)
+        operator = op.FermiHubbardJax(
+            problem.hamiltonian(backend="netket").hilbert,
+            graph,
+            t=[hopping[tuple(sorted(e))] for e in graph.edges()],
+            U=6.0,
+        )
+        match = kw.recognize(operator, [problem])
+        self.assertAlmostEqual(match.scale, 2)
+        self.check_map(operator, match)
+
+    def check_map(self, operator, match):
+        """The map must be exact, so both operators have the same spectrum."""
+        problem = match.problem
+        self.assertEqual(sorted(match.sites), list(range(problem.sites)))
+        a = np.linalg.eigvalsh(operator.to_dense())
+        b = np.linalg.eigvalsh(problem.hamiltonian(backend="netket").to_dense())
+        np.testing.assert_allclose(a, match.scale * b + match.shift, atol=1e-9)
 
     def test_netket_expectation(self):
         problem = kw.models.J1J2(L=3, J2="1/2", sz="1/2")

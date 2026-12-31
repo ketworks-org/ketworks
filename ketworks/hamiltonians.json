@@ -2,12 +2,13 @@
   {
     "short_id": "KW-0001",
     "benchmark_id": "j1j2-square-10x10-pbc-j2-0p5-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "1/2",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/2"
     },
     "source_sha256": "f1fbe519fe28cd87c029405f7c6d3bfab612186b91d3840fe3b3763e26f4d8ef",
     "operator_sha256": "57e0270c2b76e5260782cb4963102d32821d5838a7e54c186c1b080b77682584"
@@ -15,13 +16,15 @@
   {
     "short_id": "KW-0002",
     "benchmark_id": "hubbard-square-16x16-pbc-u8-n224-sz0",
-    "square": {
-      "length": 16,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 16,
+      "pbc": true,
+      "lattice": "square",
       "U": 8,
       "n_up": 112,
-      "n_down": 112
+      "n_down": 112,
+      "tp": 0
     },
     "source_sha256": "e68fa6a3b2ae180dedadd492e61a307e2b5af25a93382532e44ba975bda66aca",
     "operator_sha256": "df48dc66acace96d7727ef35e21adc64aba5d5005bb79fdb7325d46ef748bb9e"
@@ -29,12 +32,13 @@
   {
     "short_id": "KW-0003",
     "benchmark_id": "heisenberg-square-10x10-pbc-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "3e4891a8476fbc3f70d702df89db027e78e3abaa32fecdeda9dc550ae1f3b103",
     "operator_sha256": "cd2d00b6626c58aa3de582249fce2c32d574e1293dbe6c1334d48bff41cf50e6"
@@ -42,12 +46,13 @@
   {
     "short_id": "KW-0004",
     "benchmark_id": "heisenberg-square-6x6-pbc-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "ee569763b73681510ada0f21b58c8172c29b02b73fde949c685bcc07079c50e5",
     "operator_sha256": "0a056fc72b10e2ad446f2674089d7ca3435670cd4198a63bb1e60e51fc911506"
@@ -55,12 +60,13 @@
   {
     "short_id": "KW-0005",
     "benchmark_id": "heisenberg-square-6x6-obc-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "f18fd91e7123f4460fbde1f459741d71bfd839748745f500bc344e69392c9c7b",
     "operator_sha256": "36deed76bc40c0a8abac08de992b2f78026a34983d53eab1848e4c5cea24195c"
@@ -68,13 +74,15 @@
   {
     "short_id": "KW-0006",
     "benchmark_id": "hubbard-square-8x8-pbc-u8-n56-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
       "U": 8,
       "n_up": 28,
-      "n_down": 28
+      "n_down": 28,
+      "tp": 0
     },
     "source_sha256": "7e58a25b2c27fd39627596fdfb3e7d0ea9080c842d0d8c24acf469f694453e07",
     "operator_sha256": "1c50226b5d248936bf498d1c058aa03cc5016a057b9a8e48e3adb66d3a1940cf"
@@ -82,12 +90,13 @@
   {
     "short_id": "KW-0007",
     "benchmark_id": "heisenberg-square-8x8-pbc-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 32
+    "problem": {
+      "model": "J1J2",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "47194bfe2e2a6a945efd28c6ebf446d3b9c6080ad6656b9cb8c49050d38f972f",
     "operator_sha256": "f2d34e5db34977db81ce3be3de68acc4882ccf90408793a740d5d10918009b44"
@@ -95,12 +104,13 @@
   {
     "short_id": "KW-0008",
     "benchmark_id": "heisenberg-square-12x12-pbc-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 72
+    "problem": {
+      "model": "J1J2",
+      "L": 12,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "89fa9d03bab48cef8b2d87cce01057947edc9685b0fe115917d19efbbcd5231f",
     "operator_sha256": "ae6522b11cdedd9fc1b1a5f2254eb44296c2c89f793d859ec4a546536e398ff3"
@@ -108,12 +118,13 @@
   {
     "short_id": "KW-0009",
     "benchmark_id": "heisenberg-square-14x14-pbc-sz0",
-    "square": {
-      "length": 14,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 98
+    "problem": {
+      "model": "J1J2",
+      "L": 14,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "1783efd4c8cd5243ee71d27d51806d0572ac3613824b242eb071905dbfe8dad7",
     "operator_sha256": "6505a81e227495679d8f7375d819bbe94dadc9de6d5b9e5f2ff7c198710f0067"
@@ -121,12 +132,13 @@
   {
     "short_id": "KW-0010",
     "benchmark_id": "heisenberg-square-16x16-pbc-sz0",
-    "square": {
-      "length": 16,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 128
+    "problem": {
+      "model": "J1J2",
+      "L": 16,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "264a27dffcdb985a909e3fbf41aaf65494eea7c51e5a78e264ae5fc87952614b",
     "operator_sha256": "102ab4895c1dc671f4a24ff2f5208b5b24813814c8f574f29e1b02e43ff4a762"
@@ -134,12 +146,13 @@
   {
     "short_id": "KW-0011",
     "benchmark_id": "heisenberg-square-18x18-pbc-sz0",
-    "square": {
-      "length": 18,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 162
+    "problem": {
+      "model": "J1J2",
+      "L": 18,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "8bc876a0e9cd1562ef47a793a4fe5cf37a7c234e5762dc1915085d8c602020dc",
     "operator_sha256": "23d97e24f0e86fde18f48451143d4b7a44b8846a25224e35dc7a9cc05ad4f0e0"
@@ -147,12 +160,13 @@
   {
     "short_id": "KW-0012",
     "benchmark_id": "heisenberg-square-20x20-pbc-sz0",
-    "square": {
-      "length": 20,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 200
+    "problem": {
+      "model": "J1J2",
+      "L": 20,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "e9d0c8f344cdf4bc52a2baea6db24790f1e13f49e193927804090bb61f7785d9",
     "operator_sha256": "3277ae2d009f4ab5dff5d3677c9a143c07cd4c8098f65a9eff77ea66bbbea8aa"
@@ -160,12 +174,13 @@
   {
     "short_id": "KW-0013",
     "benchmark_id": "heisenberg-square-24x24-pbc-sz0",
-    "square": {
-      "length": 24,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 288
+    "problem": {
+      "model": "J1J2",
+      "L": 24,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "74189744aec346ae201a904ad54afaa49616e14c1f74bc054e249e03be6bcc18",
     "operator_sha256": "45123497d7666c117f67f88c0e097664e4d9c9dda4ee2528936f43397a2af48a"
@@ -173,12 +188,13 @@
   {
     "short_id": "KW-0014",
     "benchmark_id": "heisenberg-square-28x28-pbc-sz0",
-    "square": {
-      "length": 28,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 392
+    "problem": {
+      "model": "J1J2",
+      "L": 28,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "f883a481d1a329984e714ec71c9d9ee22ff27a2a8a8e4a5e02708db891f90353",
     "operator_sha256": "9e4b1d57d7a22f122900ea96ed451a6d59f4802d0b9989ca3810a583240fea67"
@@ -186,12 +202,13 @@
   {
     "short_id": "KW-0015",
     "benchmark_id": "heisenberg-square-32x32-pbc-sz0",
-    "square": {
-      "length": 32,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 512
+    "problem": {
+      "model": "J1J2",
+      "L": 32,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "4192742e7972f1e75c7925745534c8b05453aabf6592e3559f5b5cc909daf415",
     "operator_sha256": "da690ba8b93310b9147012216fc59103eadb4d42370fe8c87a129d792ce720fd"
@@ -199,12 +216,13 @@
   {
     "short_id": "KW-0016",
     "benchmark_id": "heisenberg-square-8x8-obc-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 32
+    "problem": {
+      "model": "J1J2",
+      "L": 8,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "cf811af7601b5cbc8f490a35bc1a98d63cde2bcde791230a481381c94322f7b4",
     "operator_sha256": "b2c0ce79cb8210c728d35f9a21eca54660f6c186090b752b3d71124a3e237810"
@@ -212,12 +230,13 @@
   {
     "short_id": "KW-0017",
     "benchmark_id": "heisenberg-square-10x10-obc-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "7863008e0450bce921badc24ce6c279bae03d85b0a5a974fafc0001b2a1f2f0a",
     "operator_sha256": "97f6237b0f4985af0bd7bfd916c6187a9b4c210af7097fc5bc89e6e15033a03e"
@@ -225,12 +244,13 @@
   {
     "short_id": "KW-0018",
     "benchmark_id": "heisenberg-square-12x12-obc-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 72
+    "problem": {
+      "model": "J1J2",
+      "L": 12,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "3c268473125d906bd6b1a71f36e7cafad6f72013facd8548c543bd8b8c79ce48",
     "operator_sha256": "b250e5bed4bf430632aeaacbb11ee8d9b888498e3a9b36b93e0dc8d9f3cbcd6d"
@@ -238,12 +258,13 @@
   {
     "short_id": "KW-0019",
     "benchmark_id": "heisenberg-square-14x14-obc-sz0",
-    "square": {
-      "length": 14,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 98
+    "problem": {
+      "model": "J1J2",
+      "L": 14,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "7e61b0da77172f1ca2c0c27521bb66f7c6f12535dfda46733a2a657abd0ef311",
     "operator_sha256": "f2d70fea6a5754890cbefe0947e72605009d2fe5ab5fef7844323a206ff4f610"
@@ -251,12 +272,13 @@
   {
     "short_id": "KW-0020",
     "benchmark_id": "heisenberg-square-16x16-obc-sz0",
-    "square": {
-      "length": 16,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 128
+    "problem": {
+      "model": "J1J2",
+      "L": 16,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "3dd155454ebf99f7ef56df6710b7ce48366720b1a0b13429e2a12c6eeb2e046b",
     "operator_sha256": "fc8f46a3d560c79678b2f1db7966a7d3c9a48c7831c51055f37d4ed1589929b6"
@@ -264,12 +286,13 @@
   {
     "short_id": "KW-0021",
     "benchmark_id": "heisenberg-square-18x18-obc-sz0",
-    "square": {
-      "length": 18,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 162
+    "problem": {
+      "model": "J1J2",
+      "L": 18,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "4e01091a152996d873a144a5fd75749f4c1d6903258c55c8f7daac57ffe69359",
     "operator_sha256": "2c3e16d349f5fe161652cc65fb0adc7ab2578e8696c55957579f3c7bbc5a2775"
@@ -277,12 +300,13 @@
   {
     "short_id": "KW-0022",
     "benchmark_id": "heisenberg-square-20x20-obc-sz0",
-    "square": {
-      "length": 20,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 200
+    "problem": {
+      "model": "J1J2",
+      "L": 20,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "e782fecf04dde64a8c948c22f8f056c6c04f28db996045697bed8e6d70952b3d",
     "operator_sha256": "f26532396343d1717b2dc35fe67931edf0f01f4be81b8f6e958749799a5381ae"
@@ -290,12 +314,13 @@
   {
     "short_id": "KW-0023",
     "benchmark_id": "heisenberg-square-22x22-obc-sz0",
-    "square": {
-      "length": 22,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 242
+    "problem": {
+      "model": "J1J2",
+      "L": 22,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "91796bf31763b47b820a9d56b6b9860132e6c4fa8bef37f1b12183b595d92f85",
     "operator_sha256": "bf5ae5d3138c2e76e38a171a694d55065d8356116bcfa12aebac705278254e8a"
@@ -303,12 +328,13 @@
   {
     "short_id": "KW-0024",
     "benchmark_id": "heisenberg-square-24x24-obc-sz0",
-    "square": {
-      "length": 24,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 288
+    "problem": {
+      "model": "J1J2",
+      "L": 24,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "22e317bc58434c437d6a8ac6627a84a60e313ce6bf8350fe12f5ea3f176cdcfe",
     "operator_sha256": "288ad83e1b5376e603849be4f4e4e1765feab4fe380f67274efc1bff2935de3c"
@@ -316,12 +342,13 @@
   {
     "short_id": "KW-0025",
     "benchmark_id": "heisenberg-square-26x26-obc-sz0",
-    "square": {
-      "length": 26,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 338
+    "problem": {
+      "model": "J1J2",
+      "L": 26,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "ce754cd7dac6c5ba14c78d8a0c4637ba784e4f0cf0b828971f9f0975d76f5778",
     "operator_sha256": "d001577c121da8973bb80f68609d17d8ee181ea6e4314f1c702f92c9454b76fa"
@@ -329,12 +356,13 @@
   {
     "short_id": "KW-0026",
     "benchmark_id": "heisenberg-square-28x28-obc-sz0",
-    "square": {
-      "length": 28,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 392
+    "problem": {
+      "model": "J1J2",
+      "L": 28,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "b36a96a38cdcd1d2fd2eed8a767ee9a09e5acd68338246fb690a2d2b07a4acd4",
     "operator_sha256": "cabc275145d5b9b0f52ada414830fc16569fb4a74d4b372686d59ba85f05bbcb"
@@ -342,12 +370,13 @@
   {
     "short_id": "KW-0027",
     "benchmark_id": "heisenberg-square-30x30-obc-sz0",
-    "square": {
-      "length": 30,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 450
+    "problem": {
+      "model": "J1J2",
+      "L": 30,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "991e1e2c5f8e4959718f9c007cbdcaefd199663043df868010a158d76219769a",
     "operator_sha256": "50ad505a98d61ece8344481db715f95bf217842e4287dee33d7125cb0e8f066c"
@@ -355,12 +384,13 @@
   {
     "short_id": "KW-0028",
     "benchmark_id": "heisenberg-square-32x32-obc-sz0",
-    "square": {
-      "length": 32,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 512
+    "problem": {
+      "model": "J1J2",
+      "L": 32,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "7aca28d48a70b60b43870b6a65dbcefa5b5baf28e73df70cbffcba9d62685f45",
     "operator_sha256": "b4b984087dc7a0e6faf7f1e2a356b48db43793a3b1c89147bdd8b40c73e1d5f4"
@@ -368,12 +398,13 @@
   {
     "short_id": "KW-0029",
     "benchmark_id": "heisenberg-square-36x36-obc-sz0",
-    "square": {
-      "length": 36,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 648
+    "problem": {
+      "model": "J1J2",
+      "L": 36,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "2a558746002482235150f8130612b797f7783892fc86f8d4863ba5d0388b9d1a",
     "operator_sha256": "beeb9dcf6d82b946748c8494a49ec2a38b7f735bdcd33af0210d51dc926a5b6a"
@@ -381,12 +412,13 @@
   {
     "short_id": "KW-0030",
     "benchmark_id": "heisenberg-square-40x40-obc-sz0",
-    "square": {
-      "length": 40,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 800
+    "problem": {
+      "model": "J1J2",
+      "L": 40,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "eaae4553265f6f24991228495ca22e02d31315475bad42fdfd91d3ef61a1ac3f",
     "operator_sha256": "864b41e572547489f63c6af4b3e27f4338b8428aa42d55d5e5303393e8b7513c"
@@ -394,12 +426,13 @@
   {
     "short_id": "KW-0031",
     "benchmark_id": "heisenberg-square-44x44-obc-sz0",
-    "square": {
-      "length": 44,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 968
+    "problem": {
+      "model": "J1J2",
+      "L": 44,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "04dd29090691e03271a726ce1c7a3e15b4d868fc092cd799abf8da90be4c3166",
     "operator_sha256": "515274b0f01b209b044b2fd6ea4622299813fe5fae9e7093b0884d7a3291a29e"
@@ -407,12 +440,13 @@
   {
     "short_id": "KW-0032",
     "benchmark_id": "heisenberg-square-46x46-obc-sz0",
-    "square": {
-      "length": 46,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 1058
+    "problem": {
+      "model": "J1J2",
+      "L": 46,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "d856f8360ef4053ef4440f92ac1cb389fc405f490602fb9676020accbb7a6549",
     "operator_sha256": "7ea337b8789d273550b3ab4bd0cef5fbfc4bf9d2c79e1ba127a227380a5f8646"
@@ -420,12 +454,13 @@
   {
     "short_id": "KW-0033",
     "benchmark_id": "heisenberg-square-48x48-obc-sz0",
-    "square": {
-      "length": 48,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 1152
+    "problem": {
+      "model": "J1J2",
+      "L": 48,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "43e0e481db2458236141c364bfc9215c27a3b69ba6042dc233e4c5f01bdc419c",
     "operator_sha256": "e6b24f4eb70df2dca7a62fa41836aa115e239e899ef5a70080736914aa897430"
@@ -433,12 +468,13 @@
   {
     "short_id": "KW-0034",
     "benchmark_id": "heisenberg-square-50x50-obc-sz0",
-    "square": {
-      "length": 50,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 1250
+    "problem": {
+      "model": "J1J2",
+      "L": 50,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "0f46e7172e1fa4370854debf7f73195758217181db50813ab442e8535fc56bff",
     "operator_sha256": "02802ec643ba9da43cc9870e97c7e13e16de0dec4ae8e0142f543df91ecbd698"
@@ -446,12 +482,13 @@
   {
     "short_id": "KW-0035",
     "benchmark_id": "heisenberg-square-52x52-obc-sz0",
-    "square": {
-      "length": 52,
-      "boundary": "open",
-      "J1": 1,
-      "J2": 0,
-      "n_up": 1352
+    "problem": {
+      "model": "J1J2",
+      "L": 52,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 0
     },
     "source_sha256": "c3eb141e8a4fecf688509ff7a8bbce76f6afb61999dd91f358278370cf7ea5e6",
     "operator_sha256": "66e6517ef503f717e0067f1df0a23d8d2da5834de77d2d2fe633773cf9b8bdc8"
@@ -459,12 +496,13 @@
   {
     "short_id": "KW-0036",
     "benchmark_id": "j1j2-square-4x4-pbc-j2-0p5-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "1/2",
-      "n_up": 8
+    "problem": {
+      "model": "J1J2",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/2"
     },
     "source_sha256": "48d1d4bba76d200d66539f6f688aed86fecb290b32d2c53eec3386fe9a1de496",
     "operator_sha256": "30b6f18f1b50c93884b8b1f681e59f891d24931160cc88de83baf3cd771de2b8"
@@ -472,12 +510,13 @@
   {
     "short_id": "KW-0037",
     "benchmark_id": "j1j2-square-6x6-pbc-j2-0p2-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "1/5",
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/5"
     },
     "source_sha256": "07834239cc5d16f3f6d4a0a185587d6bff53e54ffd45377c6cf8617c210389b1",
     "operator_sha256": "f63d35e40d8df413688a44788974da65978d821a5e0d3a12533ebd25aeda2816"
@@ -485,12 +524,13 @@
   {
     "short_id": "KW-0038",
     "benchmark_id": "j1j2-square-6x6-pbc-j2-0p3-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "3/10",
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "3/10"
     },
     "source_sha256": "bc19ab255ae150ed6ee107717e7bec25b598e3233d6a7996fdc865b688e43d67",
     "operator_sha256": "b2bc2b52cc1bcdd1fbb8a01d3a3b4f53db781c326e07710b86cffe4fbaa6850a"
@@ -498,12 +538,13 @@
   {
     "short_id": "KW-0039",
     "benchmark_id": "j1j2-square-6x6-pbc-j2-0p4-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "2/5",
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "2/5"
     },
     "source_sha256": "290d12f0564c1c9bb0720d7758fb63d44d6e226b9a29fda9dd6210378794007a",
     "operator_sha256": "fa2d450697b002f70a6082588d085c4868eed0e5fa08b50c2cabc29f79ae7d24"
@@ -511,12 +552,13 @@
   {
     "short_id": "KW-0040",
     "benchmark_id": "j1j2-square-6x6-pbc-j2-0p45-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "9/20",
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "9/20"
     },
     "source_sha256": "ec9fad0dcd69791a7f160dcf9ed78465e042e4b03108b0f81bfd690bb69db445",
     "operator_sha256": "ae175ff730f1f110ef485c89ea8b6b10e65948810d9109d562faf531474f7a33"
@@ -524,12 +566,13 @@
   {
     "short_id": "KW-0041",
     "benchmark_id": "j1j2-square-6x6-pbc-j2-0p5-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "1/2",
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/2"
     },
     "source_sha256": "1418ba739cd9ea84f1e2edebcc06fe042f25cd66392a3977a2c206802df5e65f",
     "operator_sha256": "2256315c1053a8e44968ef4c4175fea32b594f69a36a738fe9d8ddd712342f43"
@@ -537,12 +580,13 @@
   {
     "short_id": "KW-0042",
     "benchmark_id": "j1j2-square-6x6-pbc-j2-0p55-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "11/20",
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "11/20"
     },
     "source_sha256": "2678073afea23d3dc52b0fca1adc74eb9b5b68cb98e22080de2c2f498a8249d7",
     "operator_sha256": "4bf718a7fc20bb7598b9b32fe137f2a8c305d608d113d0629d16b7799ccf142e"
@@ -550,12 +594,13 @@
   {
     "short_id": "KW-0043",
     "benchmark_id": "j1j2-square-6x6-pbc-j2-0p6-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "3/5",
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "3/5"
     },
     "source_sha256": "2b2f394dc35614e8bc6c43b5f6b58c3656407a0f217f9925b52f75e1c9d9c107",
     "operator_sha256": "6608e71f05450c8792ce3d0db263d8f5c99d60c19919a4da20aa7b67379b10bb"
@@ -563,12 +608,13 @@
   {
     "short_id": "KW-0044",
     "benchmark_id": "j1j2-square-6x6-pbc-j2-0p7-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "7/10",
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "7/10"
     },
     "source_sha256": "bb87ab93900531210f41298c553a5de16f61a6db2bfd4d420d7a7c311d49f92f",
     "operator_sha256": "485f4cd1d35502a3dd4286326b1e7173a4cf873f50f93a69ca10ef4fa5c4d2b4"
@@ -576,12 +622,13 @@
   {
     "short_id": "KW-0045",
     "benchmark_id": "j1j2-square-6x6-pbc-j2-0p8-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "4/5",
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "4/5"
     },
     "source_sha256": "01075d32628bb7ea088e4a18be8f829598df47c8a3290aca609e6a477ccc5ac7",
     "operator_sha256": "e8c2a18332286e3ed556a5173c9f714a64ac0fa2693d026f421d9c7871944527"
@@ -589,12 +636,13 @@
   {
     "short_id": "KW-0046",
     "benchmark_id": "j1j2-square-6x6-pbc-j2-0p9-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "9/10",
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "9/10"
     },
     "source_sha256": "1023f6c1f2d517183a0ad0b64037c6e6a344e3286efc2640ce8f154bcc8b73a9",
     "operator_sha256": "9e9f1432b6ba7379150ae8e1614d4b3784b4f4c3918b42b7bf710adc117d8bf0"
@@ -602,12 +650,13 @@
   {
     "short_id": "KW-0047",
     "benchmark_id": "j1j2-square-6x6-pbc-j2-1-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": 1,
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 1
     },
     "source_sha256": "72977d8f65587b854355bada03ce88d35da9117885c065e483b907793da1a776",
     "operator_sha256": "73b835ab7165019c32f9c6cf62ccaae3660ef15a677a3462ea879c17273bec72"
@@ -615,12 +664,13 @@
   {
     "short_id": "KW-0048",
     "benchmark_id": "j1j2-square-6x6-pbc-j2-1p2-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "6/5",
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "6/5"
     },
     "source_sha256": "5155f21fa1f15d881e5cbe9f8411bc7e1ecaa559d8c18969c936391aea2859e6",
     "operator_sha256": "c04b8d996fbaf4b5e9d551ba95eac36cc10b89071486d69fbfadd1ab20bdc6cb"
@@ -628,12 +678,13 @@
   {
     "short_id": "KW-0049",
     "benchmark_id": "j1j2-square-6x6-pbc-j2-1p5-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "3/2",
-      "n_up": 18
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "3/2"
     },
     "source_sha256": "7ad2e1444f4941ecb45b2002d8f208ecffb4db98e92dc454421b4ef81931f7f2",
     "operator_sha256": "f6bfddf1acc50cfa9c9b1ea56f18a2ec5077d95a4a6fcc8f4c138f58e4f2ebb5"
@@ -641,12 +692,13 @@
   {
     "short_id": "KW-0050",
     "benchmark_id": "j1j2-square-8x8-pbc-j2-0p4-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "2/5",
-      "n_up": 32
+    "problem": {
+      "model": "J1J2",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "2/5"
     },
     "source_sha256": "5f0c3f74144092ed4bf92f1c3cf29949c20b3250b8f5afd997244cf02aeca89f",
     "operator_sha256": "c1a5a7f1377ae958dee509a7a6f7d56b3c1bc998ab2ca1bb6e8f3cae70285a72"
@@ -654,12 +706,13 @@
   {
     "short_id": "KW-0051",
     "benchmark_id": "j1j2-square-8x8-pbc-j2-0p45-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "9/20",
-      "n_up": 32
+    "problem": {
+      "model": "J1J2",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "9/20"
     },
     "source_sha256": "182443fc4615907fcf005b73e51cb76dd863badfeb83f82d9b6b1e82ac301bce",
     "operator_sha256": "66db4905b035c5e08e5cc85986410df12f5e7c20076e51070506a9e3173d478b"
@@ -667,12 +720,13 @@
   {
     "short_id": "KW-0052",
     "benchmark_id": "j1j2-square-8x8-pbc-j2-0p5-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "1/2",
-      "n_up": 32
+    "problem": {
+      "model": "J1J2",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/2"
     },
     "source_sha256": "76bfd89b44fcae54b6d19ce7dfbb0c481e86d0661e83ab9208e50cc63d323987",
     "operator_sha256": "6116b86d142ddfec694040555feeb41a82265facc8b879067f5ac668ef750606"
@@ -680,12 +734,13 @@
   {
     "short_id": "KW-0053",
     "benchmark_id": "j1j2-square-8x8-pbc-j2-0p55-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "11/20",
-      "n_up": 32
+    "problem": {
+      "model": "J1J2",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "11/20"
     },
     "source_sha256": "0cccac5ef6b255172e4649d0056af42e59a8bc6f29c98c9ec5cb0cfd6a8143cf",
     "operator_sha256": "5f808fd39b11456c0043c87e4b1dfeb7ae115a9b4a6db9195b85da2a3a97af40"
@@ -693,12 +748,13 @@
   {
     "short_id": "KW-0054",
     "benchmark_id": "j1j2-square-8x8-pbc-j2-1-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": 1,
-      "n_up": 32
+    "problem": {
+      "model": "J1J2",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 1
     },
     "source_sha256": "8d1eb6c34f478ff3bd5d7be170b7579b23446feb821b7dc894780c18642e6dba",
     "operator_sha256": "9368e8b249483b36019735058f7670035a6a327e6111e66de2941c556f9a4723"
@@ -706,12 +762,13 @@
   {
     "short_id": "KW-0055",
     "benchmark_id": "j1j2-square-10x10-pbc-j2-0p2-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "1/5",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/5"
     },
     "source_sha256": "6097140110866ae4a41f1af95ff1c276fadd294a32911d4373ce90e799830350",
     "operator_sha256": "271457e0373efcb0f73e5f1c26b109a2de9bd1d9d6952610a7e6c56837665c14"
@@ -719,12 +776,13 @@
   {
     "short_id": "KW-0056",
     "benchmark_id": "j1j2-square-10x10-pbc-j2-0p3-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "3/10",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "3/10"
     },
     "source_sha256": "2e0ee7a3e4ad7dda9e750e746a00c5791588d69006412915add1848a80665266",
     "operator_sha256": "506a6852ab9a4e86b3c58bfe5be4b0efc4fe60ee5020cdf71e4f3a342da8f858"
@@ -732,12 +790,13 @@
   {
     "short_id": "KW-0057",
     "benchmark_id": "j1j2-square-10x10-pbc-j2-0p4-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "2/5",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "2/5"
     },
     "source_sha256": "d82a56c31ef44c50e00cb83d382a41a96634bb33917c677263cf69c6a4fcebe6",
     "operator_sha256": "fb403fca1c77a50abaa65c1d3040bd446bb79a240f858ed8b4d0faed2a53c46b"
@@ -745,12 +804,13 @@
   {
     "short_id": "KW-0058",
     "benchmark_id": "j1j2-square-10x10-pbc-j2-0p45-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "9/20",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "9/20"
     },
     "source_sha256": "0c1ca424a47b5f0a7380004f1e1b8b10562de82b2a75b59bab67a2d18fc0e59f",
     "operator_sha256": "0d6a3c28b5215c6fde293db6ce8d7502d30acc0d520622744419e43f31c9dda2"
@@ -758,12 +818,13 @@
   {
     "short_id": "KW-0059",
     "benchmark_id": "j1j2-square-10x10-pbc-j2-0p55-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "11/20",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "11/20"
     },
     "source_sha256": "72142c079a5510146306fae38b7e6040d84eecc952b4486a283d0dd177720776",
     "operator_sha256": "c3e6c498ddbfd9f0f9a94ea2016d213b87867f7876533b577b87d4706c493dc0"
@@ -771,12 +832,13 @@
   {
     "short_id": "KW-0060",
     "benchmark_id": "j1j2-square-10x10-pbc-j2-0p6-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "3/5",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "3/5"
     },
     "source_sha256": "00d198a2666e199cacdf4423b7bdfb00062ac6387da43b59bd755b34f4400f07",
     "operator_sha256": "7dfc735fefa195b8c23eb8aad585294e3449086ce180dcfec40e92657fee7c73"
@@ -784,12 +846,13 @@
   {
     "short_id": "KW-0061",
     "benchmark_id": "j1j2-square-10x10-pbc-j2-0p7-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "7/10",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "7/10"
     },
     "source_sha256": "94d50ddc654770c4e1a0ba735f4fc022b3b3f71ef478f0f6c291357bd2eda558",
     "operator_sha256": "aa53838bb7138ea60f57dd0e1596bffda5c1ea71daa7b19a0e7a54655815a325"
@@ -797,12 +860,13 @@
   {
     "short_id": "KW-0062",
     "benchmark_id": "j1j2-square-10x10-pbc-j2-0p8-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "4/5",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "4/5"
     },
     "source_sha256": "f1fae91245749a0487d64342bedb5a6d722993187051af846cbb111ed2bccdc6",
     "operator_sha256": "2ca17bec4e08234fe7487c7ea19e758990d854492b0e4df0c5c98e81f1c4d30c"
@@ -810,12 +874,13 @@
   {
     "short_id": "KW-0063",
     "benchmark_id": "j1j2-square-10x10-pbc-j2-0p9-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "9/10",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "9/10"
     },
     "source_sha256": "82bfda9be018b841125ec9e91e93e9c1f3e04997f3b9c2d6fd8caf73f4bedc7d",
     "operator_sha256": "8a7e103c6610a482a556c38ae81c0219ac6f2fc3f1ee4fdc159659323fc1cf82"
@@ -823,12 +888,13 @@
   {
     "short_id": "KW-0064",
     "benchmark_id": "j1j2-square-10x10-pbc-j2-1-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": 1,
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": 1
     },
     "source_sha256": "d2b1e5b0f46e7d946ca8b451aa93bc70372bde5bb3027ff38a0f7c5c021286a2",
     "operator_sha256": "a0380c3e184dcf0217dc3584988164c47bfba5b434a050d9cf92c39aa2f037bd"
@@ -836,12 +902,13 @@
   {
     "short_id": "KW-0065",
     "benchmark_id": "j1j2-square-10x10-pbc-j2-1p2-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "6/5",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "6/5"
     },
     "source_sha256": "81f83e41ff9553c3f0efb4a9c7de875fa9e9056619e88f7255bc2b75c474e16e",
     "operator_sha256": "a0ffe5a4b2cbde5f0c6ffc16b9b3ac5e01422c83226ab8d8a0043ad392052d99"
@@ -849,12 +916,13 @@
   {
     "short_id": "KW-0066",
     "benchmark_id": "j1j2-square-10x10-pbc-j2-1p5-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "3/2",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "3/2"
     },
     "source_sha256": "b8e2de295f57e7bf7bf2db98ef0e3ca5d31b4955570c5fdae25c6da57f94f3b1",
     "operator_sha256": "40b8d46280660352e41b6f4b2464f9ce7359b7aa09066819d3cb36e26aef93a1"
@@ -862,12 +930,13 @@
   {
     "short_id": "KW-0067",
     "benchmark_id": "j1j2-square-12x12-pbc-j2-0p5-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "1/2",
-      "n_up": 72
+    "problem": {
+      "model": "J1J2",
+      "L": 12,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/2"
     },
     "source_sha256": "c3a3ddeac9bcb5fccf751af8a88bc9a260d329962c158153a0d30a7f48c09740",
     "operator_sha256": "9fbd039262be09940dcdddf43a18e0612d4b1489a901e5df0fd35808b165d772"
@@ -875,12 +944,13 @@
   {
     "short_id": "KW-0068",
     "benchmark_id": "j1j2-square-12x12-pbc-j2-0p55-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "11/20",
-      "n_up": 72
+    "problem": {
+      "model": "J1J2",
+      "L": 12,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "11/20"
     },
     "source_sha256": "6d921883842a18467a7ab4dbca23fa1a9c0210bad3883c275830eee5b649269a",
     "operator_sha256": "6d664f900f98ba15557b63855c0670750c2c104200d3d2379ce717651937d348"
@@ -888,12 +958,13 @@
   {
     "short_id": "KW-0069",
     "benchmark_id": "j1j2-square-14x14-pbc-j2-0p5-sz0",
-    "square": {
-      "length": 14,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "1/2",
-      "n_up": 98
+    "problem": {
+      "model": "J1J2",
+      "L": 14,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/2"
     },
     "source_sha256": "ac7edba28ef1a70edf67a4c951a65dd2499c6737f7c198dae699c67e7311830d",
     "operator_sha256": "b5a9d42565f6e7a023d96ee463144743ed0e7fd750b91f62e9cd0a6c4dc9535e"
@@ -901,12 +972,13 @@
   {
     "short_id": "KW-0070",
     "benchmark_id": "j1j2-square-16x16-pbc-j2-0p5-sz0",
-    "square": {
-      "length": 16,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "1/2",
-      "n_up": 128
+    "problem": {
+      "model": "J1J2",
+      "L": 16,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/2"
     },
     "source_sha256": "728c646ccd40db8afec901044c1c53843dcc9df060b14e4406e396188e12dd38",
     "operator_sha256": "7a02fb8b12d17e22b9b02a190d27c6cbcf0975bdf17304179e7452763811a4c9"
@@ -914,12 +986,13 @@
   {
     "short_id": "KW-0071",
     "benchmark_id": "j1j2-square-16x16-pbc-j2-0p55-sz0",
-    "square": {
-      "length": 16,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "11/20",
-      "n_up": 128
+    "problem": {
+      "model": "J1J2",
+      "L": 16,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "11/20"
     },
     "source_sha256": "b2d2c65a1c3a66c5ef9ba72f80c4a69f264c946730f6c7e39867d3422d72433a",
     "operator_sha256": "4337b45295182fa7ee05500cf9d12aa4919451b8e325ed387566f474f3b6c96b"
@@ -927,12 +1000,13 @@
   {
     "short_id": "KW-0072",
     "benchmark_id": "j1j2-square-18x18-pbc-j2-0p5-sz0",
-    "square": {
-      "length": 18,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "1/2",
-      "n_up": 162
+    "problem": {
+      "model": "J1J2",
+      "L": 18,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/2"
     },
     "source_sha256": "72458ef9d09e2eae4c7376a40c0a223e9782f80cc28727ec72ffc7de1f951718",
     "operator_sha256": "e61c8df0f2cbc3447cbf421be78693bc79bb633e66098528de939f0aa2788cd2"
@@ -940,12 +1014,13 @@
   {
     "short_id": "KW-0073",
     "benchmark_id": "j1j2-square-20x20-pbc-j2-0p5-sz0",
-    "square": {
-      "length": 20,
-      "boundary": "periodic",
-      "J1": 1,
-      "J2": "1/2",
-      "n_up": 200
+    "problem": {
+      "model": "J1J2",
+      "L": 20,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/2"
     },
     "source_sha256": "107e611bc718bfdb36ec840477acd41b4aa344ad15a4ca7827489779caf712c3",
     "operator_sha256": "ad3b7811db22fa8561246e1e19dac40820e4af9464d7da3a3f982a450e08e375"
@@ -953,12 +1028,13 @@
   {
     "short_id": "KW-0074",
     "benchmark_id": "j1j2-square-8x8-obc-j2-0p2-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "1/5",
-      "n_up": 32
+    "problem": {
+      "model": "J1J2",
+      "L": 8,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/5"
     },
     "source_sha256": "b5849914a40895974c42feae09e047c3ac2215fb9e2610c917c8bef5a82242e9",
     "operator_sha256": "0ca2fda808bbbaf8c6d31dcf20c3c33c3ed86a570a9d1c610527552271e1e5a8"
@@ -966,12 +1042,13 @@
   {
     "short_id": "KW-0075",
     "benchmark_id": "j1j2-square-8x8-obc-j2-0p5-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "1/2",
-      "n_up": 32
+    "problem": {
+      "model": "J1J2",
+      "L": 8,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/2"
     },
     "source_sha256": "e8db3736f967d9d1c192df72234deb8e1aae95ae8f4f3011c977ec70e8d3d653",
     "operator_sha256": "53ce3b120b781388f095b80935d87db9c1ccc304509f7b5ecb1387325e3e51de"
@@ -979,12 +1056,13 @@
   {
     "short_id": "KW-0076",
     "benchmark_id": "j1j2-square-8x8-obc-j2-0p8-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "4/5",
-      "n_up": 32
+    "problem": {
+      "model": "J1J2",
+      "L": 8,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "4/5"
     },
     "source_sha256": "7bafd45fa547283e613dc805a379aae76290bc89ea89d065708ec7570547b378",
     "operator_sha256": "91ad48696db5ac1376fdd36a4c06adefc29a604e372f0b6b9a9664e1d14e86c0"
@@ -992,12 +1070,13 @@
   {
     "short_id": "KW-0077",
     "benchmark_id": "j1j2-square-10x10-obc-j2-0p2-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "1/5",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/5"
     },
     "source_sha256": "fa6f85b61f9f586c1f76aa0cbf0425168dcc2972d3f708cba7210dede4905f96",
     "operator_sha256": "7775780c4625e5d32cae21eb926ac715ea1732041bab2c96034554253339fb3d"
@@ -1005,12 +1084,13 @@
   {
     "short_id": "KW-0078",
     "benchmark_id": "j1j2-square-10x10-obc-j2-0p3-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "3/10",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "3/10"
     },
     "source_sha256": "c731504b9a1232280c2cb8e6a34358a91209bae85609d826062404ecc344a978",
     "operator_sha256": "4fa6ebbae2339fff253e2b433fa4fb746daf2606e9b42b7b6116132765a4254b"
@@ -1018,12 +1098,13 @@
   {
     "short_id": "KW-0079",
     "benchmark_id": "j1j2-square-10x10-obc-j2-0p4-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "2/5",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "2/5"
     },
     "source_sha256": "3b3e16cab05df92404bcfe7d827ec24cc6330dda3760e7619aac6af8e108ec30",
     "operator_sha256": "c43067f7fe0819b45aaa185baa2711d92764a43e8f450db2ce091fcf4577be99"
@@ -1031,12 +1112,13 @@
   {
     "short_id": "KW-0080",
     "benchmark_id": "j1j2-square-10x10-obc-j2-0p5-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "1/2",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/2"
     },
     "source_sha256": "e2c23ec28f01862506c14cb6e9919d9194aae38097fd477ee773e9eee1c82891",
     "operator_sha256": "2c334d68a180ec5c423971013cc8629a304c3854612e814efd75b29993cb8bc2"
@@ -1044,12 +1126,13 @@
   {
     "short_id": "KW-0081",
     "benchmark_id": "j1j2-square-10x10-obc-j2-0p6-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "3/5",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "3/5"
     },
     "source_sha256": "d0b0d3f2de11e0444fa05af5c8b27c2099812c6138d9df2874e5c681f081ce41",
     "operator_sha256": "a6b2fa0278d996de2640c685b3ab734a927821921a262e6bb720c1392f4345ac"
@@ -1057,12 +1140,13 @@
   {
     "short_id": "KW-0082",
     "benchmark_id": "j1j2-square-10x10-obc-j2-0p7-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "7/10",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "7/10"
     },
     "source_sha256": "43d995fb942f49ae47af6aefd5f62794e9c1dfdff1cc18549df43ea5c86bf2fb",
     "operator_sha256": "a62b8089589d2eda791f01394b74caf20291c0e94fc1453e25dffe40aeaff872"
@@ -1070,12 +1154,13 @@
   {
     "short_id": "KW-0083",
     "benchmark_id": "j1j2-square-10x10-obc-j2-0p8-sz0",
-    "square": {
-      "length": 10,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "4/5",
-      "n_up": 50
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "4/5"
     },
     "source_sha256": "427c2d49932f6584161c11a64325fc5fb46b040bcdc9d84d00e234122e83e77d",
     "operator_sha256": "f4386be194bd551c6c879d5ab6b8008be5c957231e4c8624454fd1025268ce24"
@@ -1083,12 +1168,13 @@
   {
     "short_id": "KW-0084",
     "benchmark_id": "j1j2-square-12x12-obc-j2-0p2-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "1/5",
-      "n_up": 72
+    "problem": {
+      "model": "J1J2",
+      "L": 12,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/5"
     },
     "source_sha256": "5d7c4588829cba49cca056251a71c0e7747edf57748acb89ac23ca8a29bacbc3",
     "operator_sha256": "1f72a57a45735ac141af9b61fecee2ee7cf24dab7855cb991872f731189bbec3"
@@ -1096,12 +1182,13 @@
   {
     "short_id": "KW-0085",
     "benchmark_id": "j1j2-square-12x12-obc-j2-0p3-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "3/10",
-      "n_up": 72
+    "problem": {
+      "model": "J1J2",
+      "L": 12,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "3/10"
     },
     "source_sha256": "5c764fba8c5f5668036192930ff04fa7faa93d7dfad5698e9a21ca984331dc49",
     "operator_sha256": "6e407643defa2aacbebd1cca7bba4a7113e0d274b8f797c98918fc27551a931b"
@@ -1109,12 +1196,13 @@
   {
     "short_id": "KW-0086",
     "benchmark_id": "j1j2-square-12x12-obc-j2-0p4-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "2/5",
-      "n_up": 72
+    "problem": {
+      "model": "J1J2",
+      "L": 12,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "2/5"
     },
     "source_sha256": "85dca10bf27ff0f3239b74a5316107fb86d9195044bf9dbee801ce97a067b305",
     "operator_sha256": "06fd691e209cbdc7adc34e829ec38ca17ae5f0ae1fd674383ba3e34a15f6ea81"
@@ -1122,12 +1210,13 @@
   {
     "short_id": "KW-0087",
     "benchmark_id": "j1j2-square-12x12-obc-j2-0p5-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "1/2",
-      "n_up": 72
+    "problem": {
+      "model": "J1J2",
+      "L": 12,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/2"
     },
     "source_sha256": "54dbcbb7faf45653c81c338477e1564689662644376920f0f4789b6ab4e194d4",
     "operator_sha256": "fa14eab2ba8b8743d089602672378180539d84d90552968c7f32e40fb619898a"
@@ -1135,12 +1224,13 @@
   {
     "short_id": "KW-0088",
     "benchmark_id": "j1j2-square-12x12-obc-j2-0p6-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "3/5",
-      "n_up": 72
+    "problem": {
+      "model": "J1J2",
+      "L": 12,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "3/5"
     },
     "source_sha256": "0e62c3c2d40ccf776e30d8f540f52625b9e281b34a6c5f1f17dcc66f0b70919e",
     "operator_sha256": "1024b67021a0495643a50ac619ee7b7c73a8ed61e1be3c982eb0ebc51781c97e"
@@ -1148,12 +1238,13 @@
   {
     "short_id": "KW-0089",
     "benchmark_id": "j1j2-square-12x12-obc-j2-0p7-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "7/10",
-      "n_up": 72
+    "problem": {
+      "model": "J1J2",
+      "L": 12,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "7/10"
     },
     "source_sha256": "a6b2976c6d7c8b16604c3808464a4d2186aca1c8f93d72e30b0767676912bec5",
     "operator_sha256": "f2cbee0a0252d65e0a6e6bf053cb3b80ac1006dc538351091a7e5850724023c9"
@@ -1161,12 +1252,13 @@
   {
     "short_id": "KW-0090",
     "benchmark_id": "j1j2-square-12x12-obc-j2-0p8-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "open",
-      "J1": 1,
-      "J2": "4/5",
-      "n_up": 72
+    "problem": {
+      "model": "J1J2",
+      "L": 12,
+      "pbc": false,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "4/5"
     },
     "source_sha256": "90c9d77ed46391a2d246e9f76c7030a7f48a2593e841ba93ed7dd9f0789e043a",
     "operator_sha256": "bffc155ac9eb80d6535d3ebaad972770c259f200076e93f0fbeb74a324136646"
@@ -1174,13 +1266,15 @@
   {
     "short_id": "KW-0091",
     "benchmark_id": "hubbard-square-4x4-pbc-u0p1-n8-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": "1/10",
       "n_up": 4,
-      "n_down": 4
+      "n_down": 4,
+      "tp": 0
     },
     "source_sha256": "3386d1a8851eddebed7b5deaf5ee3bf990de4eff03d128762d43ee373f6c00e6",
     "operator_sha256": "93a9155fed60a83693fa858be9db96d7c4bc1ec05cdb59ed62cf18b292f64455"
@@ -1188,13 +1282,15 @@
   {
     "short_id": "KW-0092",
     "benchmark_id": "hubbard-square-4x4-pbc-u0p599484-n8-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": "2397937/4000000",
       "n_up": 4,
-      "n_down": 4
+      "n_down": 4,
+      "tp": 0
     },
     "source_sha256": "da05a3090d5bbc6b435ae2165ed6169362bbee322361dfac72281b137467a0fb",
     "operator_sha256": "f6ae2e049ca6748462b07fc839d302ae140287735e5349b7084b8030217a2fe6"
@@ -1202,13 +1298,15 @@
   {
     "short_id": "KW-0093",
     "benchmark_id": "hubbard-square-4x4-pbc-u1-n8-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": 1,
       "n_up": 4,
-      "n_down": 4
+      "n_down": 4,
+      "tp": 0
     },
     "source_sha256": "577dd90e841890035f4fabfc4f3a4ce9846d019a96734d0658823e9f9cee609f",
     "operator_sha256": "2d6fdaec6ee2a5a5d37cd0e497a3c19260de86d9279160f8f14e11aa2ca15be1"
@@ -1216,13 +1314,15 @@
   {
     "short_id": "KW-0094",
     "benchmark_id": "hubbard-square-4x4-pbc-u2p1544-n8-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": "215443469/100000000",
       "n_up": 4,
-      "n_down": 4
+      "n_down": 4,
+      "tp": 0
     },
     "source_sha256": "ba324c1de68c121382ed07fb3a7fa6bf4ef50f73159a07d15a55f6374f888836",
     "operator_sha256": "9ed73e4840314e39eeb7509ddf9a630fa54953fdef7cb810649654e575055025"
@@ -1230,13 +1330,15 @@
   {
     "short_id": "KW-0095",
     "benchmark_id": "hubbard-square-4x4-pbc-u2p1544-n10-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": "215443469/100000000",
       "n_up": 5,
-      "n_down": 5
+      "n_down": 5,
+      "tp": 0
     },
     "source_sha256": "d538cd2c2690071aab54368d037a3e81797f1541e13d7dcc706c90e93c4dae99",
     "operator_sha256": "dc40c457ac65af27bdf257f73eb5989aa1f9a067f9ca4ed93019c75a6c7fdf7b"
@@ -1244,13 +1346,15 @@
   {
     "short_id": "KW-0096",
     "benchmark_id": "hubbard-square-4x4-pbc-u3p59381-n8-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": "112306677/31250000",
       "n_up": 4,
-      "n_down": 4
+      "n_down": 4,
+      "tp": 0
     },
     "source_sha256": "c8c839b6ffa42382b1de376d39ab3470c521323641434516fc7da3afb1899d17",
     "operator_sha256": "d0478fc2e9149ad67c866152c1449d3a1d696a232966efa055d63185995e45de"
@@ -1258,13 +1362,15 @@
   {
     "short_id": "KW-0097",
     "benchmark_id": "hubbard-square-4x4-pbc-u3p59381-n10-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": "112306677/31250000",
       "n_up": 5,
-      "n_down": 5
+      "n_down": 5,
+      "tp": 0
     },
     "source_sha256": "c0941e587e2e403881638139afee6a48514a971b2ccfd28a18d9104ebd9437b2",
     "operator_sha256": "0e0cbc862ced5767d8e0012b23236af2fc0e161683529e4c71b01e2e7a0bfc17"
@@ -1272,13 +1378,15 @@
   {
     "short_id": "KW-0098",
     "benchmark_id": "hubbard-square-4x4-pbc-u4-n10-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": 4,
       "n_up": 5,
-      "n_down": 5
+      "n_down": 5,
+      "tp": 0
     },
     "source_sha256": "551a92ffd060b89e2b5e6f8193118392844afef329202c49b332074dd34587cc",
     "operator_sha256": "14dd86887aae99502084051ae462dfde84077d0ca94fe9a9ab1b580ab49c9733"
@@ -1286,13 +1394,15 @@
   {
     "short_id": "KW-0099",
     "benchmark_id": "hubbard-square-4x4-pbc-u4-n16-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": 4,
       "n_up": 8,
-      "n_down": 8
+      "n_down": 8,
+      "tp": 0
     },
     "source_sha256": "6b25361fb24c08e96d8defd430157b81670e159d56de59a1f6e8dbc2688c7ef9",
     "operator_sha256": "9ab2ae7a1cfbbeece9bb91d618de928fd018aa4f9632b4e51fc17136e357780e"
@@ -1300,13 +1410,15 @@
   {
     "short_id": "KW-0100",
     "benchmark_id": "hubbard-square-4x4-pbc-u6-n10-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": 6,
       "n_up": 5,
-      "n_down": 5
+      "n_down": 5,
+      "tp": 0
     },
     "source_sha256": "898a6b4536944b8fac67016bb5d333de096fae7bc853d168f954d38c0949f9fd",
     "operator_sha256": "8f6c0f35d94f4e4b1d62a11e6c1d19cd4e843590c3282155accc30803202d5be"
@@ -1314,13 +1426,15 @@
   {
     "short_id": "KW-0101",
     "benchmark_id": "hubbard-square-4x4-pbc-u7p74264-n8-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": "7742636827/1000000000",
       "n_up": 4,
-      "n_down": 4
+      "n_down": 4,
+      "tp": 0
     },
     "source_sha256": "8d25cbe3eeeeb43bca372fa33f750013f76722c7b59ae6b44e91aedc2401cb16",
     "operator_sha256": "0061de97ac61640ece9bdfa1a0cd45aa3e735a11912c27fae0b60a1493375f45"
@@ -1328,13 +1442,15 @@
   {
     "short_id": "KW-0102",
     "benchmark_id": "hubbard-square-4x4-pbc-u7p74264-n10-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": "7742636827/1000000000",
       "n_up": 5,
-      "n_down": 5
+      "n_down": 5,
+      "tp": 0
     },
     "source_sha256": "f4ad706fe3df6c3220216d5a4410aa5791b4ccb1485a0ca7955e5f599d95aaab",
     "operator_sha256": "cd0ef7b218e4df7a46217d2e88cb25c630230198175ef026c88c521f9f787cb0"
@@ -1342,13 +1458,15 @@
   {
     "short_id": "KW-0103",
     "benchmark_id": "hubbard-square-4x4-pbc-u8-n10-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": 8,
       "n_up": 5,
-      "n_down": 5
+      "n_down": 5,
+      "tp": 0
     },
     "source_sha256": "fe824cf0f0f3b424903afc99edd0cb183f06c39efbfccea525ea7a7327423cf2",
     "operator_sha256": "3a806fde8818e0453e034d1b7f004f358b84d5b544f9dd40dcccedc9629b555c"
@@ -1356,13 +1474,15 @@
   {
     "short_id": "KW-0104",
     "benchmark_id": "hubbard-square-4x4-pbc-u8-n14-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": 8,
       "n_up": 7,
-      "n_down": 7
+      "n_down": 7,
+      "tp": 0
     },
     "source_sha256": "56fac67a1419f762ef1aa8d3a88fe117c77d0530a4d6581d5372ad34f2f50262",
     "operator_sha256": "ef521bc2f1e51264312ddaedc1a72ca860b554329ff38a0c4667eb865fbfaff5"
@@ -1370,13 +1490,15 @@
   {
     "short_id": "KW-0105",
     "benchmark_id": "hubbard-square-4x4-pbc-u8-n16-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": 8,
       "n_up": 8,
-      "n_down": 8
+      "n_down": 8,
+      "tp": 0
     },
     "source_sha256": "fcc566a073b9980d85f16f43d75784edfec5b8b87b3a08d9d8a76be6b5f0b576",
     "operator_sha256": "00f553bea4e585ee43295e5d31a17bf0502f6163cba400543f8a322176ac77e4"
@@ -1384,13 +1506,15 @@
   {
     "short_id": "KW-0106",
     "benchmark_id": "hubbard-square-4x4-pbc-u10-n8-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": 10,
       "n_up": 4,
-      "n_down": 4
+      "n_down": 4,
+      "tp": 0
     },
     "source_sha256": "e4dc997b88b66a9c055ec720dc5ae7099b2f9ae84a11fb39caed6a1262857032",
     "operator_sha256": "a8d678b95dfe9a2a36d5d170468691d917ed616b9e3c3dfe2ebc8fc16af94926"
@@ -1398,13 +1522,15 @@
   {
     "short_id": "KW-0107",
     "benchmark_id": "hubbard-square-4x4-pbc-u10-n10-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
       "U": 10,
       "n_up": 5,
-      "n_down": 5
+      "n_down": 5,
+      "tp": 0
     },
     "source_sha256": "28eb75f8cfc950de32ada660c57702627265f971aafe3636bd9ca1a01f30d7ac",
     "operator_sha256": "137362d38778f23a2af6eb91a08175b380c0782244eb1958954fef96959c9b1e"
@@ -1412,13 +1538,15 @@
   {
     "short_id": "KW-0108",
     "benchmark_id": "hubbard-square-8x8-pbc-u-8-n56-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
       "U": -8,
       "n_up": 28,
-      "n_down": 28
+      "n_down": 28,
+      "tp": 0
     },
     "source_sha256": "f9f5d5ff7395267c16cd5d9446a18f9b4e96ffb468081387d0747b88e6541eb2",
     "operator_sha256": "1af64b7424b2a538453981e217210610801a496de5a25818a281a4b92d2fdec3"
@@ -1426,13 +1554,15 @@
   {
     "short_id": "KW-0109",
     "benchmark_id": "hubbard-square-8x8-pbc-u-2-n56-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
       "U": -2,
       "n_up": 28,
-      "n_down": 28
+      "n_down": 28,
+      "tp": 0
     },
     "source_sha256": "0fbe5fe4dc357aba981196413eae616b7d072b0a583cd34fd3bf83fcd7822273",
     "operator_sha256": "85c9be26b9ca544053b374e07e6a384a99367d17c9f576e365fe78f6567ffce0"
@@ -1440,13 +1570,15 @@
   {
     "short_id": "KW-0110",
     "benchmark_id": "hubbard-square-8x8-pbc-u4-n50-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
       "U": 4,
       "n_up": 25,
-      "n_down": 25
+      "n_down": 25,
+      "tp": 0
     },
     "source_sha256": "00168a7e6e59305810f48f402f66fcb2489990d8dbb9e77a11e8aaa2d45d0cf8",
     "operator_sha256": "76344571834c95db1a975feada19a12f34c2d1db6ee75ddc36a1db1cb3d23d82"
@@ -1454,13 +1586,15 @@
   {
     "short_id": "KW-0111",
     "benchmark_id": "hubbard-square-8x8-pbc-u4-n64-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
       "U": 4,
       "n_up": 32,
-      "n_down": 32
+      "n_down": 32,
+      "tp": 0
     },
     "source_sha256": "1c7d99ed5eb291cb436f0b1fead35d56c5f32da83f4a4af005564cba5119605d",
     "operator_sha256": "0bc03f0f4c8f4186db5ea63a62e9dd705661ad2d12c1a8b362cf67b22b3a3cbb"
@@ -1468,13 +1602,15 @@
   {
     "short_id": "KW-0112",
     "benchmark_id": "hubbard-square-8x8-pbc-u8-n50-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
       "U": 8,
       "n_up": 25,
-      "n_down": 25
+      "n_down": 25,
+      "tp": 0
     },
     "source_sha256": "3d95879762fa7b822ee7bb6e828acc8e940e019b333897adbbec93cbcd5a0855",
     "operator_sha256": "598379720ba4b349174f2d6e7e3f0fe92323bd0764de27b2beed67f901f273a0"
@@ -1482,13 +1618,15 @@
   {
     "short_id": "KW-0113",
     "benchmark_id": "hubbard-square-8x8-pbc-u8-n64-sz0",
-    "square": {
-      "length": 8,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
       "U": 8,
       "n_up": 32,
-      "n_down": 32
+      "n_down": 32,
+      "tp": 0
     },
     "source_sha256": "612e7c9e2b5d78b09f174aef3d788047f6f5327afc31d4968b7a4eb2481521f0",
     "operator_sha256": "115de73f92ab7415958728b53cca89d01d0aff0aa051619d5824b11480b32234"
@@ -1496,13 +1634,15 @@
   {
     "short_id": "KW-0114",
     "benchmark_id": "hubbard-square-12x12-pbc-u-8-n126-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 12,
+      "pbc": true,
+      "lattice": "square",
       "U": -8,
       "n_up": 63,
-      "n_down": 63
+      "n_down": 63,
+      "tp": 0
     },
     "source_sha256": "9903b6b8c5f04bff5fe68a80b8dddd08c0db4de40247546a6f05e4d930b207d2",
     "operator_sha256": "6a24abee8da2ad6e39129b887ace69ea6e83d2fff1b9e01335d929bd6e78475b"
@@ -1510,13 +1650,15 @@
   {
     "short_id": "KW-0115",
     "benchmark_id": "hubbard-square-12x12-pbc-u-2-n126-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 12,
+      "pbc": true,
+      "lattice": "square",
       "U": -2,
       "n_up": 63,
-      "n_down": 63
+      "n_down": 63,
+      "tp": 0
     },
     "source_sha256": "3f19de41af54282fc082c9fdaba06f6dbdf24cdbeac129a4f9aad61dde957bb3",
     "operator_sha256": "b4135b4ff9090990a17e5ec364d966b371ea9535dba3fdf0f8100d95364e3f4e"
@@ -1524,13 +1666,15 @@
   {
     "short_id": "KW-0116",
     "benchmark_id": "hubbard-square-12x12-pbc-u2-n120-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 12,
+      "pbc": true,
+      "lattice": "square",
       "U": 2,
       "n_up": 60,
-      "n_down": 60
+      "n_down": 60,
+      "tp": 0
     },
     "source_sha256": "8de6c80801fd7a30fe7360d9a551b92b00f4910a5b81b9a1708975c757c5ef3f",
     "operator_sha256": "538f4b672f9006ed32fad31723af8ecd86a70e40a82b7a6c108ba0fdcdbc29b9"
@@ -1538,13 +1682,15 @@
   {
     "short_id": "KW-0117",
     "benchmark_id": "hubbard-square-12x12-pbc-u4-n120-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 12,
+      "pbc": true,
+      "lattice": "square",
       "U": 4,
       "n_up": 60,
-      "n_down": 60
+      "n_down": 60,
+      "tp": 0
     },
     "source_sha256": "760265228500ab8a9d05fca1491f2eb270ba6a5b19313d1560dce6d616e0dbef",
     "operator_sha256": "fa5c537c64fc88ae3e21bd47f500b56a9fa81d48ab0c655535d422c8280acdf4"
@@ -1552,13 +1698,15 @@
   {
     "short_id": "KW-0118",
     "benchmark_id": "hubbard-square-12x12-pbc-u6-n120-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 12,
+      "pbc": true,
+      "lattice": "square",
       "U": 6,
       "n_up": 60,
-      "n_down": 60
+      "n_down": 60,
+      "tp": 0
     },
     "source_sha256": "53d076dda366defbcdd5608ce430b982cee3d0fa5f44358328178681f67e5894",
     "operator_sha256": "f85cdbc9a3636c5720710b7128e6c5c51ebe2a1dd8ce4290c806482b59baf4ae"
@@ -1566,13 +1714,15 @@
   {
     "short_id": "KW-0119",
     "benchmark_id": "hubbard-square-12x12-pbc-u10-n120-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 12,
+      "pbc": true,
+      "lattice": "square",
       "U": 10,
       "n_up": 60,
-      "n_down": 60
+      "n_down": 60,
+      "tp": 0
     },
     "source_sha256": "3ee8096dadd5500d610f72a28c76feea66971882c7e625a9ff5ddfdabce52c79",
     "operator_sha256": "340f17faf751a07264698531a4e2910cc4293100bd836f00f4851713d6580f67"
@@ -1580,13 +1730,15 @@
   {
     "short_id": "KW-0120",
     "benchmark_id": "hubbard-square-12x12-pbc-u15-n120-sz0",
-    "square": {
-      "length": 12,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 12,
+      "pbc": true,
+      "lattice": "square",
       "U": 15,
       "n_up": 60,
-      "n_down": 60
+      "n_down": 60,
+      "tp": 0
     },
     "source_sha256": "0b732e8fd82d2cdf452f1f84173f16bb5afc180ec59c4f6c0140894c2a71736e",
     "operator_sha256": "0a98ab832bbad8bddb4e3a21e033aeb77f3228405fd512a2f130c11931ff87c2"
@@ -1594,13 +1746,15 @@
   {
     "short_id": "KW-0121",
     "benchmark_id": "hubbard-square-32x32-pbc-u8-n896-sz0",
-    "square": {
-      "length": 32,
-      "boundary": "periodic",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 32,
+      "pbc": true,
+      "lattice": "square",
       "U": 8,
       "n_up": 448,
-      "n_down": 448
+      "n_down": 448,
+      "tp": 0
     },
     "source_sha256": "d7f60b2db80c519debb0cd58346bede280e7e951dd1acecba2eab83ee4aed435",
     "operator_sha256": "50e5c868eef31ec4ac28c5821c803cc936af1c76af9e4138e2885f56cbd222a1"
@@ -1608,13 +1762,15 @@
   {
     "short_id": "KW-0122",
     "benchmark_id": "hubbard-square-4x4-obc-u8-n14-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "open",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": false,
+      "lattice": "square",
       "U": 8,
       "n_up": 7,
-      "n_down": 7
+      "n_down": 7,
+      "tp": 0
     },
     "source_sha256": "69d12364da5b43d04ccbf360ab8cc68c058ad37d48c872e0e5cbf67254661f5c",
     "operator_sha256": "437c6999b969e9de5a0526b32e1825116ab43320545f72826cddb1e7f8094ccb"
@@ -1622,13 +1778,15 @@
   {
     "short_id": "KW-0123",
     "benchmark_id": "hubbard-square-4x4-obc-u8-n16-sz0",
-    "square": {
-      "length": 4,
-      "boundary": "open",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": false,
+      "lattice": "square",
       "U": 8,
       "n_up": 8,
-      "n_down": 8
+      "n_down": 8,
+      "tp": 0
     },
     "source_sha256": "50d99f088ed510bdaefce4fd1f99b80f0c1e8a248db8efe6bb5c30415657c30e",
     "operator_sha256": "0ccff43ef732db41092be05b5816e46c1c0ff9d5118b1d7246e958cce4f964b0"
@@ -1636,13 +1794,15 @@
   {
     "short_id": "KW-0124",
     "benchmark_id": "hubbard-square-6x6-obc-u8-n32-sz0",
-    "square": {
-      "length": 6,
-      "boundary": "open",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 6,
+      "pbc": false,
+      "lattice": "square",
       "U": 8,
       "n_up": 16,
-      "n_down": 16
+      "n_down": 16,
+      "tp": 0
     },
     "source_sha256": "2d0882f1631f91f13d6a63554d82fe8a67921b4eb83aa01b86e1ea681095e6c7",
     "operator_sha256": "204f9284cf36e85588acf55a1dc454cceed3379e53440f509d8f170a6265520e"
@@ -1650,15 +1810,2185 @@
   {
     "short_id": "KW-0125",
     "benchmark_id": "hubbard-square-16x16-obc-u8-n224-sz0",
-    "square": {
-      "length": 16,
-      "boundary": "open",
-      "t": 1,
+    "problem": {
+      "model": "Hubbard",
+      "L": 16,
+      "pbc": false,
+      "lattice": "square",
       "U": 8,
       "n_up": 112,
-      "n_down": 112
+      "n_down": 112,
+      "tp": 0
     },
     "source_sha256": "388fa579b8f2fa20223ba197fa8b4930d44055643668ea1b9747f0ed04b350e4",
     "operator_sha256": "fda41f035758dbb88d716e54a76fb5335d0ca3e1d99bfcc77102834768f79abb"
+  },
+  {
+    "short_id": "KW-0126",
+    "benchmark_id": "heisenberg-chain-16-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 16,
+      "pbc": true,
+      "lattice": "chain",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "b8e2a6bcda67730e7a66a13ad799e45f117c7568d731f4952f5506fe4de47a9d",
+    "operator_sha256": "c0b67e17eb031d18e2be8ff029e424be4c6412e97483160688b3d4b53cb98e51"
+  },
+  {
+    "short_id": "KW-0127",
+    "benchmark_id": "heisenberg-chain-20-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 20,
+      "pbc": true,
+      "lattice": "chain",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "63a021d4e2277504ca14cec29d16245f2de3b7c23371d942675c0d11b03b8fb6",
+    "operator_sha256": "0ae23107b0016bf6a2d6ee24730ed87cb7560d8908c715a124e5914be9e73824"
+  },
+  {
+    "short_id": "KW-0128",
+    "benchmark_id": "heisenberg-chain-200-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 200,
+      "pbc": true,
+      "lattice": "chain",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "25ec4c940eeebb91e3ba0fc9112be6f8631b341176ce0e8a844b3c80b0c1a8da",
+    "operator_sha256": "672bfa204620396e27e2565c6cd5e7f4430b30455b03557ccdba076ff66cbfbf"
+  },
+  {
+    "short_id": "KW-0129",
+    "benchmark_id": "heisenberg-chain-20-obc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 20,
+      "pbc": false,
+      "lattice": "chain",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "10f8cd055f80a480eef76dbd09a1fd46834869bba975e605f83f8d6d8231d7d2",
+    "operator_sha256": "15d149162afc35ab0aaaa2e426a9a1eb490615dc65df5c113807f71d8c51ae89"
+  },
+  {
+    "short_id": "KW-0130",
+    "benchmark_id": "heisenberg-chain-100-obc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 100,
+      "pbc": false,
+      "lattice": "chain",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "71d9d158893b65736a48c97a8c053639fc5c5a6425bb02d45d8b8a0e878bd970",
+    "operator_sha256": "4c0bf69e8e4ee8da58d6824be15e452a8e868b06454db444962ef794d58dc25d"
+  },
+  {
+    "short_id": "KW-0131",
+    "benchmark_id": "heisenberg-chain-200-obc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 200,
+      "pbc": false,
+      "lattice": "chain",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "27b2e99644eb21014d708a0f029a3bf67f21f6f87a508bc3caf590f10053d443",
+    "operator_sha256": "15f5b6e612ca05a03108d1e5f0b40c770d0a595fcad18ce2e147a8cfcaeda629"
+  },
+  {
+    "short_id": "KW-0132",
+    "benchmark_id": "heisenberg-triangular-4x4-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 4,
+      "pbc": true,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "4f8cdd560cb088a8298f30ee81f405f5439438e0b64b1b66e9a1f263720ae835",
+    "operator_sha256": "a04ced13a721c8099a53c778042fb0f566674cd6fdfff487005d811754291261"
+  },
+  {
+    "short_id": "KW-0133",
+    "benchmark_id": "heisenberg-triangular-6x6-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "2f94cc341ed355d71268e5220984596c443c8f378eb725b0387f4d9658d1bf30",
+    "operator_sha256": "d46c4ed6103b373156d3a958d4e1797cb4e08781675bdab018d159d8a5e959fa"
+  },
+  {
+    "short_id": "KW-0134",
+    "benchmark_id": "heisenberg-triangular-12x12-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 12,
+      "pbc": true,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "4ec6ffa858d7ccdb32452710fa06890dec95c6fb4c3aec38758d37c76f7c097b",
+    "operator_sha256": "e4afc7a5c2c448e628300cd3d4490963b55af6426811b35cbe08ee66fcd549ff"
+  },
+  {
+    "short_id": "KW-0135",
+    "benchmark_id": "heisenberg-triangular-18x18-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 18,
+      "pbc": true,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "208527fbdf3517c0f594f148c2de37ea848d72cfe4c7f0925415b6efb1bbdbe4",
+    "operator_sha256": "29a4977b4301d1abefa5edd11bac8bba7deb70770ee14f82cc28df918dacb201"
+  },
+  {
+    "short_id": "KW-0136",
+    "benchmark_id": "heisenberg-triangular-24x24-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 24,
+      "pbc": true,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "4004072263d8e241d43ac72d657ced13f78c4e34c29191a3657f4ac9b4c7aa92",
+    "operator_sha256": "fb9f591409dc79c75b28b0b546957ec942641d37a5df305037adb642553bd04d"
+  },
+  {
+    "short_id": "KW-0137",
+    "benchmark_id": "heisenberg-triangular-30x30-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 30,
+      "pbc": true,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "d4a2da686c1938a11ce869760ab8e1ac93d592fddbae42de765603c6935ad047",
+    "operator_sha256": "45261119f583130f6a8d080e14ff57443b85b8f53f5cf0611ca68861c6a063db"
+  },
+  {
+    "short_id": "KW-0138",
+    "benchmark_id": "heisenberg-triangular-42x42-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 42,
+      "pbc": true,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "d851d0311fec8b4c232b67e9d422cc4582e6944b854a88ebaeb621846ed6915f",
+    "operator_sha256": "db7e1f5cd1f1c6b3ef03865240b7ef198631e56f5bc1a235209e791b45fa520f"
+  },
+  {
+    "short_id": "KW-0139",
+    "benchmark_id": "heisenberg-triangular-108-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": [
+        [
+          18,
+          0
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "pbc": true,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "c48403027958bf479659b4a679bc7db06843b88d60ea28661895486c632d558b",
+    "operator_sha256": "659e27edc993fd6e665763e84ad20bac637901774f9f87ccb6c91e40bde304b9"
+  },
+  {
+    "short_id": "KW-0140",
+    "benchmark_id": "heisenberg-triangular-10x10-obc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": false,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "c288bafe2c04ab93ccf34320e06ef7ae46425e433bc7983f5e2f0ce05b98e559",
+    "operator_sha256": "564fe8fc6941f683a5449cb1b1504c591b93af09e9167abd76ca011061fbe331"
+  },
+  {
+    "short_id": "KW-0141",
+    "benchmark_id": "heisenberg-triangular-12x12-obc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 12,
+      "pbc": false,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "d2d8a394375ff428f601d27c0da10b586d4a9c7043efe520e3cf07cbb6175bcd",
+    "operator_sha256": "fd0606f768ea1ae0568af09c91af62e2fbc2238fe3641491693199a972a70a9d"
+  },
+  {
+    "short_id": "KW-0142",
+    "benchmark_id": "heisenberg-triangular-14x14-obc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 14,
+      "pbc": false,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "36982d0a5d4995a1ab2c7c0ab4dfa85491587a1f53d524014e1e855dbcf8dfa1",
+    "operator_sha256": "8c1c057cf3a050255dbb354150120a782f86e2de856e0801d6f6dcc8bcb857e3"
+  },
+  {
+    "short_id": "KW-0143",
+    "benchmark_id": "heisenberg-triangular-16x16-obc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 16,
+      "pbc": false,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "b559dfe7dc81edba7b2ed67594806b0b776ba2ecef248566bf59b6ba7dbb3f79",
+    "operator_sha256": "37e0a9dffb65408dfb48228822e892b7ccb8e0ac9996acbd7e904430233b43cb"
+  },
+  {
+    "short_id": "KW-0144",
+    "benchmark_id": "heisenberg-honeycomb-7x7-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 7,
+      "pbc": true,
+      "lattice": "honeycomb",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "94580373b70f417b8d3406fae5760d28bdff8f4d298330319fcace6f444e71c3",
+    "operator_sha256": "ada396b3c63f16b2cca807c5efdab8fe25cad79955b9c426c572715ebe0233e5"
+  },
+  {
+    "short_id": "KW-0145",
+    "benchmark_id": "heisenberg-kagome-4x4-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 4,
+      "pbc": true,
+      "lattice": "kagome",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "a0de99d11ae2b6687395a72ba17e7d068e09ce385e897529c2a2a18a20117830",
+    "operator_sha256": "ce558580d57d93ebb1af6b4dfe7f7b98eabd0871a23a58ce257e197f9b492b5d"
+  },
+  {
+    "short_id": "KW-0146",
+    "benchmark_id": "heisenberg-kagome-6x6-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "kagome",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "4d090f8fdfd994c631ed3d281063c52be2281bac9013cf069f69f986eb8de8e7",
+    "operator_sha256": "9b7827788aa03cc50431777b3b004aec76a3e2195a82f44f6404f1a0ef187b47"
+  },
+  {
+    "short_id": "KW-0147",
+    "benchmark_id": "heisenberg-kagome-6x6-pbc-sz6",
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "kagome",
+      "sz": 6,
+      "J2": 0
+    },
+    "source_sha256": "8a0693fa0c7c4b9702a5acd97ecade5725215f8eb117ab01de31145273d13faf",
+    "operator_sha256": "5b52aa59ae148c27c4c86d6777718103c5e031660de135916f0531d04f950f30"
+  },
+  {
+    "short_id": "KW-0148",
+    "benchmark_id": "heisenberg-kagome-6x6-pbc-sz18",
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "kagome",
+      "sz": 18,
+      "J2": 0
+    },
+    "source_sha256": "3e26f93eb82d0a4be7c336981739557f79adbd165eb1392950ede8c4f6cafef3",
+    "operator_sha256": "1a0ab11d6decf3f3da87bfb6e04e6a755c599c7a33673a1860f306efe57f7644"
+  },
+  {
+    "short_id": "KW-0149",
+    "benchmark_id": "heisenberg-kagome-6x6-pbc-sz30",
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "kagome",
+      "sz": 30,
+      "J2": 0
+    },
+    "source_sha256": "304f1786f12748bd4163d44ec1d029124f03783cb90fbba629a9a0d1f1b42b17",
+    "operator_sha256": "b4f5424cb4102b4edeb7385f0bc7011b5dcde64a3253a26babe51992cfbb5e4a"
+  },
+  {
+    "short_id": "KW-0150",
+    "benchmark_id": "heisenberg-kagome-8x8-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 8,
+      "pbc": true,
+      "lattice": "kagome",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "75f165821d71ae80a33bf413f9ec98e3273814adae8602974b6e71c8f0e92838",
+    "operator_sha256": "ec4ebc2c20c0509a8e9b7f0031de97a023ee9a29b260fc2661626b781df39f9f"
+  },
+  {
+    "short_id": "KW-0151",
+    "benchmark_id": "heisenberg-kagome-9x9-pbc-sz13p5",
+    "problem": {
+      "model": "J1J2",
+      "L": 9,
+      "pbc": true,
+      "lattice": "kagome",
+      "sz": "27/2",
+      "J2": 0
+    },
+    "source_sha256": "7f66227865764de184c92df4885c1560650e9c686ffef58c6e1fb75fa5b12c86",
+    "operator_sha256": "315c0c6fabbd26f815e36012a93f2d7705e28b850688738ed50b1461b7eee04b"
+  },
+  {
+    "short_id": "KW-0152",
+    "benchmark_id": "heisenberg-kagome-9x9-pbc-sz40p5",
+    "problem": {
+      "model": "J1J2",
+      "L": 9,
+      "pbc": true,
+      "lattice": "kagome",
+      "sz": "81/2",
+      "J2": 0
+    },
+    "source_sha256": "c23fdb7da5e5378afa9cdd6134a18a532f12996df69a4cd7326621ebac8a3df2",
+    "operator_sha256": "b87fa67607ae9c3a74cc7d8d1bf160a44206076c45cef6531a72aa90e168978b"
+  },
+  {
+    "short_id": "KW-0153",
+    "benchmark_id": "heisenberg-kagome-9x9-pbc-sz67p5",
+    "problem": {
+      "model": "J1J2",
+      "L": 9,
+      "pbc": true,
+      "lattice": "kagome",
+      "sz": "135/2",
+      "J2": 0
+    },
+    "source_sha256": "bbbe381bc72f5d08603d8c50b965a8eb743167831426d9c9c224553cd8a141a2",
+    "operator_sha256": "ab7371de87a267e0adfaa2499edbf88031e5c9136bbc5ec455699165bf592e66"
+  },
+  {
+    "short_id": "KW-0154",
+    "benchmark_id": "heisenberg-kagome-10x10-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 10,
+      "pbc": true,
+      "lattice": "kagome",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "aa711421c120e304dba971979e73eb3d968a5fb1e4b35bbda3121a743ef3b47c",
+    "operator_sha256": "b6ec3a51738972fb9394a0cfb2b61f52da6812305c6634864765b5c52cad5ab7"
+  },
+  {
+    "short_id": "KW-0155",
+    "benchmark_id": "heisenberg-kagome-2x3-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": [
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pbc": true,
+      "lattice": "kagome",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "f3d095862bfdbf487ffaf7380c3db50aab70b777c226ad85d3a1164b05bab4ee",
+    "operator_sha256": "b675c9ed78637fd23f120cc3c1ad32b871bbe9119120e06bc66586e6562aeaaf"
+  },
+  {
+    "short_id": "KW-0156",
+    "benchmark_id": "heisenberg-pyrochlore-2x2x2-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 2,
+      "pbc": true,
+      "lattice": "pyrochlore",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "dd6616780bd0aebccea87d3926227168c191bbe1c4ba7233b715956a8ebe762e",
+    "operator_sha256": "0ee57bb0c26e4499b33a6480c7514e4d326ee5150cf5368c2a02995f0b14985d"
+  },
+  {
+    "short_id": "KW-0157",
+    "benchmark_id": "heisenberg-pyrochlore-3x3x3-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 3,
+      "pbc": true,
+      "lattice": "pyrochlore",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "35f4b5bc88c40cf388f1b8f27c6a6d7c5ad5c4d96d53acfc1be1ba2f3ee083a3",
+    "operator_sha256": "261593a31c427caa62334b75c66e101d6779c9ecc00afec692b952e2991e07bb"
+  },
+  {
+    "short_id": "KW-0158",
+    "benchmark_id": "heisenberg-pyrochlore-2x2x4-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": [
+        2,
+        2,
+        4
+      ],
+      "pbc": true,
+      "lattice": "pyrochlore",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "b3e47a223633dc41b095d2bdd039d6177902c7afad4791b91d14f49847f184d3",
+    "operator_sha256": "ca65e5394700a666d6789be5880c5c29e6ca27ba9d0f60c188bc4ab20b1d22cd"
+  },
+  {
+    "short_id": "KW-0159",
+    "benchmark_id": "heisenberg-pyrochlore-2x2x6-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": [
+        2,
+        2,
+        6
+      ],
+      "pbc": true,
+      "lattice": "pyrochlore",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "60db03da8f8bca2a0ab90cfeb9a2b3461e04a692ed1f528ae3feb954941ee91d",
+    "operator_sha256": "3f71191bae446c17e1a94a73559f2216dceb8f1373553e6177c070154ec62c13"
+  },
+  {
+    "short_id": "KW-0160",
+    "benchmark_id": "heisenberg-pyrochlore-cubic-2x2x2-pbc-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "pbc": true,
+      "lattice": "pyrochlore",
+      "sz": 0,
+      "J2": 0
+    },
+    "source_sha256": "08bc4e782611641dcb3d685c246571bd5232f2b4471939cbd3b75000fe25364a",
+    "operator_sha256": "04a33559ca36a2cd3caacf55218245c85d2dfa820e5888b35511793905d643f1"
+  },
+  {
+    "short_id": "KW-0161",
+    "benchmark_id": "j1j2-chain-100-pbc-j2-0p1-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 100,
+      "pbc": true,
+      "lattice": "chain",
+      "sz": 0,
+      "J2": "1/10"
+    },
+    "source_sha256": "77971f1d1b224d7f8145ccdca0383bf10f7d861496b8cab79ee182caa20401a6",
+    "operator_sha256": "196c2fd388d0a360a508cff2adbe9888566db19296ac0ab104882e85f9c40e9b"
+  },
+  {
+    "short_id": "KW-0162",
+    "benchmark_id": "j1j2-chain-100-pbc-j2-0p2-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 100,
+      "pbc": true,
+      "lattice": "chain",
+      "sz": 0,
+      "J2": "1/5"
+    },
+    "source_sha256": "d9b5049c6f63d7b83702af4077296ce5b725c538e4080b604533278b3fb82951",
+    "operator_sha256": "488bd7e9050b65d3f70707ba03f732923cb01cdf4626266a614152f1e7cb60fd"
+  },
+  {
+    "short_id": "KW-0163",
+    "benchmark_id": "j1j2-chain-100-pbc-j2-0p3-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 100,
+      "pbc": true,
+      "lattice": "chain",
+      "sz": 0,
+      "J2": "3/10"
+    },
+    "source_sha256": "538ea11446566ffb5f993934cbfc1c451c9caa2c8e6dc9ef0590fb5bc987ee01",
+    "operator_sha256": "0eee0cf5900cd1b4b74ea8e8adefb67433f8e9db9914c6d8c95d0927ad404a7d"
+  },
+  {
+    "short_id": "KW-0164",
+    "benchmark_id": "j1j2-chain-100-pbc-j2-0p4-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 100,
+      "pbc": true,
+      "lattice": "chain",
+      "sz": 0,
+      "J2": "2/5"
+    },
+    "source_sha256": "28ace7e9dd42ee5aadd3cebb4bca301174285207b3891f78303bcce29faddbae",
+    "operator_sha256": "bc82e0f0aeff02a44221e854edac9f5d7633169395c326244a24d6af7a2f3449"
+  },
+  {
+    "short_id": "KW-0165",
+    "benchmark_id": "j1j2-chain-100-pbc-j2-0p6-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 100,
+      "pbc": true,
+      "lattice": "chain",
+      "sz": 0,
+      "J2": "3/5"
+    },
+    "source_sha256": "38a106e8a497998d960db39223dd9d0a2b078ffc3a0185945827f956cbaea482",
+    "operator_sha256": "aea7b91263d6e7fa441f1701d09068fc1d0547dbe581f814029b596ee5f4ef5b"
+  },
+  {
+    "short_id": "KW-0166",
+    "benchmark_id": "j1j2-chain-100-obc-j2-0p2-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 100,
+      "pbc": false,
+      "lattice": "chain",
+      "sz": 0,
+      "J2": "1/5"
+    },
+    "source_sha256": "327a539472e1ef3c295b52e26e5485bb91cd165dc93839d4e3e092312c672984",
+    "operator_sha256": "edd6495ee5249bce9eda6e0f523bebeedc3f01c3a631a2b098ffb667207f91c9"
+  },
+  {
+    "short_id": "KW-0167",
+    "benchmark_id": "j1j2-chain-100-obc-j2-0p5-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 100,
+      "pbc": false,
+      "lattice": "chain",
+      "sz": 0,
+      "J2": "1/2"
+    },
+    "source_sha256": "41eefe5a8dcfefb92be3650495360eacb45ac9e6251f7b0a02fad7d72c588db6",
+    "operator_sha256": "a9de682990d88e9708ca27a6a3254f74f6647d6a7474ef5285a604c8d4fe10df"
+  },
+  {
+    "short_id": "KW-0168",
+    "benchmark_id": "j1j2-chain-100-obc-j2-0p8-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 100,
+      "pbc": false,
+      "lattice": "chain",
+      "sz": 0,
+      "J2": "4/5"
+    },
+    "source_sha256": "8c5818d7dd0cfff6c87096a82906c3b27cae9226520d1fc36407eb22448b7f39",
+    "operator_sha256": "657ecadb3055396561c602de6695a6f87fb568d8089b9ecd6670bc8205170a7d"
+  },
+  {
+    "short_id": "KW-0169",
+    "benchmark_id": "j1j2-rectangular-4x6-pbc-j2-0p5-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": [
+        4,
+        6
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J2": "1/2"
+    },
+    "source_sha256": "da7d28e8da212888f3a60bdaef4b8b040c1131870a4e7dfcd135f881224227d3",
+    "operator_sha256": "5d82b350b2c686accbb85a312d8b5193b895271bc7c89ba6d294b9fb51ea83c5"
+  },
+  {
+    "short_id": "KW-0170",
+    "benchmark_id": "j1j2-triangular-6x6-pbc-j2-0p08-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": "2/25"
+    },
+    "source_sha256": "bfffe79e0c7707c93f9a7b76db50b6dc6995e5392648f5d8ae45cd58837318d3",
+    "operator_sha256": "2f271cd10bf5b93b42ec03fc55881f5eddc2bf38edce3106815e528c8d789bc1"
+  },
+  {
+    "short_id": "KW-0171",
+    "benchmark_id": "j1j2-triangular-6x6-pbc-j2-0p125-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 6,
+      "pbc": true,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": "1/8"
+    },
+    "source_sha256": "5867673d0ca68f2e5e586d4ae8aac2bc33984fec82eb16fc32636ca1bb45810c",
+    "operator_sha256": "b6933660438691985675d9f35b3d641b04ae77c955674647366807cf352b1cd1"
+  },
+  {
+    "short_id": "KW-0172",
+    "benchmark_id": "j1j2-triangular-108-pbc-j2-0p125-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": [
+        [
+          18,
+          0
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "pbc": true,
+      "lattice": "triangular",
+      "sz": 0,
+      "J2": "1/8"
+    },
+    "source_sha256": "2ea9d5c0ceb2bc4d62a2c06d9dbb1ec5b64426418a687fc8d5b43cf8cdbaa472",
+    "operator_sha256": "19abaf43c6f2a024a51ebe818d7a9b8bba69a21e8bed7c39ea84890160bc57a1"
+  },
+  {
+    "short_id": "KW-0173",
+    "benchmark_id": "j1j2-honeycomb-7x7-pbc-j2-0p2-sz0",
+    "problem": {
+      "model": "J1J2",
+      "L": 7,
+      "pbc": true,
+      "lattice": "honeycomb",
+      "sz": 0,
+      "J2": "1/5"
+    },
+    "source_sha256": "cd9b60d83dfdd0b4b00f1451b26d862eeb72d67e996ee50458127b142a3275d6",
+    "operator_sha256": "5c1662f4a3be02a076fddfa7509e8959e50f2abc5199ad6710a046df6c04ccf3"
+  },
+  {
+    "short_id": "KW-0174",
+    "benchmark_id": "shastry-sutherland-square-6x6-pbc-j0p8-sz0",
+    "problem": {
+      "model": "ShastrySutherland",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J": "4/5"
+    },
+    "source_sha256": "09bd6a49c19ee93ad788dc278741c722e9a0f1699a8efbea28e6bf94122075e5",
+    "operator_sha256": "2625ee2d86d846c3f3c0f9807a9235b7695d4f75d7b7854ca61a3708215b9473"
+  },
+  {
+    "short_id": "KW-0175",
+    "benchmark_id": "shastry-sutherland-square-8x8-pbc-j0p8-sz0",
+    "problem": {
+      "model": "ShastrySutherland",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J": "4/5"
+    },
+    "source_sha256": "0ce303cabff3a784c4813224e1b6784dcb8c6ae839efb202688eeabb05793b87",
+    "operator_sha256": "ac9cb323cc3c8667f106a541bcf73bc1b8bb61284fa61f0bcb643b3a27802642"
+  },
+  {
+    "short_id": "KW-0176",
+    "benchmark_id": "shastry-sutherland-square-10x10-pbc-j0p8-sz0",
+    "problem": {
+      "model": "ShastrySutherland",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J": "4/5"
+    },
+    "source_sha256": "351c0b061ccb79b5e1305c458fdbcd740aec4e100653c861944e21145957a409",
+    "operator_sha256": "7460f85a4bd07175f75a778f8a4a8f00f5d051b008ca7c1ccac391aa552f5fe9"
+  },
+  {
+    "short_id": "KW-0177",
+    "benchmark_id": "shastry-sutherland-square-12x12-pbc-j0p8-sz0",
+    "problem": {
+      "model": "ShastrySutherland",
+      "L": 12,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J": "4/5"
+    },
+    "source_sha256": "0e32519779f4f224b446ec3b13cdef2050e219b9815bbb08b282d0b539469395",
+    "operator_sha256": "cd7ef681d5fcb93bbaf8757ffc6620648ce1260d971abb45a2d0c9e6098b6b1a"
+  },
+  {
+    "short_id": "KW-0178",
+    "benchmark_id": "shastry-sutherland-square-14x14-pbc-j0p8-sz0",
+    "problem": {
+      "model": "ShastrySutherland",
+      "L": 14,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J": "4/5"
+    },
+    "source_sha256": "82de0aac9dab4a1636cf9010e18160d74cee6c39979ce1a24f3cede4fed11533",
+    "operator_sha256": "bff6405df8756a4125dff59be7d0fe9f61e4738a90e60093d8a1f57797ea38b2"
+  },
+  {
+    "short_id": "KW-0179",
+    "benchmark_id": "shastry-sutherland-square-16x16-pbc-j0p8-sz0",
+    "problem": {
+      "model": "ShastrySutherland",
+      "L": 16,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J": "4/5"
+    },
+    "source_sha256": "9aab17284b0500fd7420c41104594d7efe997f0ba3f4efc1d3c143b56650b972",
+    "operator_sha256": "d4d5b8f57da8ed80fa94b7e320ead87eb757697fd1c20eddbc66494bda41351c"
+  },
+  {
+    "short_id": "KW-0180",
+    "benchmark_id": "shastry-sutherland-square-18x18-pbc-j0p8-sz0",
+    "problem": {
+      "model": "ShastrySutherland",
+      "L": 18,
+      "pbc": true,
+      "lattice": "square",
+      "sz": 0,
+      "J": "4/5"
+    },
+    "source_sha256": "2bdddc01fe50e5722ce49519d9d06cc1c7c2575007f5b90edd1b3e8abdbf63a1",
+    "operator_sha256": "245c7d8f0370506bf25e380350dd892fa035e3a1b44743eddbb04eb23775f25d"
+  },
+  {
+    "short_id": "KW-0181",
+    "benchmark_id": "tfim-chain-32-pbc-h0p5",
+    "problem": {
+      "model": "Ising",
+      "L": 32,
+      "pbc": true,
+      "lattice": "chain",
+      "h": "1/2"
+    },
+    "source_sha256": "1c0a0a4d8bd562fad68f404410edb77dba7749728e5e75f28cd2d32a53a576c8",
+    "operator_sha256": "37225817b784e934251debd169537b457ec9703b7a679f583b4d04554b6d39e2"
+  },
+  {
+    "short_id": "KW-0182",
+    "benchmark_id": "tfim-chain-32-pbc-h1",
+    "problem": {
+      "model": "Ising",
+      "L": 32,
+      "pbc": true,
+      "lattice": "chain",
+      "h": 1
+    },
+    "source_sha256": "f656c80cdb7dacbfed53080e9e8048d26444a1068d8d417867182856fda314d2",
+    "operator_sha256": "e3a77c3311354b1f89b7248801e7380e049ddac23bd3d80db23648d86fdc3b67"
+  },
+  {
+    "short_id": "KW-0183",
+    "benchmark_id": "tfim-chain-200-obc-h1",
+    "problem": {
+      "model": "Ising",
+      "L": 200,
+      "pbc": false,
+      "lattice": "chain",
+      "h": 1
+    },
+    "source_sha256": "79e47300b9befbcc0f7288ce788d612340429a6445ff52fe7429cbf2775d8395",
+    "operator_sha256": "bba615790f3ee869ee286c2e5fce9ad840ef7d574c7d8d3d5cb4301f0004c3b5"
+  },
+  {
+    "short_id": "KW-0184",
+    "benchmark_id": "tfim-square-6x6-pbc-h3",
+    "problem": {
+      "model": "Ising",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "h": 3
+    },
+    "source_sha256": "b5453bab918aa25c03281aba8c5207324c4f3bf3a15f2ddea85ca21c4611f8dd",
+    "operator_sha256": "5b50d485815f876ef9e8ec24d9ee207b68ce77693d805da35a78cfbb5c7bfd6b"
+  },
+  {
+    "short_id": "KW-0185",
+    "benchmark_id": "tfim-square-8x8-pbc-h3p05",
+    "problem": {
+      "model": "Ising",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "h": "61/20"
+    },
+    "source_sha256": "fc7930c9b4070ff0cb3393d0cd90e7c5d3c28af6b83ac72b2860e56053662d15",
+    "operator_sha256": "9152727a47e3d4ce76933062e1def403007f69ed18509a014e70423acb7a9db2"
+  },
+  {
+    "short_id": "KW-0186",
+    "benchmark_id": "tfim-square-16x16-pbc-h3p05",
+    "problem": {
+      "model": "Ising",
+      "L": 16,
+      "pbc": true,
+      "lattice": "square",
+      "h": "61/20"
+    },
+    "source_sha256": "7e034ffdf081fc024a79d8fcb9c0f7dae79195343e6bcdff6f7a47e1afe57216",
+    "operator_sha256": "8996a0eb586be471b0e6a704632989bbae85ec27d950f5206b2d3e5162df53dc"
+  },
+  {
+    "short_id": "KW-0187",
+    "benchmark_id": "tfim-square-8x8-obc-h3",
+    "problem": {
+      "model": "Ising",
+      "L": 8,
+      "pbc": false,
+      "lattice": "square",
+      "h": 3
+    },
+    "source_sha256": "855fe9e1b554c4349d4dbf1e2ddf5097cc4d7381bd8dba44df8c941598a38bc3",
+    "operator_sha256": "501859fcd72e8c53df11b311feada1ddb8456c0c5fa18567795e6b5a73d38592"
+  },
+  {
+    "short_id": "KW-0188",
+    "benchmark_id": "tfim-square-10x10-obc-h3",
+    "problem": {
+      "model": "Ising",
+      "L": 10,
+      "pbc": false,
+      "lattice": "square",
+      "h": 3
+    },
+    "source_sha256": "732435d0efabb8892ebc572cb7eb813afbcbe0b2dea043b222b25596898742c5",
+    "operator_sha256": "b69aefd70a643dd4cb3ae812cfd74ed086e3d21040c30aa34ef226ae820738f6"
+  },
+  {
+    "short_id": "KW-0189",
+    "benchmark_id": "tfim-square-12x12-obc-h2",
+    "problem": {
+      "model": "Ising",
+      "L": 12,
+      "pbc": false,
+      "lattice": "square",
+      "h": 2
+    },
+    "source_sha256": "5b88c4a17e4b146930d15366bdd96407621081a9b17b86b98deef400b49608df",
+    "operator_sha256": "ec782871cc85a3249887adb1d6fe96b510d0696b6a09a2fd8a9e62d18252c194"
+  },
+  {
+    "short_id": "KW-0190",
+    "benchmark_id": "tfim-square-12x12-obc-h2p5",
+    "problem": {
+      "model": "Ising",
+      "L": 12,
+      "pbc": false,
+      "lattice": "square",
+      "h": "5/2"
+    },
+    "source_sha256": "d1d2dec80d4e963c39867fd71ba44097e94d1be6b7b66474715c3d96893d8539",
+    "operator_sha256": "de47e869bb5d15cf13135cdf7194473db39715c6ab1261bf9445bc1bcf3a1b47"
+  },
+  {
+    "short_id": "KW-0191",
+    "benchmark_id": "tfim-square-12x12-obc-h3",
+    "problem": {
+      "model": "Ising",
+      "L": 12,
+      "pbc": false,
+      "lattice": "square",
+      "h": 3
+    },
+    "source_sha256": "cecd58a3d620abf1054f75276f3d76f3088a7f68f7e158ccea7a732ba24b1718",
+    "operator_sha256": "e16779da728861159aac0e91bf226bfdf440453135bf19f912d239569529e943"
+  },
+  {
+    "short_id": "KW-0192",
+    "benchmark_id": "tfim-square-12x12-obc-h3p5",
+    "problem": {
+      "model": "Ising",
+      "L": 12,
+      "pbc": false,
+      "lattice": "square",
+      "h": "7/2"
+    },
+    "source_sha256": "0edf402eacb5d3cd7c0feadc1e31b33a69cb5620c7b54459b13b6d568b02daa4",
+    "operator_sha256": "41cab9b532aaa10d400f2d76071aef9a6436d9f1f7a1a059159c8e95fc96cd6b"
+  },
+  {
+    "short_id": "KW-0193",
+    "benchmark_id": "tfim-square-12x12-obc-h4",
+    "problem": {
+      "model": "Ising",
+      "L": 12,
+      "pbc": false,
+      "lattice": "square",
+      "h": 4
+    },
+    "source_sha256": "aba2c1a3c444224d0ae519825ac8a1173ac8a069fcffa09e86f39b1be155002c",
+    "operator_sha256": "c13c8df675fd867455353afbb4bf1da684427bd0123c2503f89d9847d9f01774"
+  },
+  {
+    "short_id": "KW-0194",
+    "benchmark_id": "tfim-square-20x20-obc-h3",
+    "problem": {
+      "model": "Ising",
+      "L": 20,
+      "pbc": false,
+      "lattice": "square",
+      "h": 3
+    },
+    "source_sha256": "a2741d27db91637db20f4301a637fa41c10f68356b8f65ba0fe8bce8be9844ae",
+    "operator_sha256": "e27bd26ef598009dfa2c52870654c4bb12c05cd1803984a9614104414455e212"
+  },
+  {
+    "short_id": "KW-0195",
+    "benchmark_id": "hubbard-chain-24-obc-u8-n20-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 24,
+      "pbc": false,
+      "lattice": "chain",
+      "U": 8,
+      "n_up": 10,
+      "n_down": 10,
+      "tp": 0
+    },
+    "source_sha256": "8530b5edc7bce6550e341ec088cf97bc4d486a2009597084386edcfb3824fff2",
+    "operator_sha256": "2b2ed7ad20f0b17de4bc9f5ac5b3e7edc050b6bb1ea15854b4b19be0f356a801"
+  },
+  {
+    "short_id": "KW-0196",
+    "benchmark_id": "hubbard-rectangular-8x4-pbc-u8-n28-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        8,
+        4
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 14,
+      "n_down": 14,
+      "tp": 0
+    },
+    "source_sha256": "b8dcda7dc351979536ae1fd9572b51a548672d4c3c861b99ad3aff781123c35a",
+    "operator_sha256": "5719ea21ed1d57a39b5ade824307d354aeccd5501573a2ad5616c3b2920b1acd"
+  },
+  {
+    "short_id": "KW-0197",
+    "benchmark_id": "hubbard-rectangular-12x4-pbc-u8-n42-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        12,
+        4
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 21,
+      "n_down": 21,
+      "tp": 0
+    },
+    "source_sha256": "bde7eb266d5021688ab6225b0864db34c767122f57f1714bc37ce815b9a953f4",
+    "operator_sha256": "4ca3c7817afd26595dca496d70cca8fcce063c809c3445f6b353fe152794d7f6"
+  },
+  {
+    "short_id": "KW-0198",
+    "benchmark_id": "hubbard-rectangular-16x4-pbc-u8-n56-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        16,
+        4
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 28,
+      "n_down": 28,
+      "tp": 0
+    },
+    "source_sha256": "475b2ad90e05d4cd560af14e1d49c122faf36047b69f9f6b1c026dfd94e110fe",
+    "operator_sha256": "752e83d200429a9f47c72d29920b312584bb6f332297b5ef3e898f264fd7695f"
+  },
+  {
+    "short_id": "KW-0199",
+    "benchmark_id": "hubbard-rectangular-24x4-pbc-u4-n80-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        24,
+        4
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "U": 4,
+      "n_up": 40,
+      "n_down": 40,
+      "tp": 0
+    },
+    "source_sha256": "61bac2b45fe1648a59c6cab899244e821c44622ff644906e1585838a19fd60d3",
+    "operator_sha256": "c562ea882a0c51679384d278c251deb3acdce57e8caf74726650d98efdf460e2"
+  },
+  {
+    "short_id": "KW-0200",
+    "benchmark_id": "hubbard-rectangular-16x8-pbc-u8-n112-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        16,
+        8
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 56,
+      "n_down": 56,
+      "tp": 0
+    },
+    "source_sha256": "2ef4f4cabe842e3a45334b9f2b4724042f64ebe45fe730a8be2c8c4b00169721",
+    "operator_sha256": "bb7c3b57cd089ec1958180d8da06b84be19e375f9ff7c03b414fbe1706860b9d"
+  },
+  {
+    "short_id": "KW-0201",
+    "benchmark_id": "hubbard-square-288-tilted-pbc-u2-n240-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        [
+          24,
+          0
+        ],
+        [
+          12,
+          12
+        ]
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "U": 2,
+      "n_up": 120,
+      "n_down": 120,
+      "tp": 0
+    },
+    "source_sha256": "cd47c2c1cbde945daec839fcaa6867c9472adb04140d00a9e3a88755872732dd",
+    "operator_sha256": "448139b7b8d7ead21d3a3f11ccf5f2718cfe9b97b65a5020b2cd34184de039a2"
+  },
+  {
+    "short_id": "KW-0202",
+    "benchmark_id": "hubbard-square-288-tilted-pbc-u4-n240-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        [
+          24,
+          0
+        ],
+        [
+          12,
+          12
+        ]
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "U": 4,
+      "n_up": 120,
+      "n_down": 120,
+      "tp": 0
+    },
+    "source_sha256": "e17a569860c837195295793758bfbac1eccf7f2c025523792d9c549d688b2aaa",
+    "operator_sha256": "5bbd022e69ebab3cd194c9dbd5f30bfb39415e9f07005d18acd15da6ce3b1c74"
+  },
+  {
+    "short_id": "KW-0203",
+    "benchmark_id": "hubbard-square-288-tilted-pbc-u6-n240-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        [
+          24,
+          0
+        ],
+        [
+          12,
+          12
+        ]
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "U": 6,
+      "n_up": 120,
+      "n_down": 120,
+      "tp": 0
+    },
+    "source_sha256": "9db1dce62d828683bc75f4aea7af9fdde8f22af4654f311dd1706fd053c3a705",
+    "operator_sha256": "15257b8143d857c807fa57d60e768e476033416eca0828636a6e00b45026b33f"
+  },
+  {
+    "short_id": "KW-0204",
+    "benchmark_id": "hubbard-rectangular-32x16-pbc-u8-n448-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        32,
+        16
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 224,
+      "n_down": 224,
+      "tp": 0
+    },
+    "source_sha256": "6ec0cd5554b6ad6763e3aeca93b32cd3fe2d25a04bd979b0c7c3dd19f9d90126",
+    "operator_sha256": "62151214cc8977a1271f62f77107a5f3346ff8c8bb37bd806d4cdc7192804309"
+  },
+  {
+    "short_id": "KW-0205",
+    "benchmark_id": "hubbard-square-4x4-pa-u2-n16-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 2,
+      "n_up": 8,
+      "n_down": 8,
+      "tp": 0
+    },
+    "source_sha256": "84eecd9395dd57d82a7f294aa4847001a9e6039692d7efe60a25ff990f3fc073",
+    "operator_sha256": "cc642740730d7f6683c0b0be274ed8df7f65a19c40ed014e1959e20f30a1e382"
+  },
+  {
+    "short_id": "KW-0206",
+    "benchmark_id": "hubbard-square-4x4-pa-u4-n16-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 4,
+      "n_up": 8,
+      "n_down": 8,
+      "tp": 0
+    },
+    "source_sha256": "18e99c66f869421a95e279da207068ccde3361e8b857ab5cfb95e8f41c0006a5",
+    "operator_sha256": "2ecdfc930ad6e5c702dc7c27ff83af7c54c9e56f61fcce62046bb28cc7964f1b"
+  },
+  {
+    "short_id": "KW-0207",
+    "benchmark_id": "hubbard-square-4x4-pa-u6-n16-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 6,
+      "n_up": 8,
+      "n_down": 8,
+      "tp": 0
+    },
+    "source_sha256": "b4c77d993d31244a8d7fb8a30c0c2453d337ffdbc6e3a3716942be7b4d1b2288",
+    "operator_sha256": "d5d6d22717e914bbf91171152573b656fb8544b1ccad66bb1bc7fd189e8d8441"
+  },
+  {
+    "short_id": "KW-0208",
+    "benchmark_id": "hubbard-square-4x4-pa-u8-n16-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 4,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 8,
+      "n_up": 8,
+      "n_down": 8,
+      "tp": 0
+    },
+    "source_sha256": "2cd8d4150f6ff28c8627eb83c4f72e060226d6ec9a5ce0661bfe28a2aa1b4235",
+    "operator_sha256": "4bca9dc047d5bc822845857e1e625c107dbce46d8eacee051e2f69fee980a909"
+  },
+  {
+    "short_id": "KW-0209",
+    "benchmark_id": "hubbard-square-6x6-pa-u2-n36-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 6,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 2,
+      "n_up": 18,
+      "n_down": 18,
+      "tp": 0
+    },
+    "source_sha256": "48583ab56af7c2bbbd42f8c352b220f11235ffc6bcd30bcd3d137cc1f21bdec5",
+    "operator_sha256": "d87882d2a21176d5be6b85022dfa34ed984442de67336625c22dc22a256d0422"
+  },
+  {
+    "short_id": "KW-0210",
+    "benchmark_id": "hubbard-square-6x6-pa-u4-n36-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 6,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 4,
+      "n_up": 18,
+      "n_down": 18,
+      "tp": 0
+    },
+    "source_sha256": "16c8887facdc3f267e21721aecfdea135e7e15eb263a5375f639932227c4ef52",
+    "operator_sha256": "62a218aaec3e5433ccc14553acfab2bf5bd06f09586a3424bf1f35062e3c687b"
+  },
+  {
+    "short_id": "KW-0211",
+    "benchmark_id": "hubbard-square-6x6-pa-u6-n36-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 6,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 6,
+      "n_up": 18,
+      "n_down": 18,
+      "tp": 0
+    },
+    "source_sha256": "a274ea5acd88e608730e1752de9b52a8ab43badcdacff79d889f8a034209979a",
+    "operator_sha256": "c7650efcbd198004668556a3631a49c20bb59bbcbc5d0b6cb7b778912274cf4c"
+  },
+  {
+    "short_id": "KW-0212",
+    "benchmark_id": "hubbard-square-6x6-pa-u8-n36-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 6,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 8,
+      "n_up": 18,
+      "n_down": 18,
+      "tp": 0
+    },
+    "source_sha256": "c57c10dc16abd6ff7213945ebae1d26388ea343af37e93136aec5b851d016278",
+    "operator_sha256": "6e08e0700160671e0e782ce324d7268da9f9b6d6e593f08f7ee3f51430d24a3b"
+  },
+  {
+    "short_id": "KW-0213",
+    "benchmark_id": "hubbard-square-8x8-pa-u2-n64-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 8,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 2,
+      "n_up": 32,
+      "n_down": 32,
+      "tp": 0
+    },
+    "source_sha256": "51c0f54ac09c8df56cf372cc98c5814c46fee27aff34c1f8fd2e17b6e3d14023",
+    "operator_sha256": "a52e03ae369c8e11ec0e13a8b4db99d2654c49ccb09e50b910da29475dd82bdf"
+  },
+  {
+    "short_id": "KW-0214",
+    "benchmark_id": "hubbard-square-8x8-pa-u4-n64-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 8,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 4,
+      "n_up": 32,
+      "n_down": 32,
+      "tp": 0
+    },
+    "source_sha256": "7e6e4a69bef4a1d9cd9ec6b3a86a66e9dfb87fb86412d61973926cf789018d81",
+    "operator_sha256": "7d4701ebf2656f1f3ae47286ae06c29c9cef25916cf4e0c48c1d2be8bd061ec2"
+  },
+  {
+    "short_id": "KW-0215",
+    "benchmark_id": "hubbard-square-8x8-pa-u6-n64-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 8,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 6,
+      "n_up": 32,
+      "n_down": 32,
+      "tp": 0
+    },
+    "source_sha256": "6ab6aa87733380c4e0ec908969bd57e487fdb060005101f0dd056bf9f11705c5",
+    "operator_sha256": "4bfccc75328cfb970570c9c90fde1c7fcab28b0e6715830b7cc49017aa613962"
+  },
+  {
+    "short_id": "KW-0216",
+    "benchmark_id": "hubbard-square-8x8-pa-u8-n64-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 8,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 8,
+      "n_up": 32,
+      "n_down": 32,
+      "tp": 0
+    },
+    "source_sha256": "84dad87e84a6551f7567fd5db338518c345ef436f1135ab92f5b4ea6f717f98f",
+    "operator_sha256": "c29b66847339b7ee81f592d1c1228297b588673ae674b37291df53cb9ffa2654"
+  },
+  {
+    "short_id": "KW-0217",
+    "benchmark_id": "hubbard-square-16x16-pa-u8-n214-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 16,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 8,
+      "n_up": 107,
+      "n_down": 107,
+      "tp": 0
+    },
+    "source_sha256": "fd89d59f318fdf424c90793fc8a1cc5508dc8be1ebc7b98eaaf1c4c5130874a7",
+    "operator_sha256": "9ddbe77e90142930b44c2d80d8da9e4f020db80ce280b952a9cda3906cdab99e"
+  },
+  {
+    "short_id": "KW-0218",
+    "benchmark_id": "hubbard-square-16x16-pa-u8-n256-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 16,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 8,
+      "n_up": 128,
+      "n_down": 128,
+      "tp": 0
+    },
+    "source_sha256": "10f7b97afe2d037a79dd6b61b590b6deb0b8d29736b5b17b0b2ad4dc6a145d61",
+    "operator_sha256": "3033cdfb54ddfa805b2c7814ce62af6cb549f89ad045e77871c391b7ce326f58"
+  },
+  {
+    "short_id": "KW-0219",
+    "benchmark_id": "hubbard-square-8x8-cyl-u8-n56-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 8,
+      "pbc": [
+        true,
+        false
+      ],
+      "lattice": "square",
+      "U": 8,
+      "n_up": 28,
+      "n_down": 28,
+      "tp": 0
+    },
+    "source_sha256": "40e89308e0137bee9a7d2cf5561e56c3b5ab9770cc03b098ae95b28a4eee4651",
+    "operator_sha256": "9d98a820b92fed9cbe1c4ee2909379a9f28422c6cedf3f7fb9e168c2ff9123eb"
+  },
+  {
+    "short_id": "KW-0220",
+    "benchmark_id": "hubbard-rectangular-4x8-cyl-u8-n28-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        4,
+        8
+      ],
+      "pbc": [
+        true,
+        false
+      ],
+      "lattice": "square",
+      "U": 8,
+      "n_up": 14,
+      "n_down": 14,
+      "tp": 0
+    },
+    "source_sha256": "d19df49d8e042429449cb68212121966c0e0a7fabf81ee8f9460be89faa02fcc",
+    "operator_sha256": "cbd144d5f71aa2e4affe5cd4e6217305e2e97ea30e7d3a9f410006d45a65e404"
+  },
+  {
+    "short_id": "KW-0221",
+    "benchmark_id": "hubbard-rectangular-4x16-cyl-u8-n56-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        4,
+        16
+      ],
+      "pbc": [
+        true,
+        false
+      ],
+      "lattice": "square",
+      "U": 8,
+      "n_up": 28,
+      "n_down": 28,
+      "tp": 0
+    },
+    "source_sha256": "b60def6c00efeb2dd3902ba6ab727eb3e6fcbc8d813b286bb952fafd91822037",
+    "operator_sha256": "8b627cc3a08178ef5cd23459fa07d3a6b319d9e2ed7562b6d375ea84bb5a2ab6"
+  },
+  {
+    "short_id": "KW-0222",
+    "benchmark_id": "hubbard-square-8x8-pbc-u8-tp-0p3-n56-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 28,
+      "n_down": 28,
+      "tp": "-3/10"
+    },
+    "source_sha256": "2165c8d8e81b6f3109818615776b510a253e83ea4d140c5b767caecd6714df3a",
+    "operator_sha256": "bfb85e9445146a102d751a118b0a996928765c1249b2d89a95693de975c3d570"
+  },
+  {
+    "short_id": "KW-0223",
+    "benchmark_id": "hubbard-square-8x8-pbc-u8-tp-0p2-n56-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 28,
+      "n_down": 28,
+      "tp": "-1/5"
+    },
+    "source_sha256": "e6bca2b60fca88a4cf24875bd07d68e674a439bcfa66592c989ed5cbbaf15d60",
+    "operator_sha256": "59e0008fab6c826560d63043740ec139fd8f9a429c85b1bef2d61dde94394892"
+  },
+  {
+    "short_id": "KW-0224",
+    "benchmark_id": "hubbard-square-12x12-pbc-u8-tp-0p2-n126-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 12,
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 63,
+      "n_down": 63,
+      "tp": "-1/5"
+    },
+    "source_sha256": "9fae6f39975dae0c3d85ce4fb0d3fcd3444832413f9b9aa87fb7b5b486319e43",
+    "operator_sha256": "7cc756332bfbd8fe764920f9fa3b8643e0bf80830022f0babbc39c1d10ae4dda"
+  },
+  {
+    "short_id": "KW-0225",
+    "benchmark_id": "hubbard-square-16x16-pbc-u8-tp-0p3-n224-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 16,
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 112,
+      "n_down": 112,
+      "tp": "-3/10"
+    },
+    "source_sha256": "8fa4d4890e75502bfcd3d5ebc0a20bf7e3546f5fa8e1cd4b433699928382f284",
+    "operator_sha256": "43bf8f2195f77cdc09c46f859744a6015bfcf153172accf399fe239ef338ea84"
+  },
+  {
+    "short_id": "KW-0226",
+    "benchmark_id": "hubbard-square-16x16-pbc-u8-tp-0p2-n224-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 16,
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 112,
+      "n_down": 112,
+      "tp": "-1/5"
+    },
+    "source_sha256": "e1f15dd99ace297d0f3a9d7c5a4ff6d3a4fc8973a167a6c7ff48908ff72e1037",
+    "operator_sha256": "bcb57b6bea99f6dbb699306cba0f9d9eaa87e44a2625fdcf833c499bac1ff725"
+  },
+  {
+    "short_id": "KW-0227",
+    "benchmark_id": "hubbard-square-16x16-pbc-u8-tp-0p1-n224-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 16,
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 112,
+      "n_down": 112,
+      "tp": "-1/10"
+    },
+    "source_sha256": "bca28381d3dcaddf28e4fa25e1ed6aad34a70fe73e28f0e5e0aca93e0ac32355",
+    "operator_sha256": "029ef72431a64d1740f67d706b551face0a9bb135e5ef1af8f77c820cfc07676"
+  },
+  {
+    "short_id": "KW-0228",
+    "benchmark_id": "hubbard-square-20x20-pbc-u8-tp-0p2-n350-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 20,
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 175,
+      "n_down": 175,
+      "tp": "-1/5"
+    },
+    "source_sha256": "79f0265e318b961b8b303e665676defa2c809b5861804816189c1ab7684cd7c5",
+    "operator_sha256": "f24865a252b19a6b2d00fdea1d6059d9a72bc451006a068e5ed4f0eb0fd1c26c"
+  },
+  {
+    "short_id": "KW-0229",
+    "benchmark_id": "hubbard-square-24x24-pbc-u8-tp-0p2-n504-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 24,
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 252,
+      "n_down": 252,
+      "tp": "-1/5"
+    },
+    "source_sha256": "d5b2ffbb978b2ad71bb8bf46a14e7e6c34a13a7823c8fc8d6f262959ccaabc5c",
+    "operator_sha256": "ed1f898adbf17fd1d01a2302594cba2f92268b26245e4af1f4355d610a7acb5a"
+  },
+  {
+    "short_id": "KW-0230",
+    "benchmark_id": "hubbard-square-32x32-pbc-u8-tp-0p2-n896-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 32,
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 448,
+      "n_down": 448,
+      "tp": "-1/5"
+    },
+    "source_sha256": "52e567a6f3fcc4bfa5ec14de7392539e87635ea338831bf9c94b8da87d643a65",
+    "operator_sha256": "b5c4d26dd1f6d512b70b712627e79a4e8c27144ebc4b643f7c68fe7b2fd18323"
+  },
+  {
+    "short_id": "KW-0231",
+    "benchmark_id": "hubbard-square-128-tilted-pbc-u8-tp-0p3-n112-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        [
+          16,
+          0
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 56,
+      "n_down": 56,
+      "tp": "-3/10"
+    },
+    "source_sha256": "3855a75bec2d7d94fe04766175813b5b071965cd290200fc474e995ea5b69dee",
+    "operator_sha256": "034861f31496fd386c3165f394ae78866721dc74f6e7792c7bc963b125d64db8"
+  },
+  {
+    "short_id": "KW-0232",
+    "benchmark_id": "hubbard-rectangular-16x8-pbc-u8-tp-0p2-n112-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        16,
+        8
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 56,
+      "n_down": 56,
+      "tp": "-1/5"
+    },
+    "source_sha256": "6d1ad253eb5b9c5c71b22fc51abed66e9fd224fc00d22b6a0aec0f95dd4c7f48",
+    "operator_sha256": "386bd3546ec0ce719317eecbeef4c7825821545812c1cf402805e0920c44ae44"
+  },
+  {
+    "short_id": "KW-0233",
+    "benchmark_id": "hubbard-rectangular-24x8-pbc-u8-tp-0p2-n168-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        24,
+        8
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 84,
+      "n_down": 84,
+      "tp": "-1/5"
+    },
+    "source_sha256": "1407ad6d7579f97f0c53f036598527222bdf0b8491dee2f99e6952d6fa2657b2",
+    "operator_sha256": "a2d93befc44ac5ed79f7c7d5d0a050697626ad79014745544efb334edaf7a554"
+  },
+  {
+    "short_id": "KW-0234",
+    "benchmark_id": "hubbard-rectangular-32x8-pbc-u8-tp-0p2-n224-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        32,
+        8
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 112,
+      "n_down": 112,
+      "tp": "-1/5"
+    },
+    "source_sha256": "2542039a2bec88ab826ed0750987f41b152525069e3303d9d05cea2d83d92076",
+    "operator_sha256": "02557ab178fa7d00a314de2a4c8c8a6f163c66ddb22fa61a9b7342e5098fde8c"
+  },
+  {
+    "short_id": "KW-0235",
+    "benchmark_id": "hubbard-rectangular-32x16-pbc-u8-tp-0p2-n448-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": [
+        32,
+        16
+      ],
+      "pbc": true,
+      "lattice": "square",
+      "U": 8,
+      "n_up": 224,
+      "n_down": 224,
+      "tp": "-1/5"
+    },
+    "source_sha256": "43b6d39338fb46fe53730778b59bbc7e6bd395fa2b4151f89efc8a2eb217dd69",
+    "operator_sha256": "57f199893e52f21571eae8b1001c390d6addde96229d29f69c2c9f8607b198a7"
+  },
+  {
+    "short_id": "KW-0236",
+    "benchmark_id": "hubbard-square-16x16-pa-u8-tp-0p25-n214-sz0",
+    "problem": {
+      "model": "Hubbard",
+      "L": 16,
+      "pbc": [
+        true,
+        "anti"
+      ],
+      "lattice": "square",
+      "U": 8,
+      "n_up": 107,
+      "n_down": 107,
+      "tp": "-1/4"
+    },
+    "source_sha256": "e8e68cc24f5be56446f80f2f58d6248b3be7cb9b0749a75d8889719993394d18",
+    "operator_sha256": "b102c628c8c5b219b2c2f3e2d1afbbe34d446b485e12a4b88940eb838302be54"
+  },
+  {
+    "short_id": "KW-0237",
+    "benchmark_id": "tv-square-4x4-pbc-v0p01-n5",
+    "problem": {
+      "model": "TV",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
+      "V": "1/100",
+      "n": 5
+    },
+    "source_sha256": "c9b77cfe85a5dd37269f0c2880a83c7f9901aa2dae8f5329e693e5416acb74ff",
+    "operator_sha256": "6f9395c82a544ca91f70d87726cde0ef0a017b874b6d4b69c3b0c12a0e902cc8"
+  },
+  {
+    "short_id": "KW-0238",
+    "benchmark_id": "tv-square-4x4-pbc-v0p1-n5",
+    "problem": {
+      "model": "TV",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
+      "V": "1/10",
+      "n": 5
+    },
+    "source_sha256": "2e991dd36dbbce767b94227d2af209b92a79477f8549002f0a1860360179a370",
+    "operator_sha256": "5a62e947f200b32e82c234fd543445139a8e26d6c31b312d2efa05606bab0062"
+  },
+  {
+    "short_id": "KW-0239",
+    "benchmark_id": "tv-square-4x4-pbc-v1-n5",
+    "problem": {
+      "model": "TV",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
+      "V": 1,
+      "n": 5
+    },
+    "source_sha256": "3fc9d1ef47168b8c5839f22c703509466e69487bb6c99768f9a9b39d114d31dd",
+    "operator_sha256": "cea5448ce4ea9c578e24dea21ecd8742623ed83067a4a6f8589b8e0f88d5730e"
+  },
+  {
+    "short_id": "KW-0240",
+    "benchmark_id": "tv-square-4x4-pbc-v10-n5",
+    "problem": {
+      "model": "TV",
+      "L": 4,
+      "pbc": true,
+      "lattice": "square",
+      "V": 10,
+      "n": 5
+    },
+    "source_sha256": "8c62946bcbd3be53e998bee876ef36dd151682a2c8a169e2744f95f501e2ef65",
+    "operator_sha256": "79c5f62d053fe295fc23251043fbdca5cf9b7209a8ec8433560728bffc151c99"
+  },
+  {
+    "short_id": "KW-0241",
+    "benchmark_id": "tv-square-6x6-pbc-v0p01-n13",
+    "problem": {
+      "model": "TV",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "V": "1/100",
+      "n": 13
+    },
+    "source_sha256": "29859169988c2ca48b4f9fbb2e1cf87abd3297e3a256e569a8d63c2b1b143c79",
+    "operator_sha256": "79d5d39a6ef272357fd05c460ef52273c658c379960df11436b4262631b736ed"
+  },
+  {
+    "short_id": "KW-0242",
+    "benchmark_id": "tv-square-6x6-pbc-v0p1-n13",
+    "problem": {
+      "model": "TV",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "V": "1/10",
+      "n": 13
+    },
+    "source_sha256": "fae87db0b0aa1f8f09ac4701d0064f94fca2be167fc0f48bbc02d3a332e33bec",
+    "operator_sha256": "b673a44a0b59be913786844e4129222e2ced68710bcebc6b78189550f9195c85"
+  },
+  {
+    "short_id": "KW-0243",
+    "benchmark_id": "tv-square-6x6-pbc-v1-n9",
+    "problem": {
+      "model": "TV",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "V": 1,
+      "n": 9
+    },
+    "source_sha256": "feb35f264441dcdee5ea7a78bc6e12f862b8849b7300cd86d70665abe26a73da",
+    "operator_sha256": "7c52a05385b91402874234c945db077fc43fabc2de0005f146d1c54d5dc24bcb"
+  },
+  {
+    "short_id": "KW-0244",
+    "benchmark_id": "tv-square-6x6-pbc-v1-n12",
+    "problem": {
+      "model": "TV",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "V": 1,
+      "n": 12
+    },
+    "source_sha256": "e3bf8cf3b37423d8b57a25337bc873054db88c050adafd553cf0af767439b358",
+    "operator_sha256": "ac904ec0651e8ad1e2979c7a9712fdf653282f82c4c4717005494b140755febf"
+  },
+  {
+    "short_id": "KW-0245",
+    "benchmark_id": "tv-square-6x6-pbc-v1-n13",
+    "problem": {
+      "model": "TV",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "V": 1,
+      "n": 13
+    },
+    "source_sha256": "45d7c81f6f17c8c05e1b9d1cba97150cf63e9fce9fccb1dbd91b0ffb08df333f",
+    "operator_sha256": "bf43efc7f8ba195edddeb70d6279d28056d7fa12f882084d5d8449caba36fad5"
+  },
+  {
+    "short_id": "KW-0246",
+    "benchmark_id": "tv-square-6x6-pbc-v3-n9",
+    "problem": {
+      "model": "TV",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "V": 3,
+      "n": 9
+    },
+    "source_sha256": "1a7f6073fab8890b713e00fe4347fdfe4236197726d25cabdd1b765f1b9e173a",
+    "operator_sha256": "9301acba3be9b14e1e9dac052a522e26890d23ddcbc130b1b4ca12d24b20a371"
+  },
+  {
+    "short_id": "KW-0247",
+    "benchmark_id": "tv-square-6x6-pbc-v3-n12",
+    "problem": {
+      "model": "TV",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "V": 3,
+      "n": 12
+    },
+    "source_sha256": "423194c13ac2cb153063be07064b7ed9cecdece4fdc9c51a3640a669c31e8887",
+    "operator_sha256": "3e932113715789c4aba265d6f0bac769d147ca5206a74764abe0c7ae4fde10ed"
+  },
+  {
+    "short_id": "KW-0248",
+    "benchmark_id": "tv-square-6x6-pbc-v6-n9",
+    "problem": {
+      "model": "TV",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "V": 6,
+      "n": 9
+    },
+    "source_sha256": "456db74243f89f113c5415003d61028b00c2ef7642ad9e1f08b6556d12b8943c",
+    "operator_sha256": "9d442f1d04a4103af30664a7f2cd5a9ee9aa355a0052c06bc3ed5125ac6da3c7"
+  },
+  {
+    "short_id": "KW-0249",
+    "benchmark_id": "tv-square-6x6-pbc-v6-n12",
+    "problem": {
+      "model": "TV",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "V": 6,
+      "n": 12
+    },
+    "source_sha256": "49d0fddb5f89ae9ea9636c80989f81a58b306f2f6f78e5f81ddd529988bc8017",
+    "operator_sha256": "2a10a95f2312c922033733244d8006b8acbd83a247ea40bee611caf5a6d5b8a5"
+  },
+  {
+    "short_id": "KW-0250",
+    "benchmark_id": "tv-square-6x6-pbc-v6-n15",
+    "problem": {
+      "model": "TV",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "V": 6,
+      "n": 15
+    },
+    "source_sha256": "6c5a1ef69e51b0abfb20cf7531b0408fb222d7e91f7864e21f828d0eed708bec",
+    "operator_sha256": "9fb870e8ba11cad248b2346179f0bb00db33ee5a7a7a63626d871f2b429a3750"
+  },
+  {
+    "short_id": "KW-0251",
+    "benchmark_id": "tv-square-6x6-pbc-v10-n13",
+    "problem": {
+      "model": "TV",
+      "L": 6,
+      "pbc": true,
+      "lattice": "square",
+      "V": 10,
+      "n": 13
+    },
+    "source_sha256": "1a481f823240efbb3baac35b6c563e5fa276ab48f9f2d9aacf6082a82a8d8b1b",
+    "operator_sha256": "577c2d681bd21cc8e87d12d6757ca6f876a620363e6fa59fa0905ea6c7f371dd"
+  },
+  {
+    "short_id": "KW-0252",
+    "benchmark_id": "tv-square-8x8-pbc-v1-n32",
+    "problem": {
+      "model": "TV",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "V": 1,
+      "n": 32
+    },
+    "source_sha256": "d3f69f1177009123713f016547daf37cc9db5a2205be0e6c70a8b73aab4f152e",
+    "operator_sha256": "0acd0dc9c3f309346245bf8d1f4b8641bf03b6d772d802d195076e309a3b5fd9"
+  },
+  {
+    "short_id": "KW-0253",
+    "benchmark_id": "tv-square-8x8-pbc-v2-n32",
+    "problem": {
+      "model": "TV",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "V": 2,
+      "n": 32
+    },
+    "source_sha256": "3814a4b7f1a6d1c278e8240427f9b8492592013861c91dad9a2882fe1bd247ac",
+    "operator_sha256": "0fa1768ab2139af9cf4f1fe50b2020fb87e1596cc17f3bb74c62227ec54716bb"
+  },
+  {
+    "short_id": "KW-0254",
+    "benchmark_id": "tv-square-8x8-pbc-v4-n32",
+    "problem": {
+      "model": "TV",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "V": 4,
+      "n": 32
+    },
+    "source_sha256": "93a596c81be4a531bf8a3c29f41685fcd8d07f7af1f9357ba7f98ed5536b5509",
+    "operator_sha256": "3f96956ef795e396851367fbad8b5d6865c19e38a4f5aaac218689949e3fd92e"
+  },
+  {
+    "short_id": "KW-0255",
+    "benchmark_id": "bosehubbard-square-8x8-pbc-u8p5-n64",
+    "problem": {
+      "model": "BoseHubbard",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "U": "17/2",
+      "n": 64
+    },
+    "source_sha256": "3aeb3da5a21d42ba9d3f71d3e883502626c04721916dd7fb22ea3598409becac",
+    "operator_sha256": "8965f6eb8ff2ba8a1272b9a6df42a5d4d97bdf29c0acb391bc407e211fd7fb7c"
+  },
+  {
+    "short_id": "KW-0256",
+    "benchmark_id": "bosehubbard-square-8x8-pbc-u16p8-n64",
+    "problem": {
+      "model": "BoseHubbard",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "U": "84/5",
+      "n": 64
+    },
+    "source_sha256": "c0ef28d2365dfe9b31c864d49e95297bb5dd2f33a2de616d0d986aee612ceb51",
+    "operator_sha256": "0ac7afccd487c2d3a7f62f365721a9ac5499ac9df1a849055b1370e4c40ec6df"
+  },
+  {
+    "short_id": "KW-0257",
+    "benchmark_id": "bosehubbard-square-8x8-pbc-u17-n64",
+    "problem": {
+      "model": "BoseHubbard",
+      "L": 8,
+      "pbc": true,
+      "lattice": "square",
+      "U": 17,
+      "n": 64
+    },
+    "source_sha256": "20ff4cdf24ae7aef73ce6f56a9efcfe5edb4c70604e05f0e590b729264528199",
+    "operator_sha256": "da19609d0590b0d3b6cfa3811a50fd86c02578b80f467906ad48d7fea05fec30"
+  },
+  {
+    "short_id": "KW-0258",
+    "benchmark_id": "bosehubbard-square-10x10-pbc-u16-n100",
+    "problem": {
+      "model": "BoseHubbard",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "U": 16,
+      "n": 100
+    },
+    "source_sha256": "6c7021d4184beb889a5b47d260ba05c3743c6c1d5fa1a86418d189de7ead6d10",
+    "operator_sha256": "efea58de47a819b399746345f79b3f29f717a14c55af05b9148d94d3048707f8"
+  },
+  {
+    "short_id": "KW-0259",
+    "benchmark_id": "bosehubbard-square-10x10-pbc-u20-n100",
+    "problem": {
+      "model": "BoseHubbard",
+      "L": 10,
+      "pbc": true,
+      "lattice": "square",
+      "U": 20,
+      "n": 100
+    },
+    "source_sha256": "4c6dff417137efd8a2c8d6438f3649dc9d099b1f00616d175308369b58a423cb",
+    "operator_sha256": "3a4ff958cf114b25e0b2671618d3b4c0fb49a415a76326cd0948f7de22b52d07"
+  },
+  {
+    "short_id": "KW-0260",
+    "benchmark_id": "bosehubbard-square-12x12-pbc-u16p8-n144",
+    "problem": {
+      "model": "BoseHubbard",
+      "L": 12,
+      "pbc": true,
+      "lattice": "square",
+      "U": "84/5",
+      "n": 144
+    },
+    "source_sha256": "b99977265f013e5a29f5b5e474011f98ced2b79c409494ba0d154c3e14637f25",
+    "operator_sha256": "a77e1f4dc6143fcbce9626ab0b8610df9848fe19b5f51a837ff215b384641a77"
+  },
+  {
+    "short_id": "KW-0261",
+    "benchmark_id": "bosehubbard-square-16x16-pbc-u16p8-n256",
+    "problem": {
+      "model": "BoseHubbard",
+      "L": 16,
+      "pbc": true,
+      "lattice": "square",
+      "U": "84/5",
+      "n": 256
+    },
+    "source_sha256": "3b9f0d20627af4c66c389e6481d7c53cbfb96d00ac5ffb89385acc67487a0d90",
+    "operator_sha256": "eff73fde2e7abfdf652e25c8e0edda69f31ccb231440f52e6200949c261f9a93"
+  },
+  {
+    "short_id": "KW-0262",
+    "benchmark_id": "bosehubbard-square-20x20-pbc-u16p8-n400",
+    "problem": {
+      "model": "BoseHubbard",
+      "L": 20,
+      "pbc": true,
+      "lattice": "square",
+      "U": "84/5",
+      "n": 400
+    },
+    "source_sha256": "40009a9637bf28a3a04f5c98be56a92079f9a29de7ec33ad7fe75580ebb5f69c",
+    "operator_sha256": "e52425c09ef256f5be3f41a7a58343e4b861a98f6147338f7752304c2ab3711d"
   }
 ]
