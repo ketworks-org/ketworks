@@ -11,6 +11,24 @@ Six square-lattice instances have [short benchmark IDs and downloadable Hamilton
 
 Pages are marked as drafts until a maintainer has reviewed them.
 
+## NetKet
+
+Install the optional Python interface from this checkout with
+`python -m pip install '.[netket]'`. You can load a benchmark or change its
+parameters directly in a notebook.
+
+```python
+import ketworks as kw
+
+problem = kw.benchmark("KW-0001")
+H = problem.hamiltonian()             # Native NetKet total Hamiltonian
+assert kw.identify(H).id == "KW-0001"
+other = problem.replace(L=20, J2=0.45)
+```
+
+See [NetKet conventions and supported models](docs/hamiltonians.md#use-an-existing-netket-workflow)
+for the spin normalization, fermion ordering and sector checks.
+
 ## Contributing
 
 Corrections, new pages and new results are welcome as pull requests. Every page has an *Edit this page* link, and the site has a form that prepares a result file from the printed energy and the arXiv identifier. [CONTRIBUTING.md](CONTRIBUTING.md) explains both, with the editorial rules for pages and the eligibility rules for results.

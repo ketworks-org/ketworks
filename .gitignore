@@ -12,3 +12,7 @@ node_modules/
 
 # Generated training data for the search tagger (tagger/make-data.mjs)
 tagger-data/
+
+# Local Python package builds
+build/
+*.egg-info/

@@ -1,11 +1,13 @@
 """Ketboard public identifiers, conventions and per-instance downloads."""
 
 from copy import deepcopy
+from itertools import combinations
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
+import ketworks as kw
 from nqsbot.build import build
 from nqsbot.check_revisions import check_ids
 from nqsbot.hamiltonians import definitions, fingerprint
@@ -16,10 +18,10 @@ class HamiltonianTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.registry = benchmarks()
-        cls.entries = json.loads((ROOT / "data/hamiltonians.json").read_text())
+        cls.entries = json.loads((ROOT / "ketworks/hamiltonians.json").read_text())
 
     def test_reference_operators(self):
-        # Construct the expected edges independently by translations on the lattice.
+        # Determine each pair by minimum-image distance, independently of the generator.
         expected = {
             "KW-0001": ("j1j2-square-10x10-pbc-j2-0p5-sz0", 10, [50], 400),
             "KW-0002": ("hubbard-square-16x16-pbc-u8-n224-sz0", 16, [112, 112], 512),
@@ -33,17 +35,16 @@ class HamiltonianTests(unittest.TestCase):
             with self.subTest(code=code):
                 doc = docs[key]
                 self.assertEqual(doc["short_id"], code)
-                shifts = [(1, 0, 1), (0, 1, 1)]
-                if code == "KW-0001":
-                    shifts += [(1, 1, "1/2"), (1, -1, "1/2")]
                 bonds = []
-                for a in range(length ** 2):
-                    for dx, dy, weight in shifts:
-                        x, y = a % length + dx, a // length + dy
-                        if code == "KW-0005" and (x >= length or y >= length):
-                            continue
-                        b = x % length + length * (y % length)
-                        bonds.append([min(a, b), max(a, b), weight])
+                for a, b in combinations(range(length ** 2), 2):
+                    dx = abs(a % length - b % length)
+                    dy = abs(a // length - b // length)
+                    if code != "KW-0005":
+                        dx, dy = min(dx, length - dx), min(dy, length - dy)
+                    if dx + dy == 1:
+                        bonds.append([a, b, 1])
+                    elif code == "KW-0001" and dx == dy == 1:
+                        bonds.append([a, b, "1/2"])
                 self.assertEqual(len(bonds), size)
                 operator = dict(kind="spin", counts=counts, sites=length ** 2, bonds=sorted(bonds))
                 if len(counts) == 2:
@@ -55,8 +56,8 @@ class HamiltonianTests(unittest.TestCase):
     def test_reject_drift_and_ambiguous_keys(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "data").mkdir()
-            path = root / "data/hamiltonians.json"
+            (root / "ketworks").mkdir()
+            path = root / "ketworks/hamiltonians.json"
             path.write_text(json.dumps(self.entries))
             key = self.entries[0]["benchmark_id"]
             for field in ("sector", "geometry", "unit", "hamiltonian", "instance_label"):
@@ -91,8 +92,9 @@ class HamiltonianTests(unittest.TestCase):
             root = Path(tmp)
             (root / "data").mkdir()
             (root / "site").mkdir()
-            for filename in ("benchmarks.json", "hamiltonians.json"):
-                (root / "data" / filename).write_bytes((ROOT / "data" / filename).read_bytes())
+            (root / "ketworks").mkdir()
+            for filename in ("data/benchmarks.json", "ketworks/hamiltonians.json"):
+                (root / filename).write_bytes((ROOT / filename).read_bytes())
             payload = build(root)
             ids = {e["benchmark_id"]: e["short_id"] for e in self.entries}
             for row in payload["benchmarks"]:
@@ -105,3 +107,29 @@ class HamiltonianTests(unittest.TestCase):
                     self.assertEqual(doc["operator_sha256"], fingerprint(doc["operator"]))
                     self.assertEqual(doc["source_sha256"], fingerprint(self.registry[key]))
                     self.assertNotIn("operator", row)
+                    self.assertEqual(kw.load(path), kw.benchmark(ids[key]))
+                    doc["operator"]["bonds"][0][2] = -1
+                    doc["operator_sha256"] = fingerprint(doc["operator"])
+                    path.write_text(json.dumps(doc))
+                    with self.assertRaises(ValueError):
+                        kw.load(path)
+
+    def test_change_parameters_resolves_the_new_identity(self):
+        initial = kw.benchmark("KW-0001")
+        self.assertEqual(initial, kw.models.J1J2(L=10, J2=0.5))
+        other = initial.replace(L=20, J2=0.45)
+        self.assertIsNone(other.id)
+        self.assertIn([0, 21, "9/20"], other.spec()["bonds"])
+        self.assertEqual(other.replace(L=10, J2="1/2").id, initial.id)
+        self.assertEqual(initial.replace(J2=0).id, "KW-0003")
+        self.assertEqual(kw.benchmark("KW-0004").replace(pbc=False).id, "KW-0005")
+        self.assertIsNone(initial.replace(sz=1).id)
+        self.assertEqual(kw.models.Hubbard(L=8, n_up=28, n_down=28, U=8).id, "KW-0006")
+        for change in (dict(L=2), dict(L=3), dict(pbc=1), dict(sz=True),
+                       dict(J2=float("nan")), dict(J2="1/0")):
+            with self.assertRaises(ValueError):
+                initial.replace(**change)
+        with self.assertRaises(ValueError):
+            kw.benchmark("KW-0002").replace(n_up=-1)
+        with self.assertRaises(ValueError):
+            kw.benchmark("KW-999999")

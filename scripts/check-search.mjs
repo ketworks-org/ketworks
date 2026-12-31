@@ -8,7 +8,7 @@ import {createTagger, encode} from '../site/search-tagger.mjs';
 
 const benchmarks = orderInstances(JSON.parse(readFileSync(new URL('../data/benchmarks.json', import.meta.url), 'utf8')));
 const categories = {'lattice-spins': 'Lattice spins', 'lattice-fermions': 'Lattice fermions', 'lattice-bosons': 'Lattice bosons', 'continuum-electrons': 'Continuum electrons'};
-const definitions = JSON.parse(readFileSync(new URL('../data/hamiltonians.json', import.meta.url), 'utf8'));
+const definitions = JSON.parse(readFileSync(new URL('../ketworks/hamiltonians.json', import.meta.url), 'utf8'));
 for (const d of definitions) benchmarks.find(b => b.id === d.benchmark_id).short_id = d.short_id;
 const index = buildIndex(benchmarks, categories);
 const byId = new Map(index.facets.map(f => [f.id, f]));

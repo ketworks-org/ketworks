@@ -1,22 +1,10 @@
 """Expand Ketboard square-lattice definitions into exact, downloadable operators."""
 
 from fractions import Fraction
-from hashlib import sha256
-from itertools import combinations
 import json
 import re
 
-
-def fingerprint(value):
-    encoded = json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
-    return sha256(encoded.encode("ascii")).hexdigest()
-
-
-def _unique(pairs):
-    obj = dict(pairs)
-    if len(obj) != len(pairs):
-        raise ValueError("Duplicate key in Hamiltonian catalogue")
-    return obj
+from ketworks.catalogue import _unique, document, fingerprint, from_square
 
 
 def _exact(value):
@@ -29,8 +17,8 @@ def _exact(value):
     raise ValueError(f"Expected an integer or reduced fraction, got {value!r}")
 
 
-def expand(row, spec):
-    """Enumerate unordered pairs using the minimum image on a periodic square."""
+def checked_model(row, spec):
+    """Check the model parameters against the reviewed square-lattice entry."""
     key = row["id"]
     spin = row["family"] in ("Heisenberg", "J₁–J₂ Heisenberg")
     if row["part"] != "Square" or not (spin or row["family"] == "Hubbard"):
@@ -64,25 +52,12 @@ def expand(row, spec):
     if nearest != 1:
         raise ValueError(f"{key}: expected unit nearest-neighbor coupling")
 
-    bonds = []
-    for i, j in combinations(range(n), 2):
-        x = abs(i % length - j % length)
-        y = abs(i // length - j // length)
-        if boundary == "periodic":
-            x, y = min(x, length - x), min(y, length - y)
-        if x + y == 1:
-            bonds.append([i, j, nearest])
-        elif diagonal and x == y == 1:
-            bonds.append([i, j, diagonal])
-    operator = {"kind": "spin" if spin else "hubbard", "sites": n, "counts": counts, "bonds": bonds}
-    if not spin:
-        operator["U"] = _exact(spec["U"])
-    return operator
+    return from_square(spec)
 
 
 def definitions(root, registry):
     """Bind a short ID to both the reviewed page and the exact operator."""
-    path = root / "data/hamiltonians.json"
+    path = root / "ketworks/hamiltonians.json"
     if not path.exists():  # Smaller catalogues can omit this extension.
         return {}
     entries = json.loads(path.read_text(), object_pairs_hook=_unique)
@@ -101,20 +76,12 @@ def definitions(root, registry):
         row = registry[key]
         if fingerprint(row) != entry["source_sha256"]:
             raise ValueError(f"{code}: benchmark entry changed, review the Hamiltonian mapping")
-        operator = expand(row, entry["square"])
-        digest = fingerprint(operator)
-        if digest != entry["operator_sha256"] or digest in operators:
-            raise ValueError(f"{code}: changed or duplicate Hamiltonian")
+        doc = document(entry, checked_model(row, entry["square"]))
+        if entry["operator_sha256"] in operators or row["unit"] != doc["unit"]:
+            raise ValueError(f"{code}: duplicate Hamiltonian or inconsistent energy unit")
         ids.add(code)
-        operators.add(digest)
-        by_key[key] = {
-            **entry, "schema_version": 1, "operator": operator,
-            "unit": row["unit"], "energy_per": "site", "constant_shift": 0,
-            "site_order": "i = x + length*y, zero-based",
-            "convention": ("S = Pauli/2, J S_i · S_j once per bond, no exchange sign reversal"
-                           if operator["kind"] == "spin" else
-                           "Up modes then down modes, -t hopping both ways per spin, onsite U only"),
-        }
+        operators.add(entry["operator_sha256"])
+        by_key[key] = doc
     return by_key
 
 

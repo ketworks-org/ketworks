@@ -23,7 +23,7 @@ def check_ids(previous, current):
 def check(base, root=ROOT):
     if not re.fullmatch(r"[0-9a-f]{40}", base):
         raise ValueError("Expected a full base commit SHA")
-    catalogue = "data/hamiltonians.json"
+    catalogue = "ketworks/hamiltonians.json"
     if subprocess.check_output(["git", "ls-tree", base, "--", catalogue], cwd=root):
         previous = json.loads(subprocess.check_output(["git", "show", f"{base}:{catalogue}"], cwd=root))
         check_ids(previous, json.loads((root / catalogue).read_text()))

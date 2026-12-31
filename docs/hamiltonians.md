@@ -14,6 +14,73 @@ and conventions**. Existing links and result files still use that key.
 | [KW-0005](https://ketworks.org/#benchmarks?system=KW-0005) | 6 × 6 | Open | J = 1 | Sᶻ = 0 |
 | [KW-0006](https://ketworks.org/#benchmarks?system=KW-0006) | 8 × 8 | Periodic | t = 1, U = 8 | N↑ = N↓ = 28 |
 
+## Use an existing NetKet workflow
+
+From a checkout, run `python -m pip install '.[netket]'` with Python 3.11 or
+newer. The catalogue ships with the package. A lookup never contacts the
+website. The site build and exact JSON export use only the Python standard
+library for the Hamiltonians.
+
+```python
+import ketworks as kw
+
+problem = kw.benchmark("KW-0001")
+H = problem.hamiltonian()
+hi = H.hilbert
+graph = problem.graph()
+assert kw.identify(H).id == "KW-0001"
+```
+
+For an existing NetKet state on the same Hilbert space, use
+`H = problem.hamiltonian(hilbert=vstate.hilbert)` and
+`vstate.expect(H).mean / problem.sites` to estimate energy per site.
+If you already have an operator, `problem.check_hamiltonian(H)` raises
+`ValueError` on a mismatch. A downloaded file can also be loaded with
+`kw.load("KW-0001.json")`. This requires the document to match the installed
+catalogue version, including its metadata.
+
+### Vary the physics
+
+```python
+spin = kw.models.J1J2(L=10, J2=0.5)
+assert spin.id == "KW-0001"
+custom = spin.replace(L=20, J2=0.45)
+assert custom.id is None
+assert spin.replace(J2=0).id == "KW-0003"
+
+open_square = kw.models.Heisenberg(L=6, pbc=False)
+fermions = kw.models.Hubbard(L=8, U=8, n_up=28, n_down=28)
+H_custom = custom.hamiltonian()
+exact = custom.spec()
+```
+
+Models are immutable. A replacement resolves its ID from the new parameters.
+These square lattices have length at least three and default to periodic
+boundaries. The spin models use J₁ = 1 and default to total `sz=0`. For odd
+lengths give a half-integer sector, for example `sz="1/2"`. Hubbard uses
+t = 1 and requires both particle counts. A decimal such as 0.45 means 9/20.
+Pass a fraction string for an exact rational like `"1/3"`. The NetKet
+operator uses numerical coefficients. Use `.spec()` for exact values.
+
+### NetKet conventions and scope
+
+- The spin Hamiltonian is NetKet's native Heisenberg local operator, with
+  coefficients divided by four for the Pauli convention and the sign rule
+  disabled. The graph uses color 0 for axial edges and 1 for diagonals.
+- The Hubbard Hamiltonian is a native `FermiHubbardJax`. Its Hilbert space
+  uses NetKet's down-then-up mode blocks. The API names the populations
+  explicitly and converts their order. When moving configurations between
+  conventions, exchange the two blocks. The graph is the spatial lattice.
+- `kw.identify(H)` requires a unique match among the six catalogue
+  definitions. It checks the fixed sector and compares the complete local
+  spin terms, normal-ordered `FermionOperator2nd` strings, or the JAX
+  representation of a freshly constructed `FermiHubbardJax` in the same
+  installation. It does not sample states or construct a dense matrix.
+  An unsupported operator class, different basis, sign transformation or
+  site permutation can fail even if the spectrum is the same.
+- CPU tests cover NetKet 3.22.4 and 3.23.0. They compare complete small
+  matrices and a NetKet expectation against direct action in the occupation basis.
+
 ## Using the data
 
 The build writes one file per operator under `dist/hamiltonians/`.
@@ -50,14 +117,14 @@ reduced fraction strings.
 ## Adding or reviewing an ID
 
 1. Review the instance in [the benchmark catalogue](../data/benchmarks.json).
-   Give the square-lattice definition a fresh ID in [the mapping](../data/hamiltonians.json).
+   Give the square-lattice definition a fresh ID in [the mapping](../ketworks/hamiltonians.json).
    IDs do not encode physical parameters or depend on list order.
 2. Compare every coupling, sector, boundary and unit with the page. Check
    the bond list independently. The build computes `source_sha256` from the
    complete source row and `operator_sha256` from the expanded `operator`.
    Both use SHA-256 over JSON with sorted object keys, ASCII escapes and
    separators `(",", ":")`, without a trailing newline. The Python helpers
-   are `nqsbot.hamiltonians.fingerprint` and `expand`.
+   are `ketworks.catalogue.fingerprint` and `problem.spec()`.
 3. Run `python -m nqsbot.schema`, `python -m unittest discover -s tests`,
    `npm test` and `python -m nqsbot.build`. Check the downloaded file and
    both links in the PR preview.
