@@ -7,6 +7,16 @@ import re
 from ketworks.catalogue import _unique, document, fingerprint, from_square
 
 
+# Fields of a benchmark row that state the problem. Links, categories and descriptions can
+# change without a review of the mapping; checked_model compares the family and lattice.
+SOURCE_FIELDS = ("sites", "geometry", "hamiltonian", "hamiltonian_latex", "parameters_latex", "sector",
+                 "instance_label", "lattice_size", "boundary_conditions", "unit", "per")
+
+
+def source_fingerprint(row):
+    return fingerprint({field: row[field] for field in SOURCE_FIELDS if field in row})
+
+
 def _exact(value):
     if type(value) is int:
         return value
@@ -74,7 +84,7 @@ def definitions(root, registry):
         if type(key) is not str or key not in registry or key in by_key:
             raise ValueError(f"Unknown or duplicate benchmark {key}")
         row = registry[key]
-        if fingerprint(row) != entry["source_sha256"]:
+        if source_fingerprint(row) != entry["source_sha256"]:
             raise ValueError(f"{code}: benchmark entry changed, review the Hamiltonian mapping")
         doc = document(entry, checked_model(row, entry["square"]))
         if entry["operator_sha256"] in operators or row["unit"] != doc["unit"]:

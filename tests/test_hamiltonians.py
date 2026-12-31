@@ -10,7 +10,7 @@ import unittest
 import ketworks as kw
 from nqsbot.build import build
 from nqsbot.check_revisions import check_ids
-from nqsbot.hamiltonians import definitions, fingerprint
+from nqsbot.hamiltonians import definitions, fingerprint, source_fingerprint
 from nqsbot.schema import ROOT, benchmarks
 
 
@@ -64,6 +64,10 @@ class HamiltonianTests(unittest.TestCase):
                 changed = {**self.registry, key: dict(self.registry[key], **{field: "changed"})}
                 with self.subTest(field=field), self.assertRaisesRegex(ValueError, "entry changed"):
                     definitions(root, changed)
+            for field in ("wiki", "category", "name", "description"):
+                changed = {**self.registry, key: dict(self.registry[key], **{field: "changed"})}
+                with self.subTest(field=field):
+                    self.assertEqual(definitions(root, changed), definitions(root, self.registry))
             for field, value in (("length", 9), ("boundary", "open"), ("n_up", 49),
                                  ("J2", "1/3"), ("J2", 0.5), ("J1", True), ("shift", -1)):
                 copy = deepcopy(self.entries)
@@ -105,12 +109,18 @@ class HamiltonianTests(unittest.TestCase):
                     doc = json.loads(path.read_text())
                     self.assertEqual(doc["benchmark_id"], key)
                     self.assertEqual(doc["operator_sha256"], fingerprint(doc["operator"]))
-                    self.assertEqual(doc["source_sha256"], fingerprint(self.registry[key]))
+                    self.assertEqual(doc["source_sha256"], source_fingerprint(self.registry[key]))
                     self.assertNotIn("operator", row)
                     problem = kw.load(path)
                     self.assertEqual(problem, kw.benchmark(ids[key]))
                     self.assertEqual(problem.hamiltonian(), doc["operator"])
                     self.assertEqual(kw.identify(doc["operator"]), problem)
+                    # Wording on the site may move on after the package is installed.
+                    path.write_text(json.dumps(dict(doc, source_sha256="0" * 64)))
+                    self.assertEqual(kw.load(path), problem)
+                    path.write_text(json.dumps(dict(doc, convention="other")))
+                    with self.assertRaises(ValueError):
+                        kw.load(path)
                     doc["operator"]["bonds"][0][2] = -1
                     doc["operator_sha256"] = fingerprint(doc["operator"])
                     path.write_text(json.dumps(doc))
@@ -161,3 +171,10 @@ class HamiltonianTests(unittest.TestCase):
             kw.benchmark("KW-0002").replace(n_up=-1)
         with self.assertRaises(ValueError):
             kw.benchmark("KW-999999")
+
+    def test_reject_values_that_are_not_real_numbers(self):
+        for bad in (True, None, 1j, [1]):
+            with self.assertRaises(ValueError):
+                kw.models.J1J2(L=10, J2=bad)
+            with self.assertRaises(ValueError):
+                kw.models.Hubbard(L=8, U=8, n_up=bad, n_down=28)

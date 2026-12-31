@@ -46,6 +46,11 @@ def hamiltonian(problem, hilbert=None):
     return op
 
 
+def _precision(dtype):
+    """Precision in which to compare. Integer operators are compared in float64."""
+    return dtype if np.issubdtype(dtype, np.inexact) else np.dtype(float)
+
+
 def _spin_matches(problem, op):
     if type(op) not in (nk.operator.LocalOperatorJax, nk.operator.LocalOperatorNumba):
         return False
@@ -60,7 +65,10 @@ def _spin_matches(problem, op):
         if color is None or abs(weights[color]) / 4 <= op.mel_cutoff:
             return False
         dense = matrix.toarray() if hasattr(matrix, "toarray") else matrix
-        if not np.array_equal(dense, weights[color] * spin):
+        # A single-precision operator holds rounded couplings. Round the reference too.
+        if not np.array_equal(
+            dense, (weights[color] * spin).astype(_precision(dense.dtype))
+        ):
             return False
     return not expected
 
@@ -77,7 +85,7 @@ def _fermion_matches(problem, op):
     for i in range(n):
         terms.append(((i, 1), (i, 0), (i + n, 1), (i + n, 0)))
         coefficients.append(float(problem.U))
-    expected = type(op)(op.hilbert, terms, coefficients)
+    expected = type(op)(op.hilbert, terms, coefficients, dtype=_precision(op.dtype))
 
     def normalized(h):
         normal = h.to_normal_order()

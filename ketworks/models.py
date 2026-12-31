@@ -2,10 +2,16 @@
 
 from dataclasses import dataclass, replace
 from fractions import Fraction
+from numbers import Integral, Real
+
+
+def _is_int(x):
+    # NumPy integers are registered as Integral. Exclude bool, a subclass of int.
+    return isinstance(x, Integral) and not isinstance(x, bool)
 
 
 def _rational(x):
-    if type(x) not in (int, float, str, Fraction):
+    if isinstance(x, bool) or not isinstance(x, (Real, str)):
         raise ValueError("Use an integer, finite decimal or fraction")
     try:
         return Fraction(str(x))
@@ -23,8 +29,9 @@ class _Square:
     pbc: bool = True
 
     def __post_init__(self):
-        if type(self.L) is not int or self.L < 3 or type(self.pbc) is not bool:
+        if not _is_int(self.L) or self.L < 3 or type(self.pbc) is not bool:
             raise ValueError("Expected integer L >= 3 and boolean pbc")
+        object.__setattr__(self, "L", int(self.L))
 
     @property
     def sites(self):
@@ -138,12 +145,13 @@ class Hubbard(_Square):
         super().__post_init__()
         object.__setattr__(self, "U", _rational(self.U))
         if any(
-            type(n) is not int or not 0 <= n <= self.sites
-            for n in (self.n_up, self.n_down)
+            not _is_int(n) or not 0 <= n <= self.sites for n in (self.n_up, self.n_down)
         ):
             raise ValueError(
                 "Expected integer particle counts between zero and the site count"
             )
+        object.__setattr__(self, "n_up", int(self.n_up))
+        object.__setattr__(self, "n_down", int(self.n_down))
 
     def spec(self):
         bonds = sorted([a, b, 1] for a, b, _ in self._edges())

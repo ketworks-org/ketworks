@@ -145,3 +145,47 @@ class NativeOperators(unittest.TestCase):
         weights[0] = 1.0
         with self.assertRaises(ValueError):
             kw.identify(nk.operator.FermionOperator2nd(hi, terms, weights))
+
+    def test_numpy_parameters(self):
+        for scalar in (np.float64, np.float32):
+            p = kw.models.J1J2(L=np.int64(10), J2=scalar(0.5))
+            self.assertEqual(p.id, "KW-0001")
+            self.assertIs(type(p.L), int)
+            self.assertEqual(p.replace(J2=scalar(0.45)), p.replace(J2="9/20"))
+        p = kw.models.Hubbard(
+            L=8, U=np.int32(8), n_up=np.int64(28), n_down=np.int64(28)
+        )
+        self.assertEqual(p.id, "KW-0006")
+        p.check_hamiltonian(p.hamiltonian())
+        with self.assertRaises(ValueError):
+            kw.models.J1J2(L=4, J2=np.bool_(True))
+
+    def test_single_precision_operators(self):
+        spin = kw.models.J1J2(L=4, J2=0.45)
+        hi, graph = spin.hamiltonian(backend="netket").hilbert, spin.graph()
+        fermions = kw.models.Hubbard(L=3, U=0.1, n_up=1, n_down=1)
+        for dtype in (np.float32, np.float64):
+            op = nk.operator.Heisenberg(
+                hi, graph, J=[0.25, 0.1125], sign_rule=[False, False], dtype=dtype
+            )
+            with self.subTest(dtype=dtype):
+                self.assertEqual(op.dtype, dtype)
+                spin.check_hamiltonian(op)
+                with self.assertRaises(ValueError):
+                    spin.replace(J2=0.451).check_hamiltonian(op)
+        n = fermions.sites
+        terms, weights = [], []
+        for a, b in fermions.graph().edges():
+            for k in (0, n):
+                terms.extend([((a + k, 1), (b + k, 0)), ((b + k, 1), (a + k, 0))])
+                weights.extend([-1.0, -1.0])
+        for i in range(n):
+            terms.append(((i, 1), (i, 0), (i + n, 1), (i + n, 0)))
+            weights.append(0.1)
+        hi = fermions.hamiltonian(backend="netket").hilbert
+        for dtype in (np.float32, np.float64):
+            op = nk.operator.FermionOperator2nd(hi, terms, weights, dtype=dtype)
+            with self.subTest(dtype=dtype):
+                fermions.check_hamiltonian(op)
+                with self.assertRaises(ValueError):
+                    fermions.replace(U=0.11).check_hamiltonian(op)

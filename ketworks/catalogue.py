@@ -86,6 +86,10 @@ def load(path):
         raise ValueError("Expected a Ketboard Hamiltonian document")
     model = benchmark(data.get("short_id"))
     expected = document(_catalogue()[0][model.id][1], model)
+    # The source digest follows the wording of the site, which can change between
+    # a release of this package and a download. Everything else has to agree.
+    data.pop("source_sha256", None)
+    del expected["source_sha256"]
     if fingerprint(data) != fingerprint(expected):
         raise ValueError("Download differs from the packaged definition")
     return model

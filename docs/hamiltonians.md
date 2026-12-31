@@ -34,8 +34,9 @@ The default `backend="spec"` returns a fresh dictionary matching the
 Changing the returned dictionary leaves the problem unchanged.
 `kw.identify` and `check_hamiltonian` compare the exact dictionary,
 including bond order and fraction spelling. To load a complete downloaded
-file, use `kw.load("KW-0001.json")`. Its metadata and operator must match
-the installed catalogue.
+file, use `kw.load("KW-0001.json")`. Its ID, operator and conventions must
+match the installed catalogue. The digest of the page text is not compared,
+so an editorial change on the site does not invalidate a download.
 
 ## Use an existing NetKet workflow
 
@@ -103,7 +104,8 @@ operator uses numerical coefficients. The default dictionary keeps exact values.
   installation. It does not sample states or construct a dense matrix.
   An unsupported operator class, different basis, sign transformation or
   site permutation can fail even if the spectrum is the same.
-- CPU tests cover NetKet 3.22.4 and 3.23.0. They compare complete small
+- CPU tests cover NetKet 3.22.4, 3.23.0 and the latest release that the
+  `netket` extra installs. They compare complete small
   matrices and a NetKet expectation against direct action in the occupation basis.
 
 ## Using the data
@@ -146,15 +148,17 @@ reduced fraction strings.
    IDs do not encode physical parameters or depend on list order.
 2. Compare every coupling, sector, boundary and unit with the page. Check
    the bond list independently. The build computes `source_sha256` from the
-   complete source row and `operator_sha256` from the expanded `operator`.
+   fields of the source row that state the problem (`SOURCE_FIELDS` in
+   [nqsbot/hamiltonians.py](../nqsbot/hamiltonians.py)) and `operator_sha256` from the expanded `operator`.
    Both use SHA-256 over JSON with sorted object keys, ASCII escapes and
    separators `(",", ":")`, without a trailing newline. The Python helpers
-   are `ketworks.catalogue.fingerprint` and `problem.spec()`.
+   are `nqsbot.hamiltonians.source_fingerprint`,
+   `ketworks.catalogue.fingerprint` and `problem.spec()`.
 3. Run `python -m nqsbot.schema`, `python -m unittest discover -s tests`,
    `npm test` and `python -m nqsbot.build`. Check the downloaded file and
    both links in the PR preview.
 
-A change to the source row requires review even for editorial changes.
-Update the source digest only after checking the correspondence again.
+A change to one of these fields requires review even if it is editorial.
+Links, categories and descriptions can change freely. Update the source digest only after checking the correspondence again.
 Published IDs keep their original key and operator. Assign a new ID to a
 different physical problem.
