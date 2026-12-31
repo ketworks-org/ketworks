@@ -42,7 +42,7 @@ def document(entry, problem):
         raise ValueError(f"{entry['short_id']}: changed Hamiltonian")
     return {
         **entry,
-        "schema_version": 1,
+        "schema_version": 2,
         "operator": operator,
         "unit": problem.unit,
         "energy_per": "site",
@@ -78,6 +78,23 @@ def benchmark(code):
     return model
 
 
+def _v1_square(expected):
+    """Reconstruct the original six downloads from trusted catalogue values."""
+    if expected["short_id"] not in {f"KW-{i:04d}" for i in range(1, 7)}:
+        raise ValueError("Unknown version 1 square benchmark")
+    problem = expected.pop("problem")
+    square = {
+        "length": problem["L"],
+        "boundary": "periodic" if problem["pbc"] else "open",
+        "n_up": expected["operator"]["counts"][0],
+    }
+    if problem["model"] == "Hubbard":
+        square.update(t=1, U=problem["U"], n_down=problem["n_down"])
+    else:
+        square.update(J1=1, J2=problem["J2"])
+    expected.update(square=square, site_order="i = x + length*y, zero-based")
+
+
 def load(path):
     """Load a downloaded Hamiltonian only if it matches the packaged definition."""
     data = json.loads(Path(path).read_text(encoding="utf8"), object_pairs_hook=_unique)
@@ -85,6 +102,11 @@ def load(path):
         raise ValueError("Expected a Ketboard Hamiltonian document")
     model = benchmark(data.get("short_id"))
     expected = document(_catalogue()[0][model.id][1], model)
+    if data.get("schema_version") == 1:
+        # Early previews also emitted the expanded problem layout as version 1.
+        expected["schema_version"] = 1
+        if "square" in data:
+            _v1_square(expected)
     # The source digest follows the wording of the site, which can change between
     # a release of this package and a download. Everything else has to agree.
     data.pop("source_sha256", None)

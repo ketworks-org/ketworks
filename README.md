@@ -35,7 +35,9 @@ Compare Hamiltonians however they were written, or find the benchmark behind you
 
 ```python
 kw.distance(H, problem)        # Hilbert–Schmidt distance, 0.0
-match = kw.identify(H)         # in any units, signs or site numbering
+match = kw.identify(H)         # search across conventions and numerical tolerances
+assert match.exact             # this example uses the benchmark convention
+problem.check_hamiltonian(H)   # raise ValueError on a strict mismatch
 kw.nearest(H)                  # closest benchmarks, if there is no match
 ```
 

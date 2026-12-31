@@ -305,6 +305,7 @@ class HamiltonianTests(unittest.TestCase):
                 if key in ids:
                     path = root / "dist/hamiltonians" / (ids[key] + ".json")
                     doc = json.loads(path.read_text())
+                    self.assertEqual(doc["schema_version"], 2)
                     self.assertEqual(doc["benchmark_id"], key)
                     self.assertEqual(doc["operator_sha256"], fingerprint(doc["operator"]))
                     self.assertEqual(doc["source_sha256"], source_fingerprint(self.registry[key]))
@@ -324,6 +325,58 @@ class HamiltonianTests(unittest.TestCase):
                     path.write_text(json.dumps(doc))
                     with self.assertRaises(ValueError):
                         kw.load(path)
+
+    def test_legacy_square_downloads(self):
+        from ketworks.catalogue import document
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "operator.json"
+            for entry in self.entries[:6]:
+                problem = kw.benchmark(entry["short_id"])
+                old = document(entry, problem)
+                old["schema_version"] = 1
+                path.write_text(json.dumps(old))
+                self.assertEqual(kw.load(path), problem)  # expanded preview
+                del old["problem"]
+                old["site_order"] = "i = x + length*y, zero-based"
+                square = dict(length=problem.L, boundary="periodic" if problem.pbc else "open")
+                if isinstance(problem, kw.models.Hubbard):
+                    square.update(t=1, U=8, n_up=problem.n_up, n_down=problem.n_down)
+                else:
+                    square.update(J1=1, J2="1/2" if problem.J2 else 0, n_up=problem.sites // 2)
+                old["square"] = square
+                path.write_text(json.dumps(old))
+                self.assertEqual(kw.load(path), problem)
+                for changes in (
+                    dict(schema_version=2), dict(schema_version=3), dict(site_order="reversed"),
+                    dict(square=dict(square, n_up=1)), dict(problem=problem.describe()),
+                    dict(operator=dict(old["operator"], sites=123)), dict(constant_shift=1),
+                ):
+                    with self.subTest(code=problem.id, fields=changes.keys()):
+                        path.write_text(json.dumps(dict(old, **changes)))
+                        with self.assertRaises(ValueError):
+                            kw.load(path)
+
+    def test_discovery_is_not_strict_equality(self):
+        problem = kw.benchmark("KW-0001")
+        # The second rational even rounds to exactly 1 in binary64.
+        for w in ("1000000001/1000000000", "1000000000000000001/1000000000000000000"):
+            spec = problem.spec()
+            self.assertEqual(spec["bonds"][0][2], 1)
+            spec["bonds"][0][2] = w
+            match = kw.identify(spec)
+            self.assertEqual(match.problem, problem)
+            self.assertFalse(match.exact)
+            with self.assertRaises(ValueError):
+                problem.check_hamiltonian(spec)
+        nearby = problem.replace(J2="5000000000000000001/10000000000000000000")
+        self.assertFalse(kw.identify(nearby).exact)
+        self.assertEqual(kw.identify(nearby, [problem, nearby]).problem, nearby)
+        with self.assertRaises(ValueError):
+            problem.check_hamiltonian(nearby)
+        for extra in (dict(constant_shift=17), dict(U=8), dict(counts=[True])):
+            with self.assertRaises(ValueError):
+                kw.identify(dict(problem.spec(), **extra))
 
     def test_default_is_an_independent_exact_dictionary(self):
         problem = kw.benchmark("KW-0001")

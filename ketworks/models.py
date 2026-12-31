@@ -167,6 +167,8 @@ class _Problem:
 
     def check_hamiltonian(self, operator):
         """Check an exact operator dictionary or a supported NetKet operator."""
+        if isinstance(operator, _Problem):
+            operator = operator.spec()
         if isinstance(operator, dict):
             from .catalogue import fingerprint
 
@@ -174,10 +176,11 @@ class _Problem:
                 raise ValueError("Different Hamiltonian specification")
             return
 
-        from .compare import distance, expand, same
+        from .compare import _reference, distance, expand, same
 
-        a, b = expand(operator), expand(self)
-        if a.space != b.space or not same(a, b):
+        a = expand(operator)
+        b = _reference(self, a.accuracy)
+        if not same(a, b):
             detail = (
                 f"distance {distance(operator, self):.3g}"
                 if a.space == b.space

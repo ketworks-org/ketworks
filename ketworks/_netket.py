@@ -105,6 +105,18 @@ def _add_matrix(out, sites, matrix, paulis, scale):
         out.add(key, scale * complex(coefficients[index]))
 
 
+def _check_cutoff(values, cutoff):
+    # NetKet can suppress connections while retaining the original matrices.
+    # In that case a decomposition of those matrices cannot certify the action.
+    magnitudes = np.abs(values)
+    if (
+        not np.isfinite(cutoff)
+        or cutoff < 0
+        or np.any((magnitudes > 0) & (magnitudes <= cutoff))
+    ):
+        raise ValueError("Matrix element cutoff may change the operator")
+
+
 def _add(out, op, scale):
     n = out.space[1]
     kind = out.space[0]
@@ -119,13 +131,16 @@ def _add(out, op, scale):
         z = np.diag(np.asarray(op.hilbert.local_states, dtype=complex))
         x = np.array([[0, 1], [1, 0]], dtype=complex)
         paulis = {"I": np.eye(2), "X": x, "Y": 1j * x @ z, "Z": z}
+        _check_cutoff(op.constant, op.mel_cutoff)
         out.add((), scale * complex(op.constant))
         for sites, matrix in zip(op.acting_on, op.operators, strict=True):
             dense = matrix.toarray() if hasattr(matrix, "toarray") else matrix
+            _check_cutoff(dense, op.mel_cutoff)
             _add_matrix(out, sites, dense, paulis, scale)
     elif kind == "spin" and isinstance(
         op, (nk.operator.PauliStringsJax, nk.operator.PauliStringsNumba)
     ):
+        _check_cutoff(np.asarray(op.weights), op._cutoff)
         for string, w in zip(op.operators, np.asarray(op.weights), strict=True):
             key = tuple((i, p) for i, p in enumerate(str(string)) if p != "I")
             out.add(key, scale * complex(w))
@@ -154,6 +169,7 @@ def _add(out, op, scale):
         op, (nk.operator.FermionOperator2ndJax, nk.operator.FermionOperator2ndNumba)
     ):
         species = len(out.space[2])
+        _check_cutoff(np.asarray(op.weights), op._cutoff)
         for word, w in zip(op.terms, np.asarray(op.weights), strict=True):
             modes = [((int(m) + (species - 1) * n) % (species * n), d) for m, d in word]
             out.add_word(modes, scale * complex(w))

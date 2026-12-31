@@ -54,10 +54,14 @@ The default `backend="spec"` returns a fresh dictionary matching the
 `operator` section of the download. It is equivalent to `problem.spec()`.
 Changing the returned dictionary leaves the problem unchanged.
 `check_hamiltonian` compares the exact dictionary, including bond order and
-fraction spelling. `kw.identify` compares the physics. To load a complete downloaded
-file, use `kw.load("KW-0001.json")`. Its ID, operator and conventions must
-match the installed catalogue. The digest of the page text is not compared,
-so an editorial change on the site does not invalidate a download.
+fraction spelling. Use `kw.load("KW-0001.json")` for a complete download.
+Its ID, operator, model parameters and conventions must match the installed
+catalogue. An editorial change to the page digest alone does not invalidate it.
+
+Version 2 downloads store the model under `problem`. The loader also accepts
+the six original version 1 downloads with `square` and the version 1 preview
+with `problem`. It checks the full document against the corresponding layout.
+The first six IDs retain their original operator fingerprints.
 
 ## Use an existing NetKet workflow
 
@@ -116,7 +120,8 @@ dictionaries or NetKet operators, on the same Hilbert space and sector.
 
 ### Find the benchmark of an operator
 
-`kw.identify` answers which benchmark an operator is, whatever convention it uses.
+`kw.identify` searches for a benchmark across changes of convention. To require
+a strict match in the benchmark convention, use `problem.check_hamiltonian(H)`.
 
 ```python
 g = nk.graph.Kagome((6, 6))
@@ -129,12 +134,34 @@ match.scale                   # 4.0, NetKet uses Pauli matrices
 match.energy(E) / match.problem.sites  # comparable with the energies on the page
 ```
 
-The result states `H = scale * problem + shift` after moving site i to `match.sites[i]` and
-changing the signs in `match.signs`. It is checked term by term before it is returned. Site
-numberings are found by graph isomorphism. A negative factor, a particle–hole
-transformation or an exchange of up and down spins is not tried, so a failure does not
-prove that two models differ. Use `problem.check_hamiltonian(H)` to require the conventions
-of the benchmark. Both accept a relative distance below 10⁻⁹, or 10⁻⁶ in single precision.
+The search fits `H ≈ scale * problem + shift` after moving site i to
+`match.sites[i]` and applying `match.signs`. It allows a positive scale, a
+real constant shift and relative error up to 10⁻⁹ (10⁻⁶ in single precision).
+Graph isomorphism supplies candidate site numberings. The search omits
+particle–hole transformations and exchanges of up and down spins. A failed
+search alone cannot establish that two models differ.
+
+**Use `match.exact` to distinguish strict matches from discovery results.**
+A match requiring a conversion or accepted only within tolerance has
+`exact=False`. Even a distance of zero in floating point can hide a difference
+between two rational inputs. For example,
+
+```python
+problem = kw.benchmark("KW-0001")
+nearby = problem.replace(J2="5000000000000000001/10000000000000000000")
+match = kw.identify(nearby)
+assert match.id == problem.id and not match.exact
+# problem.check_hamiltonian(nearby) raises ValueError
+```
+
+Strict checks compare dictionaries and model specifications before converting
+couplings to floating point. For supported NetKet inputs they require equal
+expanded coefficients in the same sector, including the constant, after
+rounding the benchmark couplings to the operator precision. They use no
+relative tolerance. This checks the represented numerical operator. It cannot
+recover precision lost before construction. Use the exact dictionary when
+the distinction between nearby rational couplings matters. Operators with
+a cutoff that can suppress stored matrix elements are rejected.
 
 `kw.nearest` ranks the benchmarks on the same sites and sector, for an operator that is not
 in the catalogue.
@@ -218,7 +245,7 @@ assert h["sites"] == 100 and h["counts"] == [50]
 assert sum(Fraction(j) == Fraction(1, 2) for i, k, j in h["bonds"]) == 200
 ```
 
-The version 1 operator describes the **total Hamiltonian** with zero constant
+The operator describes the **total Hamiltonian** with zero constant
 shift. Divide its energy by the number of sites for comparison with the
 per-site energies on these pages. Sites are numbered from zero, and
 `site_order` states how. On the square lattice this is `i = x + length*y`. Each undirected bond occurs once as `[i, j, coupling]`

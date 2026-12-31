@@ -419,6 +419,53 @@ class NativeOperators(unittest.TestCase):
         with self.assertRaises(ValueError):
             kw.models.J1J2(L=4, J2=np.bool_(True))
 
+    def test_local_cutoff_changes_action(self):
+        # Same stored terms, but the next-nearest-neighbor flips are suppressed.
+        problem = kw.models.J1J2(L=3, J2=0.5, sz=0.5)
+        op = problem.hamiltonian(backend="netket")
+        altered = nk.operator.LocalOperator(
+            op.hilbert, list(op.operators), list(op.acting_on), mel_cutoff=0.3
+        )
+        self.assertFalse(np.array_equal(op.to_dense(), altered.to_dense()))
+        for candidate in (altered, altered.to_numba_operator()):
+            with self.assertRaisesRegex(ValueError, "cutoff"):
+                problem.check_hamiltonian(candidate)
+            with self.assertRaisesRegex(ValueError, "cutoff"):
+                kw.identify(candidate, [problem])
+
+    def test_kw0001_cutoff_is_rejected(self):
+        problem = kw.benchmark("KW-0001")
+        op = problem.hamiltonian(backend="netket")
+        altered = nk.operator.LocalOperator(
+            op.hilbert, list(op.operators), list(op.acting_on), mel_cutoff=0.3
+        )
+        with self.assertRaisesRegex(ValueError, "cutoff"):
+            problem.check_hamiltonian(altered)
+        with self.assertRaisesRegex(ValueError, "cutoff"):
+            kw.identify(altered)
+
+    def test_imaginary_constant_is_never_an_energy_shift(self):
+        problem = kw.benchmark("KW-0004")
+        op = problem.hamiltonian(backend="netket")
+        for shift in (1j, 1e-12j, 2 + 1j):
+            altered = nk.operator.LocalOperator(
+                op.hilbert, list(op.operators), list(op.acting_on),
+                constant=shift, dtype=complex, mel_cutoff=0.0,
+            )
+            with self.assertRaises(ValueError):
+                problem.check_hamiltonian(altered)
+            with self.assertRaises(ValueError):
+                kw.identify(altered)
+
+    def test_small_coupling_change_is_only_a_numerical_match(self):
+        problem = kw.benchmark("KW-0001")
+        other = problem.replace(J2=0.5000000001).hamiltonian(backend="netket")
+        match = kw.identify(other)
+        self.assertEqual(match.id, problem.id)
+        self.assertFalse(match.exact)
+        with self.assertRaises(ValueError):
+            problem.check_hamiltonian(other)
+
     def test_single_precision_operators(self):
         spin = kw.models.J1J2(L=4, J2=0.45)
         hi, graph = spin.hamiltonian(backend="netket").hilbert, spin.graph()

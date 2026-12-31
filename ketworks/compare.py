@@ -15,7 +15,7 @@ from typing import NamedTuple
 
 from .models import _Problem
 
-# Relative accuracy up to which two operators count as equal, in double and single precision.
+# Relative tolerances for discovery only. Strict checks compare coefficients directly.
 DOUBLE, SINGLE = 1e-9, 1e-6
 
 # Products of ladder operators on one mode, as 2 x 2 matrices in the basis (empty, occupied).
@@ -113,12 +113,37 @@ def _parity(order):
     return sign
 
 
-def _expand_spec(spec):
+_FIELDS = {
+    "spin": {"counts"},
+    "ising": {"h"},
+    "hubbard": {"counts", "U"},
+    "spinless": {"counts", "V"},
+    "boson": {"counts", "U"},
+}
+
+
+def _expand_spec(spec, cast=float):
     try:
         kind, n = spec["kind"], spec["sites"]
-        bonds = [(i, j, float(Fraction(w))) for i, j, w in spec["bonds"]]
+        if spec.keys() != {"kind", "sites", "bonds"} | _FIELDS[kind]:
+            raise ValueError("Unexpected or missing operator fields")
+        if type(n) is not int or n < 1:
+            raise ValueError("Expected a positive number of sites")
         counts = spec.get("counts")
-        value = {k: float(Fraction(spec[k])) for k in ("U", "V", "h") if k in spec}
+        if kind != "ising" and (
+            len(counts) != (2 if kind == "hubbard" else 1)
+            or any(
+                type(c) is not int or c < 0 or (kind != "boson" and c > n)
+                for c in counts
+            )
+        ):
+            raise ValueError("Invalid particle counts")
+        bonds = []
+        for i, j, w in spec["bonds"]:
+            if type(i) is not int or type(j) is not int or not 0 <= i < j < n:
+                raise ValueError("Expected ordered, distinct bond endpoints in range")
+            bonds.append((i, j, cast(Fraction(w))))
+        value = {k: cast(Fraction(spec[k])) for k in ("U", "V", "h") if k in spec}
         if kind == "spin":
             out = Expansion(("spin", n, tuple(counts)))
             for i, j, w in bonds:
@@ -152,7 +177,7 @@ def _expand_spec(spec):
                 out.add(((i, "n(n-1)"),), value["U"] / 2)
         else:
             raise ValueError(f"Unknown kind {kind!r}")
-    except (KeyError, TypeError) as exc:
+    except (KeyError, TypeError, OverflowError, ZeroDivisionError) as exc:
         raise ValueError("Expected an operator dictionary") from exc
     return out
 
@@ -192,12 +217,19 @@ def distance(a, b):
     return a.minus(b).norm()
 
 
+def _reference(problem, accuracy):
+    # Round the model couplings once, before expanding products and reducing
+    # conserved fields. A global norm tolerance can hide a changed local term.
+    if accuracy == SINGLE:
+        from numpy import float32
+
+        return _expand_spec(problem.spec(), lambda x: float(float32(x))).reduced()
+    return expand(problem)
+
+
 def same(a, b):
-    """Whether two expansions agree within the numerical accuracy of their couplings."""
-    if a.space != b.space:
-        return False
-    difference = a.minus(b)
-    return difference.norm() <= difference.accuracy * max(b.norm(), a.norm())
+    """Equality of the represented coefficients, including the constant."""
+    return a.space == b.space and not any(a.minus(b).terms.values())
 
 
 def _start(operator, problems):
@@ -208,6 +240,8 @@ def _start(operator, problems):
         problems = _catalogue()[1]
     a = expand(operator)
     size = a.norm(constant=False)
+    if not math.isfinite(size) or not math.isfinite(abs(a.terms.get((), 0))):
+        raise ValueError("Nonfinite operator coefficients")
     if not size:
         raise ValueError("The operator is a constant")
     return a, size, [p for p in problems if p._space() == a.space]
@@ -248,11 +282,12 @@ def nearest(operator, n=3, problems=None):
 
 @dataclass(frozen=True)
 class Match:
-    """operator = scale * problem + shift, after relabeling and signs.
+    """operator ≈ scale * problem + shift, after relabeling and signs.
 
     Site i of the operator is site sites[i] of the problem. signs[m] = -1 where the basis
     differs by a sign: a rotation by π about z for a spin, c → -c for a fermion mode. Modes
-    are numbered as in the operator dictionary, up before down.
+    are numbered as in the operator dictionary, up before down. Only a strict
+    comparison in the original convention sets exact=True.
     """
 
     problem: _Problem
@@ -260,19 +295,12 @@ class Match:
     shift: float
     sites: tuple
     signs: tuple
+    exact: bool = False
 
     @property
     def id(self):
         """Short ID of the benchmark."""
         return self.problem.id
-
-    @property
-    def exact(self):
-        """Whether the operator equals the benchmark without any change of convention."""
-        same_basis = (
-            self.sites == tuple(range(len(self.sites))) and min(self.signs) == 1
-        )
-        return self.scale == 1 and self.shift == 0 and same_basis
 
     def energy(self, value):
         """Convert an energy of the operator to the unit and total energy of the problem."""
@@ -411,34 +439,49 @@ def _relabelings(a, b, scale):
 
 
 def identify(operator, problems=None):
-    """Find the benchmark that an operator represents, whatever convention it uses.
+    """Search for a benchmark allowing changes of convention and numerical error.
 
     The operator can be a NetKet operator, an operator dictionary or a problem. It may differ
     from the benchmark by a constant, a positive overall factor, the numbering of the sites
     and signs of the basis states, such as Marshall's rule. The result states how, and
     converts energies: `identify(H).energy(E) / match.problem.sites`. Candidates are the
-    catalogue or the given problems. An operator that equals a benchmark as it stands takes
-    precedence, and then `match.exact` is true.
+    catalogue or the given problems. Strict matches take precedence. Only those
+    have match.exact set, even if a numerical match needs no change of convention.
 
     A negative factor, a particle-hole transformation or an exchange of up and down spins
     in a polarized sector is not tried, so a failure does not prove that two models differ.
     Use `problem.check_hamiltonian` to require the convention of the benchmark.
     """
     a, size, candidates = _start(operator, problems)
-    candidates = [(p, expand(p)) for p in candidates]
+    # All catalogue coefficients are real in this basis. Relabeling, signs,
+    # a positive scale and a real energy shift preserve that property.
+    if any(v.imag for v in a.terms.values()):
+        raise ValueError("Complex coefficients cannot match a real benchmark")
     kind, n, counts = a.space
     modes = n * (len(counts) if kind == "fermion" else 1)
-    for problem, b in candidates:
-        if same(a, b):
-            return Match(problem, 1.0, 0.0, tuple(range(n)), (1,) * modes)
-    for problem, b in candidates:
+    # A rational difference can disappear completely on conversion to float.
+    # Compare the original dictionaries before considering numerical matches.
+    from .catalogue import fingerprint
+
+    spec = operator.spec() if isinstance(operator, _Problem) else operator
+    digest = fingerprint(spec) if isinstance(spec, dict) else None
+    for problem in candidates:
+        strict = (
+            fingerprint(problem.spec()) == digest
+            if digest is not None
+            else same(a, _reference(problem, a.accuracy))
+        )
+        if strict:
+            return Match(problem, 1.0, 0.0, tuple(range(n)), (1,) * modes, exact=True)
+    for problem in candidates:
+        b = expand(problem)
         scale = size / b.norm(constant=False)
         limit = max(a.accuracy, b.accuracy) * size
         for sites in _relabelings(a, b, scale):
             moved, signs = _gauge(_relabel(a, sites), b)
             difference = moved.minus(b, scale)
             if difference.norm(constant=False) <= limit:
-                shift = complex(difference.terms.get((), 0)).real
+                shift = difference.terms.get((), 0).real
                 signs = tuple(signs[sites[m % n] + m // n * n] for m in range(modes))
                 return Match(problem, scale, shift, sites, signs)
     raise ValueError("No Ketboard match for this operator. kw.nearest lists close ones")
