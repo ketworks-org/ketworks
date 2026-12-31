@@ -658,6 +658,14 @@ export function buildIndex(benchmarks, categories = {}) {
 }
 
 export function searchInstances(query, index, {tagger = null} = {}) {
+  // Identifiers never fall through to approximate numeric or natural-language matching.
+  // Pasted dashes and "KW 0001" or "kw0001" read as KW-0001.
+  const code = normalize(query).trim().replace(/^kw[\s_-]*(?=\d)/, 'kw-').toUpperCase();
+  if (code.startsWith('KW-')) {
+    const results = index.facets.filter(f => f.benchmark.short_id === code);
+    const filters = [{kind: 'id', value: code, spans: [[0, query.length]]}];
+    return {query, tokens: [], tags: [], filters, ignored: [], results, nearest: [], notes: [], understood: true};
+  }
   const {tokens, tags} = tagQuery(query, index.vocab, tagger), {filters, words} = resolve(tags);
   let pool = applyFilters(index.facets, filters);
   // Words that are not in the vocabulary narrow the search when some instance contains them; otherwise they are
@@ -740,6 +748,7 @@ function valueText(f) {
 export function describeFilter(f, index) {
   const label = name => SPECIAL_LABELS[name] || index.paramLabels.get(name) || name;
   switch (f.kind) {
+    case 'id': return f.value;
     case 'family': return `Model: ${f.value}${f.corrected ? ` (read “${f.text}” as ${f.value})` : ''}`;
     case 'part': return `Lattice: ${f.value.toLowerCase()}${f.corrected ? ` (read “${f.text}” as ${f.value.toLowerCase()})` : ''}`;
     case 'boundary': return `Boundaries: ${f.value.toLowerCase()}${f.corrected ? ` (read “${f.text}” as ${f.value.toLowerCase()})` : ''}`;

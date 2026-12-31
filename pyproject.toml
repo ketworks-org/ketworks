@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ketworks"
+version = "0.1.0"
+description = "Exact Ketboard lattice models and native NetKet Hamiltonians"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.optional-dependencies]
+# Flax 0.12.12 imports a tree registry absent in JAX 0.12.2.
+netket = ["netket>=3.23,<4", "jax<=0.12.0.1"]
+# NetKet 3.22.4 cannot import its statistics module with JAX 0.12.0.1.
+netket322 = [
+    "netket==3.22.4", "jax==0.10.1", "flax==0.12.5",
+    "optax==0.2.6", "equinox==0.13.5", "orbax-checkpoint==0.11.33",
+]
+
+[tool.setuptools]
+packages = ["ketworks"]
+
+[tool.setuptools.package-data]
+ketworks = ["hamiltonians.json"]

@@ -1,7 +1,7 @@
 """Checks against the base commit of a pull request.
 
 An older paper version may not overwrite a newer merged one, and every entry added to
-data/results must carry an error bar. Entries already on main are left as they are.
+data/results must carry an error bar. Published short IDs retain their benchmark keys and operators.
 """
 import json
 from pathlib import Path
@@ -11,9 +11,22 @@ import sys
 from .schema import ROOT, paper_parts, row_key
 
 
+def check_ids(previous, current):
+    """An editorial change may update the source digest. The physics stays fixed."""
+    bindings = {d["short_id"]: (d["benchmark_id"], d["operator_sha256"]) for d in current}
+    for entry in previous:
+        code = entry["short_id"]
+        if bindings.get(code) != (entry["benchmark_id"], entry["operator_sha256"]):
+            raise ValueError(f"{code}: cannot remove or reassign a published benchmark ID")
+
+
 def check(base, root=ROOT):
     if not re.fullmatch(r"[0-9a-f]{40}", base):
         raise ValueError("Expected a full base commit SHA")
+    catalogue = "ketworks/hamiltonians.json"
+    if subprocess.check_output(["git", "ls-tree", base, "--", catalogue], cwd=root):
+        previous = json.loads(subprocess.check_output(["git", "show", f"{base}:{catalogue}"], cwd=root))
+        check_ids(previous, json.loads((root / catalogue).read_text()))
     for folder in ("results", "proposals"):
         for path in (root / "data" / folder).glob("*.json"):
             result = subprocess.run(["git", "show", f"{base}:{path.relative_to(root)}"], cwd=root, text=True, capture_output=True)

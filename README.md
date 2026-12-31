@@ -7,7 +7,43 @@ Ketworks is a community project on neural quantum states, published at **[ketwor
 - **Ketbook** is a reference on neural quantum states: variational Monte Carlo, optimization, network architectures and benchmark problems. Its pages are Markdown files with LaTeX in [`wiki/`](wiki/).
 - **Ketboard** lists variational energies of neural quantum states on benchmark problems that are defined exactly. Each entry is the energy printed in a versioned arXiv paper, with the table or line it comes from. Instances are defined in [`data/benchmarks.json`](data/benchmarks.json), entries are in [`data/results/`](data/results/).
 
+Spin, Hubbard, t–V and Bose–Hubbard instances on lattices have [short benchmark IDs and downloadable Hamiltonians](docs/hamiltonians.md). Search Ketboard for `KW-0001` to open the 10 × 10 J₁–J₂ model at J₂/J₁ = 1/2.
+
 Pages are marked as drafts until a maintainer has reviewed them.
+
+## Python interface
+
+Run `python -m pip install .` from this checkout. The default Hamiltonian
+is an exact, JSON-compatible dictionary. It needs no numerical libraries.
+
+```python
+import ketworks as kw
+
+problem = kw.benchmark("KW-0001")
+operator = problem.hamiltonian()
+assert kw.identify(operator).id == "KW-0001"
+other = problem.replace(L=20, J2=0.45)
+```
+
+With NetKet installed, request a native operator explicitly.
+
+```python
+H = problem.hamiltonian(backend="netket")
+```
+
+Compare Hamiltonians however they were written, or find the benchmark behind your own operator.
+
+```python
+kw.distance(H, problem)        # Hilbert–Schmidt distance, 0.0
+match = kw.identify(H)         # search across conventions and numerical tolerances
+assert match.exact             # this example uses the benchmark convention
+problem.check_hamiltonian(H)   # raise ValueError on a strict mismatch
+match.energy_per_site(E)       # total energy E of H, as listed on Ketboard
+kw.nearest(H)                  # closest benchmarks, if there is no match
+```
+
+See [NetKet installation and conventions](docs/hamiltonians.md#use-an-existing-netket-workflow)
+for supported versions, spin normalization, fermion ordering and sector checks.
 
 ## Contributing
 

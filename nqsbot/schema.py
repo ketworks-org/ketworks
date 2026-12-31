@@ -415,5 +415,6 @@ def validate_tree(root=ROOT):
 
 
 if __name__ == "__main__":
-    validate_tree()
+    from .hamiltonians import definitions
+    definitions(ROOT, validate_tree())
     print("Benchmark and result validation passed.")
