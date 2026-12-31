@@ -223,6 +223,7 @@ class HamiltonianTests(unittest.TestCase):
                 self.assertEqual(match.id, problem.id)
                 self.assertTrue(match.exact)
                 self.assertEqual(match.energy(-1.5), -1.5)
+                self.assertEqual(match.energy_per_site(-1.5), -1.5 / problem.sites)
 
     def test_nearest(self):
         custom = kw.models.J1J2(L=10, J2=0.52)

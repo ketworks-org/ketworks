@@ -38,6 +38,7 @@ kw.distance(H, problem)        # Hilbert–Schmidt distance, 0.0
 match = kw.identify(H)         # search across conventions and numerical tolerances
 assert match.exact             # this example uses the benchmark convention
 problem.check_hamiltonian(H)   # raise ValueError on a strict mismatch
+match.energy_per_site(E)       # total energy E of H, as listed on Ketboard
 kw.nearest(H)                  # closest benchmarks, if there is no match
 ```
 

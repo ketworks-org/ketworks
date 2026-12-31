@@ -131,8 +131,12 @@ match = kw.identify(H)
 match.id                      # KW-0146
 match.exact                   # False, the conventions differ
 match.scale                   # 4.0, NetKet uses Pauli matrices
-match.energy(E) / match.problem.sites  # comparable with the energies on the page
+match.energy(E)               # total energy E of H, in the unit of the benchmark
+match.energy_per_site(E)      # comparable with the energies on the page
 ```
+
+Both take the total energy, such as `vstate.expect(H).mean`. An error bar has no shift, so
+divide it by `match.scale * match.problem.sites`.
 
 The search fits `H ≈ scale * problem + shift` after moving site i to
 `match.sites[i]` and applying `match.signs`. It allows a positive scale, a

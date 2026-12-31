@@ -303,8 +303,15 @@ class Match:
         return self.problem.id
 
     def energy(self, value):
-        """Convert an energy of the operator to the unit and total energy of the problem."""
+        """Convert a total energy of the operator to the total energy of the problem."""
         return (value - self.shift) / self.scale
+
+    def energy_per_site(self, value):
+        """Convert a total energy of the operator to the energy per site on Ketboard.
+
+        Divide an error bar by scale * problem.sites instead. The shift does not affect it.
+        """
+        return self.energy(value) / self.problem.sites
 
 
 def _flips(kind, symbol):
@@ -444,8 +451,8 @@ def identify(operator, problems=None):
     The operator can be a NetKet operator, an operator dictionary or a problem. It may differ
     from the benchmark by a constant, a positive overall factor, the numbering of the sites
     and signs of the basis states, such as Marshall's rule. The result states how, and
-    converts energies: `identify(H).energy(E) / match.problem.sites`. Candidates are the
-    catalogue or the given problems. Strict matches take precedence. Only those
+    converts a total energy E to that of the page: `identify(H).energy_per_site(E)`.
+    Candidates are the catalogue or the given problems. Strict matches take precedence. Only those
     have match.exact set, even if a numerical match needs no change of convention.
 
     A negative factor, a particle-hole transformation or an exchange of up and down spins

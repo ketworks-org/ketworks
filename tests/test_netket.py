@@ -281,6 +281,7 @@ class NativeOperators(unittest.TestCase):
         self.assertAlmostEqual(match.scale, 4)
         self.assertAlmostEqual(match.shift, 2.5)
         self.assertAlmostEqual(match.energy(4 * -21.0 + 2.5), -21.0)
+        self.assertAlmostEqual(match.energy_per_site(4 * -21.0 + 2.5), -21.0 / 36)
 
         small = [
             (
