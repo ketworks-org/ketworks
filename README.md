@@ -13,9 +13,9 @@ Pages are marked as drafts until a maintainer has reviewed them.
 
 ## NetKet
 
-Install the optional Python interface from this checkout with
-`python -m pip install '.[netket]'`. You can load a benchmark or change its
-parameters directly in a notebook.
+If NetKet already works, run `python -m pip install .` from this checkout.
+For a fresh environment, use `python -m pip install '.[netket]'` or
+`python -m pip install '.[netket322]'` for NetKet 3.22.4.
 
 ```python
 import ketworks as kw
