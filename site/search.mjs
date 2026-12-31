@@ -659,7 +659,8 @@ export function buildIndex(benchmarks, categories = {}) {
 
 export function searchInstances(query, index, {tagger = null} = {}) {
   // Identifiers never fall through to approximate numeric or natural-language matching.
-  const code = query.trim().toUpperCase();
+  // Pasted dashes and "KW 0001" or "kw0001" read as KW-0001.
+  const code = normalize(query).trim().replace(/^kw[\s_-]*(?=\d)/, 'kw-').toUpperCase();
   if (code.startsWith('KW-')) {
     const results = index.facets.filter(f => f.benchmark.short_id === code);
     const filters = [{kind: 'id', value: code, spans: [[0, query.length]]}];

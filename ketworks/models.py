@@ -1,11 +1,19 @@
-"""Square-lattice Hamiltonians. Keep exact parameters until numerical conversion."""
+"""Lattice Hamiltonians. Keep exact parameters until numerical conversion."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, fields, replace
 from fractions import Fraction
+from numbers import Integral, Real
+
+from .lattices import LATTICES, Cluster, reduced_periods
+
+
+def _is_int(x):
+    # NumPy integers are registered as Integral. Exclude bool, a subclass of int.
+    return isinstance(x, Integral) and not isinstance(x, bool)
 
 
 def _rational(x):
-    if type(x) not in (int, float, str, Fraction):
+    if isinstance(x, bool) or not isinstance(x, (Real, str)):
         raise ValueError("Use an integer, finite decimal or fraction")
     try:
         return Fraction(str(x))
@@ -13,22 +21,81 @@ def _rational(x):
         raise ValueError("Use an integer, finite decimal or fraction") from exc
 
 
-def _encode(q):
-    return int(q) if q.denominator == 1 else str(q)
+def _encode(x):
+    if isinstance(x, Fraction):
+        return int(x) if x.denominator == 1 else str(x)
+    return [_encode(y) for y in x] if isinstance(x, tuple) else x
+
+
+def _collapse(values):
+    """Write equal entries once, so that L=8 and L=(8, 8) are the same problem."""
+    return values[0] if all(v == values[0] for v in values) else tuple(values)
 
 
 @dataclass(frozen=True, kw_only=True)
-class _Square:
-    L: int
-    pbc: bool = True
+class _Problem:
+    """A model on a finite cluster.
+
+    L counts unit cells: one integer, one per direction, or the period vectors of a
+    tilted cluster. pbc is one boolean or one per direction. Fermion models also accept
+    "anti" for a direction in which hopping across the boundary changes sign.
+    """
+
+    L: int | tuple
+    pbc: bool | tuple = True
+    lattice: str = "square"
 
     def __post_init__(self):
-        if type(self.L) is not int or self.L < 3 or type(self.pbc) is not bool:
-            raise ValueError("Expected integer L >= 3 and boolean pbc")
+        if type(self.lattice) is not str or self.lattice not in LATTICES:
+            raise ValueError(f"Expected a lattice among {', '.join(LATTICES)}")
+        dim = LATTICES[self.lattice][0]
+        pbc = self.pbc
+        pbc = tuple(pbc) if isinstance(pbc, (tuple, list)) else (pbc,) * dim
+        allowed = (True, False, "anti") if self._fermions else (True, False)
+        if len(pbc) != dim or any(
+            type(b) not in (bool, str) or b not in allowed for b in pbc
+        ):
+            raise ValueError(f"Expected pbc among {allowed}, once or per direction")
+        L = tuple(self.L) if isinstance(self.L, (tuple, list)) else (self.L,) * dim
+        if L and all(isinstance(v, (tuple, list)) for v in L):
+            if len(L) != dim or any(
+                len(v) != dim or not all(map(_is_int, v)) for v in L
+            ):
+                raise ValueError("Expected one integer period vector per direction")
+            periods = reduced_periods([[int(x) for x in v] for v in L])
+            tilted = any(periods[k][j] for k in range(dim) for j in range(k))
+            if tilted and pbc != (True,) * dim:
+                raise ValueError("A tilted cluster is periodic in every direction")
+        else:
+            if len(L) != dim or not all(_is_int(n) and n > 0 for n in L):
+                raise ValueError("Expected positive integer lengths L")
+            periods, tilted = [[0] * dim for _ in L], False
+            for k, n in enumerate(L):
+                periods[k][k] = int(n)
+            periods = tuple(map(tuple, periods))
+        L = periods if tilted else _collapse([periods[k][k] for k in range(dim)])
+        object.__setattr__(self, "L", L)
+        object.__setattr__(self, "pbc", _collapse(pbc))
+        cluster = Cluster(self.lattice, periods, pbc)
+        object.__setattr__(self, "_cluster", cluster)
+        for f in fields(self):
+            if f.type is Fraction:
+                object.__setattr__(self, f.name, _rational(getattr(self, f.name)))
+        if self._shells > len(cluster.shells):
+            raise ValueError(
+                f"No next-nearest neighbors defined on the {self.lattice} lattice"
+            )
+        if not cluster.is_simple(self._shells):
+            raise ValueError("Lattice too small: a bond would be counted twice")
+
+    _kind = "spin"
+    _fermions = False
+    _shells = 1
+    unit = "t"
 
     @property
     def sites(self):
-        return self.L**2
+        return self._cluster.sites
 
     @property
     def id(self):
@@ -41,22 +108,42 @@ class _Square:
         """Return a new problem. Resolve its ID from the new physical parameters."""
         return replace(self, **changes)
 
-    def _edges(self, diagonals=False):
-        # Positive axial directions and the two upward diagonals count each
-        # undirected bond once for L >= 3. Sorting fixes the serialization.
-        steps = [(1, 0, 0), (0, 1, 0)]
-        if diagonals:
-            steps.extend([(1, 1, 1), (-1, 1, 1)])
-        for i in range(self.sites):
-            y, x = divmod(i, self.L)
-            for dx, dy, color in steps:
-                a, b = x + dx, y + dy
-                if self.pbc or (0 <= a < self.L and 0 <= b < self.L):
-                    j = (b % self.L) * self.L + a % self.L
-                    yield min(i, j), max(i, j), color
+    def describe(self):
+        """The model and its arguments in the form stored in the catalogue."""
+        return {
+            "model": type(self).__name__,
+            **{f.name: _encode(getattr(self, f.name)) for f in fields(self)},
+        }
+
+    def _weights(self):
+        """Coupling of each bond color."""
+        return (Fraction(1),)
+
+    def _bonds(self):
+        """Yield (i, j, color, sign) once per bond."""
+        return self._cluster.bonds(self._shells)
+
+    def _bond_list(self):
+        weights = self._weights()
+        return sorted([i, j, _encode(weights[c] * s)] for i, j, c, s in self._bonds())
+
+    def _space(self):
+        """Hilbert space in the form used by ketworks.compare, without building bonds."""
+        return self._kind, self.sites, self._counts()
+
+    def _counts(self):
+        return None
+
+    def _count(self, name, limit=None):
+        n = getattr(self, name)
+        if not _is_int(n) or n < 0 or (limit is not None and n > limit):
+            raise ValueError(
+                "Expected integer particle counts between zero and the site count"
+            )
+        object.__setattr__(self, name, int(n))
 
     def graph(self):
-        """NetKet spatial graph, with edge colors 0 (axial) and 1 (diagonal)."""
+        """NetKet spatial graph. Edge colors distinguish the couplings."""
         from ._netket import graph
 
         return graph(self)
@@ -80,6 +167,8 @@ class _Square:
 
     def check_hamiltonian(self, operator):
         """Check an exact operator dictionary or a supported NetKet operator."""
+        if isinstance(operator, _Problem):
+            operator = operator.spec()
         if isinstance(operator, dict):
             from .catalogue import fingerprint
 
@@ -87,70 +176,223 @@ class _Square:
                 raise ValueError("Different Hamiltonian specification")
             return
 
-        from ._netket import matches
+        from .compare import _reference, distance, expand, same
 
-        if not matches(self, operator):
+        a = expand(operator)
+        b = _reference(self, a.accuracy)
+        if not same(a, b):
+            detail = (
+                f"distance {distance(operator, self):.3g}"
+                if a.space == b.space
+                else "sector"
+            )
             raise ValueError(
-                "Different Hamiltonian, basis, sector or unsupported NetKet representation"
+                f"Different Hamiltonian ({detail}). kw.identify allows other conventions"
             )
 
 
 @dataclass(frozen=True, kw_only=True)
-class J1J2(_Square):
-    """Heisenberg exchange with spin S = σ/2 in units of J₁ = 1."""
+class _Exchange(_Problem):
+    """Spin-1/2 exchange with S = σ/2 in a sector of total Sᶻ."""
 
-    J2: Fraction = Fraction(0)
     sz: Fraction = Fraction(0)
+
+    convention = "S = Pauli/2, J S_i · S_j once per bond, no exchange sign reversal"
 
     def __post_init__(self):
         super().__post_init__()
-        object.__setattr__(self, "J2", _rational(self.J2))
-        object.__setattr__(self, "sz", _rational(self.sz))
         n_up = self.sz + Fraction(self.sites, 2)
         if n_up.denominator != 1 or not 0 <= n_up <= self.sites:
             raise ValueError("Incompatible total sz for this number of spin-1/2 sites")
 
+    def _counts(self):
+        return (int(self.sz + Fraction(self.sites, 2)),)
+
     def spec(self):
-        weights = (1, _encode(self.J2))
-        bonds = sorted([a, b, weights[c]] for a, b, c in self._edges(bool(self.J2)))
         return dict(
             kind="spin",
             sites=self.sites,
-            counts=[int(self.sz + Fraction(self.sites, 2))],
-            bonds=bonds,
+            counts=list(self._counts()),
+            bonds=self._bond_list(),
         )
 
 
-def Heisenberg(*, L, pbc=True, sz=0):
-    """Nearest-neighbor square Heisenberg model with J = 1."""
-    return J1J2(L=L, pbc=pbc, sz=sz)
+@dataclass(frozen=True, kw_only=True)
+class J1J2(_Exchange):
+    """Nearest and next-nearest neighbor exchange in units of J₁ = 1."""
+
+    J2: Fraction = Fraction(0)
+
+    @property
+    def _shells(self):
+        return 2 if self.J2 else 1
+
+    @property
+    def unit(self):
+        return "J1" if self.J2 else "J"
+
+    def _weights(self):
+        return (Fraction(1), self.J2)[: self._shells]
+
+
+def Heisenberg(*, L, pbc=True, sz=0, lattice="square"):
+    """Nearest-neighbor Heisenberg model with J = 1."""
+    return J1J2(L=L, pbc=pbc, sz=sz, lattice=lattice)
 
 
 @dataclass(frozen=True, kw_only=True)
-class Hubbard(_Square):
-    """Spinful nearest-neighbor Hubbard model with t = 1."""
+class ShastrySutherland(_Exchange):
+    """Square-lattice exchange J with orthogonal dimers J' = 1.
+
+    The plaquette with lower-left corner (x, y) carries the dimer (x, y)-(x+1, y+1) when
+    x and y are even and (x+1, y)-(x, y+1) when both are odd.
+    """
+
+    J: Fraction
+
+    unit = "J'"
+
+    def __post_init__(self):
+        super().__post_init__()
+        lengths = self._cluster.lengths
+        if self.lattice != "square" or self.pbc is not True or self._tilted:
+            raise ValueError("Expected a periodic, untilted square lattice")
+        if any(n % 2 or n < 4 for n in lengths):
+            raise ValueError("Expected even lengths of at least four")
+
+    @property
+    def _tilted(self):
+        return isinstance(self.L, tuple) and isinstance(self.L[0], tuple)
+
+    def _weights(self):
+        return (self.J, Fraction(1))
+
+    def _bonds(self):
+        yield from super()._bonds()
+        for x, y in self._cluster.cells():
+            if x % 2 == y % 2:
+                a, b = (
+                    ((x, y), (x + 1, y + 1)) if x % 2 == 0 else ((x + 1, y), (x, y + 1))
+                )
+                i, j = self._cluster.site(a)[0], self._cluster.site(b)[0]
+                yield min(i, j), max(i, j), 1, 1
+
+
+@dataclass(frozen=True, kw_only=True)
+class Ising(_Problem):
+    """Ferromagnetic transverse-field Ising model in Pauli matrices with J = 1."""
+
+    h: Fraction
+
+    unit = "J"
+    convention = (
+        "Pauli matrices, -J sigma^z_i sigma^z_j once per bond, -h sigma^x_i per site"
+    )
+
+    def spec(self):
+        return dict(
+            kind="ising", sites=self.sites, bonds=self._bond_list(), h=_encode(self.h)
+        )
+
+
+@dataclass(frozen=True, kw_only=True)
+class Hubbard(_Problem):
+    """Spinful Hubbard model with t = 1 and next-nearest-neighbor hopping t' = tp."""
 
     U: Fraction
     n_up: int
     n_down: int
+    tp: Fraction = Fraction(0)
+
+    _kind = "fermion"
+    _fermions = True
+    convention = (
+        "Up modes then down modes, -t hopping both ways per spin, onsite U only"
+    )
 
     def __post_init__(self):
         super().__post_init__()
-        object.__setattr__(self, "U", _rational(self.U))
-        if any(
-            type(n) is not int or not 0 <= n <= self.sites
-            for n in (self.n_up, self.n_down)
-        ):
-            raise ValueError(
-                "Expected integer particle counts between zero and the site count"
-            )
+        self._count("n_up", self.sites)
+        self._count("n_down", self.sites)
+
+    @property
+    def _shells(self):
+        return 2 if self.tp else 1
+
+    def _weights(self):
+        return (Fraction(1), self.tp)[: self._shells]
+
+    def _counts(self):
+        return self.n_up, self.n_down
 
     def spec(self):
-        bonds = sorted([a, b, 1] for a, b, _ in self._edges())
         return dict(
             kind="hubbard",
             sites=self.sites,
             counts=[self.n_up, self.n_down],
-            bonds=bonds,
+            bonds=self._bond_list(),
             U=_encode(self.U),
         )
+
+
+@dataclass(frozen=True, kw_only=True)
+class TV(_Problem):
+    """Spinless fermions with hopping t = 1 and nearest-neighbor repulsion V."""
+
+    V: Fraction
+    n: int
+
+    _kind = "fermion"
+    _fermions = True
+    convention = "Modes in site order, -t hopping both ways, V n_i n_j once per bond"
+
+    def __post_init__(self):
+        super().__post_init__()
+        self._count("n", self.sites)
+
+    def _counts(self):
+        return (self.n,)
+
+    def spec(self):
+        return dict(
+            kind="spinless",
+            sites=self.sites,
+            counts=[self.n],
+            bonds=self._bond_list(),
+            V=_encode(self.V),
+        )
+
+
+@dataclass(frozen=True, kw_only=True)
+class BoseHubbard(_Problem):
+    """Bosons with hopping J = 1 and no limit on the occupation of a site."""
+
+    U: Fraction
+    n: int
+
+    _kind = "boson"
+    unit = "J"
+    convention = (
+        "-J hopping both ways, U/2 n_i (n_i - 1) per site, no occupation cutoff"
+    )
+
+    def __post_init__(self):
+        super().__post_init__()
+        self._count("n")
+
+    def _counts(self):
+        return (self.n,)
+
+    def spec(self):
+        return dict(
+            kind="boson",
+            sites=self.sites,
+            counts=[self.n],
+            bonds=self._bond_list(),
+            U=_encode(self.U),
+        )
+
+
+MODELS = {
+    m.__name__: m for m in (J1J2, ShastrySutherland, Ising, Hubbard, TV, BoseHubbard)
+}

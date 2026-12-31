@@ -49,8 +49,9 @@ for (const {short_id, benchmark_id} of definitions) {
   assert.deepEqual(ids(short_id), [benchmark_id]);
   assert.deepEqual(ids('  ' + short_id.toLowerCase() + '  '), [benchmark_id]);
   assert.deepEqual(chips(short_id), [short_id]);
+  for (const variant of ['–', '‑', ' ', '_', '']) assert.deepEqual(ids(short_id.replace('-', variant)), [benchmark_id]);
 }
-for (const query of ['KW-000', 'KW-999999', 'KW-0001 Hubbard']) {
+for (const query of ['KW-000', 'KW-999999', 'KW 999999', 'KW-0001 Hubbard']) {
   assert.deepEqual(ids(query), []);
   assert.deepEqual(search(query).nearest, []);
 }

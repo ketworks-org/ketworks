@@ -43,6 +43,9 @@ jobs:
             extra: netket322
           - version: "3.23.0"
             extra: netket
+          # Whatever the netket extra installs today
+          - version: latest
+            extra: netket
     env:
       JAX_PLATFORMS: cpu
       JAX_ENABLE_X64: "1"
@@ -57,7 +60,7 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: pyproject.toml
-      - run: python -m pip install '.[${{ matrix.extra }}]' 'netket==${{ matrix.version }}'
+      - run: python -m pip install '.[${{ matrix.extra }}]' '${{ matrix.version == 'latest' && 'netket' || format('netket=={0}', matrix.version) }}'
       - name: Test the installed package outside the checkout
         working-directory: ${{ runner.temp }}
         run: |
