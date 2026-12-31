@@ -184,7 +184,7 @@ class _Problem:
                 else "sector"
             )
             raise ValueError(
-                f"Different Hamiltonian ({detail}). kw.recognize allows other conventions"
+                f"Different Hamiltonian ({detail}). kw.identify allows other conventions"
             )
 
 

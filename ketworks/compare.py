@@ -86,6 +86,15 @@ class Expansion:
             )
         )
 
+    def overlap(self, other):
+        """Trace inner product, without the constants."""
+        return sum(
+            (v * complex(other.terms.get(k, 0)).conjugate()).real
+            / 2 ** sum(s in "+-" for _, s in k)
+            for k, v in self.terms.items()
+            if k
+        )
+
     def minus(self, other, scale=1):
         terms = defaultdict(complex, self.terms)
         for k, v in other.terms.items():
@@ -173,7 +182,7 @@ def distance(a, b):
     through their value. For bosons, whose trace diverges, it is the norm of the difference
     of the coefficients.
 
-    Site numbering, sign rules, constants and units matter: see `recognize`.
+    Site numbering, sign rules, constants and units matter: see `identify`.
     """
     a, b = expand(a), expand(b)
     if a.space != b.space:
@@ -191,26 +200,8 @@ def same(a, b):
     return difference.norm() <= difference.accuracy * max(b.norm(), a.norm())
 
 
-class Neighbor(NamedTuple):
-    """A benchmark and its relative distance from an operator."""
-
-    problem: _Problem
-    distance: float
-
-
-def nearest(operator, n=3, problems=None):
-    """The n closest benchmarks on the same Hilbert space and sector, closest first.
-
-    The distance is that of `distance` without the constant part, divided by the norm of the
-    operator without its constant: 0.05 means couplings that differ by about 5 %. A constant
-    does not change the physics, but for Hubbard models it would dominate the ranking, since
-    U contributes one that only depends on the particle numbers.
-
-    Units, site numbering and sign rules matter, as for `distance`. Candidates are the
-    catalogue or the given problems.
-    """
-    if not isinstance(n, int) or isinstance(n, bool) or n < 1:
-        raise ValueError("Expected a positive number of benchmarks")
+def _start(operator, problems):
+    """Expand an operator and select the problems on its Hilbert space and sector."""
     if problems is None:
         from .catalogue import _catalogue
 
@@ -219,13 +210,39 @@ def nearest(operator, n=3, problems=None):
     size = a.norm(constant=False)
     if not size:
         raise ValueError("The operator is a constant")
-    found = [
-        Neighbor(p, a.minus(expand(p)).norm(constant=False) / size)
-        for p in problems
-        if p._space() == a.space
-    ]
-    if not found:
+    return a, size, [p for p in problems if p._space() == a.space]
+
+
+class Neighbor(NamedTuple):
+    """A benchmark, its relative distance from an operator and the ratio of their units."""
+
+    problem: _Problem
+    distance: float
+    scale: float
+
+
+def nearest(operator, n=3, problems=None):
+    """The n closest benchmarks on the same Hilbert space and sector, closest first.
+
+    Constants and the unit of energy do not change the physics, so they do not count. The
+    distance is the smallest norm of operator - scale * problem - shift over scale >= 0 and
+    shift, divided by the norm of the operator without its constant. It lies between 0 and
+    1, and 0.05 means couplings that differ by about 5 %.
+
+    Site numbering and sign rules still matter. Candidates are the catalogue or the given
+    problems. `identify` finds exact matches in any convention.
+    """
+    if not isinstance(n, int) or isinstance(n, bool) or n < 1:
+        raise ValueError("Expected a positive number of benchmarks")
+    a, size, candidates = _start(operator, problems)
+    if not candidates:
         raise ValueError(f"No benchmark has this Hilbert space and sector: {a.space}")
+    found = []
+    for problem in candidates:
+        b = expand(problem)
+        scale = max(0.0, a.overlap(b) / b.overlap(b))
+        rest = a.minus(b, scale).norm(constant=False)
+        found.append(Neighbor(problem, rest / size, scale))
     return sorted(found, key=lambda x: x.distance)[:n]
 
 
@@ -243,6 +260,19 @@ class Match:
     shift: float
     sites: tuple
     signs: tuple
+
+    @property
+    def id(self):
+        """Short ID of the benchmark."""
+        return self.problem.id
+
+    @property
+    def exact(self):
+        """Whether the operator equals the benchmark without any change of convention."""
+        same_basis = (
+            self.sites == tuple(range(len(self.sites))) and min(self.signs) == 1
+        )
+        return self.scale == 1 and self.shift == 0 and same_basis
 
     def energy(self, value):
         """Convert an energy of the operator to the unit and total energy of the problem."""
@@ -380,40 +410,35 @@ def _relabelings(a, b, scale):
                 queue.append(image)
 
 
-def recognize(operator, problems=None):
-    """Find the benchmark that an operator represents up to a change of convention.
+def identify(operator, problems=None):
+    """Find the benchmark that an operator represents, whatever convention it uses.
 
-    Beyond `identify`, this allows a constant, a positive overall factor, another site
-    numbering and signs of the basis states, such as Marshall's rule. The result converts
-    energies: `recognize(H).energy(E) / problem.sites`. Candidates are the catalogue or
-    the given problems.
+    The operator can be a NetKet operator, an operator dictionary or a problem. It may differ
+    from the benchmark by a constant, a positive overall factor, the numbering of the sites
+    and signs of the basis states, such as Marshall's rule. The result states how, and
+    converts energies: `identify(H).energy(E) / match.problem.sites`. Candidates are the
+    catalogue or the given problems. An operator that equals a benchmark as it stands takes
+    precedence, and then `match.exact` is true.
 
     A negative factor, a particle-hole transformation or an exchange of up and down spins
     in a polarized sector is not tried, so a failure does not prove that two models differ.
+    Use `problem.check_hamiltonian` to require the convention of the benchmark.
     """
-    if problems is None:
-        from .catalogue import _catalogue
-
-        problems = _catalogue()[1]
-    a = expand(operator)
-    size = a.norm(constant=False)
-    if not size:
-        raise ValueError("The operator is a constant")
-    for problem in problems:
-        if problem._space() != a.space:
-            continue
-        b = expand(problem)
-        reference = b.norm(constant=False)
-        scale = size / reference
+    a, size, candidates = _start(operator, problems)
+    candidates = [(p, expand(p)) for p in candidates]
+    kind, n, counts = a.space
+    modes = n * (len(counts) if kind == "fermion" else 1)
+    for problem, b in candidates:
+        if same(a, b):
+            return Match(problem, 1.0, 0.0, tuple(range(n)), (1,) * modes)
+    for problem, b in candidates:
+        scale = size / b.norm(constant=False)
         limit = max(a.accuracy, b.accuracy) * size
         for sites in _relabelings(a, b, scale):
             moved, signs = _gauge(_relabel(a, sites), b)
             difference = moved.minus(b, scale)
             if difference.norm(constant=False) <= limit:
-                shift = difference.terms.get((), 0)
-                n = a.space[1]
-                signs = tuple(
-                    signs[sites[m % n] + m // n * n] for m in range(len(signs))
-                )
-                return Match(problem, scale, complex(shift).real, sites, signs)
-    raise ValueError("No Ketboard match for this operator up to convention")
+                shift = complex(difference.terms.get((), 0)).real
+                signs = tuple(signs[sites[m % n] + m // n * n] for m in range(modes))
+                return Match(problem, scale, shift, sites, signs)
+    raise ValueError("No Ketboard match for this operator. kw.nearest lists close ones")

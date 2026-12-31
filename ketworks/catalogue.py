@@ -92,21 +92,3 @@ def load(path):
     if fingerprint(data) != fingerprint(expected):
         raise ValueError("Download differs from the packaged definition")
     return model
-
-
-def identify(operator):
-    """Identify an exact operator dictionary or an existing NetKet operator."""
-    by_id, by_model = _catalogue()
-    if isinstance(operator, dict):
-        digest = fingerprint(operator)
-        found = [p for p, entry in by_id.values() if entry["operator_sha256"] == digest]
-    else:
-        from .compare import expand, same
-
-        a = expand(operator)
-        found = [p for p in by_model if p._space() == a.space and same(a, expand(p))]
-    if len(found) != 1:
-        raise ValueError(
-            "No unique exact Ketboard match. kw.recognize allows other conventions"
-        )
-    return benchmark(found[0].id)

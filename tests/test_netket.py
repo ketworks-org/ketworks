@@ -74,7 +74,8 @@ class NativeOperators(unittest.TestCase):
             with self.subTest(code=p.id):
                 op = p.hamiltonian(backend="netket")
                 self.assertIsInstance(op, nk.operator.DiscreteJaxOperator)
-                self.assertEqual(kw.identify(op), p)
+                self.assertTrue(kw.identify(op).exact)
+                self.assertEqual(kw.identify(op).problem, p)
                 # Build an independent NetKet graph using distances and colors.
                 graph = nk.graph.Hypercube(
                     length=p.L,
@@ -97,7 +98,7 @@ class NativeOperators(unittest.TestCase):
                     external = (
                         nk.operator.Heisenberg(op.hilbert, graph, sign_rule=False) / 4
                     )
-                self.assertEqual(kw.identify(external), p)
+                self.assertEqual(kw.identify(external).problem, p)
                 p.check_hamiltonian(external)
 
     def test_whole_catalogue_round_trips(self):
@@ -106,7 +107,8 @@ class NativeOperators(unittest.TestCase):
         self.assertGreater(len(problems), 150)
         for p in problems:
             with self.subTest(code=p.id):
-                self.assertEqual(kw.identify(p.hamiltonian(backend="netket")), p)
+                match = kw.identify(p.hamiltonian(backend="netket"))
+                self.assertEqual((match.problem, match.exact), (p, True))
 
     def test_matrix_elements(self):
         cases = [
@@ -215,8 +217,9 @@ class NativeOperators(unittest.TestCase):
         field = sum(
             (op.spin.sigmaz(hi, i) for i in range(36)), start=op.LocalOperator(hi)
         )
-        self.assertEqual(kw.identify(flips), spin)
-        self.assertEqual(kw.identify(flips + 0.7 * field), spin)
+        self.assertTrue(kw.identify(flips).exact)
+        self.assertEqual(kw.identify(flips).problem, spin)
+        self.assertEqual(kw.identify(flips + 0.7 * field).problem, spin)
 
         hubbard = kw.benchmark("KW-0006")
         H = hubbard.hamiltonian(backend="netket")
@@ -233,10 +236,20 @@ class NativeOperators(unittest.TestCase):
         self.assertAlmostEqual(
             kw.distance(symmetric, hubbard), 8 * abs(64 / 4 - 56 / 2)
         )
-        match = kw.recognize(symmetric)
+        match = kw.identify(symmetric)
         self.assertEqual(match.problem, hubbard)
         self.assertAlmostEqual(match.shift, 8 * (64 / 4 - 56 / 2))
-        self.assertEqual(kw.identify(symmetric - match.shift), hubbard)
+        self.assertFalse(match.exact)
+        self.assertTrue(kw.identify(symmetric - match.shift).exact)
+
+    def test_no_benchmark_is_another_one_in_disguise(self):
+        # Changes of convention must keep, say, periodic and antiperiodic rows apart. Some
+        # of these pairs only differ in signs, which takes igraph to decide.
+        problems = list(_catalogue()[1])
+        for problem in problems:
+            if problem.sites <= 128:
+                with self.subTest(code=problem.id), self.assertRaises(ValueError):
+                    kw.identify(problem, [p for p in problems if p != problem])
 
     def test_nearest_to_a_netket_operator(self):
         for problem, code in (
@@ -251,19 +264,20 @@ class NativeOperators(unittest.TestCase):
                 for a, b in zip(found, kw.nearest(problem), strict=True):
                     self.assertEqual(a.problem, b.problem)
                     self.assertAlmostEqual(a.distance, b.distance)
-                shifted = kw.nearest(op + 5.0) if code == "KW-0041" else found
+                shifted = kw.nearest(4.0 * op + 5.0) if code == "KW-0041" else found
                 self.assertAlmostEqual(shifted[0].distance, found[0].distance)
 
-    def test_recognize_other_conventions(self):
+    def test_identify_other_conventions(self):
         m, op = kw.models, nk.operator
         # NetKet's defaults: Pauli matrices, Marshall signs and its own site numbering.
         graph = nk.graph.Grid((6, 6), pbc=False)
         hi = nk.hilbert.Spin(0.5, N=36, total_sz=0)
         netket = op.Heisenberg(hi, graph, sign_rule=True) + 2.5
         with self.assertRaises(ValueError):
-            kw.identify(netket)
-        match = kw.recognize(netket)
-        self.assertEqual(match.problem.id, "KW-0005")
+            kw.benchmark("KW-0005").check_hamiltonian(netket)
+        match = kw.identify(netket)
+        self.assertEqual(match.id, "KW-0005")
+        self.assertFalse(match.exact)
         self.assertAlmostEqual(match.scale, 4)
         self.assertAlmostEqual(match.shift, 2.5)
         self.assertAlmostEqual(match.energy(4 * -21.0 + 2.5), -21.0)
@@ -307,12 +321,12 @@ class NativeOperators(unittest.TestCase):
         ]
         for operator, problem in small[:3]:
             with self.subTest(problem=problem):
-                match = kw.recognize(operator, [problem])
+                match = kw.identify(operator, [problem])
                 self.check_map(operator, match)
         # Odd rings are not bipartite, so the sign of the hopping matters there.
         problem = m.Hubbard(L=(4, 3), U=3, n_up=2, n_down=1)
         with self.assertRaises(ValueError):
-            kw.recognize(small[3][0], [problem])
+            kw.identify(small[3][0], [problem])
         # On a 4 x 4 torus it does not. Relabel the sites and flip the antiperiodic direction.
         problem = m.Hubbard(L=4, pbc=(True, "anti"), U=3, n_up=1, n_down=1)
         turned = {(i % 4 * 4 + i // 4): i for i in range(16)}
@@ -327,7 +341,7 @@ class NativeOperators(unittest.TestCase):
             t=[hopping[tuple(sorted(e))] for e in graph.edges()],
             U=6.0,
         )
-        match = kw.recognize(operator, [problem])
+        match = kw.identify(operator, [problem])
         self.assertAlmostEqual(match.scale, 2)
         self.check_map(operator, match)
 
@@ -386,7 +400,7 @@ class NativeOperators(unittest.TestCase):
             terms.append(((i + n, 1), (i + n, 0), (i, 1), (i, 0)))
             weights.append(8.0)
         op = nk.operator.FermionOperator2nd(hi, terms, weights)
-        self.assertEqual(kw.identify(op), problem)
+        self.assertEqual(kw.identify(op).problem, problem)
         weights[0] = 1.0
         with self.assertRaises(ValueError):
             kw.identify(nk.operator.FermionOperator2nd(hi, terms, weights))

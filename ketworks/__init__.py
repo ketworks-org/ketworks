@@ -1,8 +1,8 @@
 """Ketboard problem definitions with optional NetKet operators."""
 
 from . import models
-from .catalogue import benchmark, identify, load
-from .compare import distance, nearest, recognize
+from .catalogue import benchmark, load
+from .compare import distance, identify, nearest
 
 __all__ = [
     "benchmark",
@@ -11,5 +11,4 @@ __all__ = [
     "load",
     "models",
     "nearest",
-    "recognize",
 ]

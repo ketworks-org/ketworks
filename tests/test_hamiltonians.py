@@ -206,7 +206,7 @@ class HamiltonianTests(unittest.TestCase):
         # 32 bonds with three Pauli strings each, whose coefficients differ by 0.1/4.
         self.assertAlmostEqual(kw.distance(a, b), (96 * 0.025 ** 2) ** 0.5)
         self.assertAlmostEqual(kw.distance(a, b), kw.distance(b, a))
-        self.assertEqual(kw.recognize(b, [a, b]).problem, b)
+        self.assertEqual(kw.identify(b, [a, b]).problem, b)
         with self.assertRaisesRegex(ValueError, "sectors"):
             kw.distance(a, a.replace(sz=1))
         u = Hubbard(L=3, U=4, n_up=2, n_down=1)
@@ -214,18 +214,31 @@ class HamiltonianTests(unittest.TestCase):
         fluctuation, constant = 9 / 16, 9 / 4 - (9 - 4) / 4 - (9 - 2) / 4
         self.assertAlmostEqual(kw.distance(u, u.replace(U=5)), (fluctuation + constant ** 2) ** 0.5)
         with self.assertRaises(ValueError):
-            kw.recognize(a.replace(J2="0.123"))
+            kw.identify(a.replace(J2="0.123"))
+
+    def test_every_benchmark_identifies_as_itself(self):
+        for problem in [kw.benchmark(e["short_id"]) for e in self.entries]:
+            with self.subTest(code=problem.id):
+                match = kw.identify(problem)
+                self.assertEqual(match.id, problem.id)
+                self.assertTrue(match.exact)
+                self.assertEqual(match.energy(-1.5), -1.5)
 
     def test_nearest(self):
         custom = kw.models.J1J2(L=10, J2=0.52)
         found = kw.nearest(custom)
-        self.assertEqual([p.J2 for p, _ in found], [Fraction(1, 2), Fraction(11, 20), Fraction(9, 20)])
+        self.assertEqual([x.problem.J2 for x in found], [Fraction(1, 2), Fraction(11, 20), Fraction(9, 20)])
         # Equal numbers of J1 and J2 bonds, so the norm is proportional to sqrt(J1² + J2²).
-        for problem, distance in found:
-            self.assertAlmostEqual(distance, abs(float(problem.J2) - 0.52) / (1 + 0.52 ** 2) ** 0.5)
+        # The best unit turns the distance into the sine of the angle between the couplings.
+        for problem, distance, scale in found:
+            J2 = float(problem.J2)
+            self.assertAlmostEqual(distance, abs(J2 - 0.52) / ((1 + 0.52 ** 2) * (1 + J2 ** 2)) ** 0.5)
+            self.assertAlmostEqual(scale, (1 + 0.52 * J2) / (1 + J2 ** 2))
         self.assertEqual(kw.nearest(custom.spec()), found)
         exact = kw.nearest(kw.benchmark("KW-0001"), n=1)
-        self.assertEqual(exact, [(kw.benchmark("KW-0001"), 0)])
+        self.assertEqual(exact, [(kw.benchmark("KW-0001"), 0, 1)])
+        # An attractive interaction points away from a repulsive one, but the hopping remains.
+        self.assertTrue(all(0 <= x.distance <= 1 for x in kw.nearest(kw.benchmark("KW-0108"), n=100)))
         # The constant from U would put t' = 0 and t' = -0.3 almost at the same distance.
         hubbard = kw.nearest(kw.models.Hubbard(L=8, U=7, n_up=28, n_down=28), n=100)
         self.assertEqual(hubbard[0].problem.id, "KW-0006")
@@ -299,7 +312,7 @@ class HamiltonianTests(unittest.TestCase):
                     problem = kw.load(path)
                     self.assertEqual(problem, kw.benchmark(ids[key]))
                     self.assertEqual(problem.hamiltonian(), doc["operator"])
-                    self.assertEqual(kw.identify(doc["operator"]), problem)
+                    self.assertEqual(kw.identify(doc["operator"]).problem, problem)
                     # Wording on the site may move on after the package is installed.
                     path.write_text(json.dumps(dict(doc, source_sha256="0" * 64)))
                     self.assertEqual(kw.load(path), problem)
@@ -321,9 +334,7 @@ class HamiltonianTests(unittest.TestCase):
         spec["bonds"][0][2] = True  # Python treats True and 1 as equal.
         with self.assertRaises(ValueError):
             problem.check_hamiltonian(spec)
-        with self.assertRaises(ValueError):
-            kw.identify(spec)
-        self.assertEqual(kw.identify(problem.hamiltonian()), problem)
+        self.assertEqual(kw.identify(problem.hamiltonian()).problem, problem)
         custom = problem.replace(J2="1/3")
         self.assertIn([0, 11, "1/3"], custom.hamiltonian()["bonds"])
         custom.check_hamiltonian(custom.hamiltonian())

@@ -35,8 +35,8 @@ Compare Hamiltonians however they were written, or find the benchmark behind you
 
 ```python
 kw.distance(H, problem)        # Hilbert–Schmidt distance, 0.0
-kw.nearest(H)                  # closest benchmarks, with relative distances
-match = kw.recognize(H)        # also up to units, constants, signs and site numbering
+match = kw.identify(H)         # in any units, signs or site numbering
+kw.nearest(H)                  # closest benchmarks, if there is no match
 ```
 
 See [NetKet installation and conventions](docs/hamiltonians.md#use-an-existing-netket-workflow)

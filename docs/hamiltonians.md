@@ -46,15 +46,15 @@ import ketworks as kw
 problem = kw.benchmark("KW-0001")
 operator = problem.hamiltonian()
 assert operator["sites"] == 100
-assert kw.identify(operator) == problem
+assert kw.identify(operator).problem == problem
 problem.check_hamiltonian(operator)
 ```
 
 The default `backend="spec"` returns a fresh dictionary matching the
 `operator` section of the download. It is equivalent to `problem.spec()`.
 Changing the returned dictionary leaves the problem unchanged.
-`kw.identify` and `check_hamiltonian` compare the exact dictionary,
-including bond order and fraction spelling. To load a complete downloaded
+`check_hamiltonian` compares the exact dictionary, including bond order and
+fraction spelling. `kw.identify` compares the physics. To load a complete downloaded
 file, use `kw.load("KW-0001.json")`. Its ID, operator and conventions must
 match the installed catalogue. The digest of the page text is not compared,
 so an editorial change on the site does not invalidate a download.
@@ -84,8 +84,8 @@ assert kw.identify(H).id == "KW-0001"
 For an existing NetKet state on the same Hilbert space, use
 `H = problem.hamiltonian(backend="netket", hilbert=vstate.hilbert)` and
 `vstate.expect(H).mean / problem.sites` to estimate energy per site.
-If you already have an operator, `problem.check_hamiltonian(H)` raises
-`ValueError` on a mismatch. Passing `hilbert` requires the NetKet backend.
+If you already have an operator, `kw.identify(H)` finds its benchmark, and
+`problem.check_hamiltonian(H)` raises `ValueError` unless it matches as it stands. Passing `hilbert` requires the NetKet backend.
 
 ### Compare Hamiltonians
 
@@ -114,34 +114,17 @@ dictionaries or NetKet operators, on the same Hilbert space and sector.
   coefficients.
 - A Hilbert space that truncates the bosons is a different model and is refused.
 
-`kw.identify` and `check_hamiltonian` accept a NetKet operator at a relative distance below
-10⁻⁹, or 10⁻⁶ in single precision.
+### Find the benchmark of an operator
 
-`kw.nearest` ranks the benchmarks on the same sites and sector, for an operator that is not
-in the catalogue.
-
-```python
-custom = kw.models.J1J2(L=10, J2=0.52)
-for problem, distance in kw.nearest(custom):
-    print(problem.id, round(distance, 3))
-# KW-0001 0.018
-# KW-0059 0.027
-# KW-0058 0.062
-```
-
-This distance is relative to the norm of the operator and leaves out constants. Changing U
-in a Hubbard model shifts a constant that depends only on the particle numbers and would
-otherwise dominate the ranking. Units, site numbering and sign rules still matter.
-
-Constants, units, site numbering and sign rules do change `kw.distance`. `kw.recognize`
-looks for a benchmark up to these conventions and converts the energy.
+`kw.identify` answers which benchmark an operator is, whatever convention it uses.
 
 ```python
 g = nk.graph.Kagome((6, 6))
 H = nk.operator.Heisenberg(nk.hilbert.Spin(0.5, N=108, total_sz=0), g)
 
-match = kw.recognize(H)
-match.problem.id              # KW-0146
+match = kw.identify(H)
+match.id                      # KW-0146
+match.exact                   # False, the conventions differ
 match.scale                   # 4.0, NetKet uses Pauli matrices
 match.energy(E) / match.problem.sites  # comparable with the energies on the page
 ```
@@ -150,7 +133,25 @@ The result states `H = scale * problem + shift` after moving site i to `match.si
 changing the signs in `match.signs`. It is checked term by term before it is returned. Site
 numberings are found by graph isomorphism. A negative factor, a particle–hole
 transformation or an exchange of up and down spins is not tried, so a failure does not
-prove that two models differ.
+prove that two models differ. Use `problem.check_hamiltonian(H)` to require the conventions
+of the benchmark. Both accept a relative distance below 10⁻⁹, or 10⁻⁶ in single precision.
+
+`kw.nearest` ranks the benchmarks on the same sites and sector, for an operator that is not
+in the catalogue.
+
+```python
+custom = kw.models.J1J2(L=10, J2=0.52)
+for close, distance, scale in kw.nearest(custom):
+    print(close.id, round(distance, 3))
+# KW-0001 0.016
+# KW-0059 0.023
+# KW-0058 0.057
+```
+
+The distance is relative to the norm of the operator, from 0 to 1. The unit of energy and
+constants do not count: `scale` is the unit that fits best. Changing U in a Hubbard model, for
+example, shifts a constant that depends only on the particle numbers. Site numbering and sign
+rules still matter here.
 
 ### Vary the physics
 
