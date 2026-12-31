@@ -216,6 +216,27 @@ class HamiltonianTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             kw.recognize(a.replace(J2="0.123"))
 
+    def test_nearest(self):
+        custom = kw.models.J1J2(L=10, J2=0.52)
+        found = kw.nearest(custom)
+        self.assertEqual([p.J2 for p, _ in found], [Fraction(1, 2), Fraction(11, 20), Fraction(9, 20)])
+        # Equal numbers of J1 and J2 bonds, so the norm is proportional to sqrt(J1² + J2²).
+        for problem, distance in found:
+            self.assertAlmostEqual(distance, abs(float(problem.J2) - 0.52) / (1 + 0.52 ** 2) ** 0.5)
+        self.assertEqual(kw.nearest(custom.spec()), found)
+        exact = kw.nearest(kw.benchmark("KW-0001"), n=1)
+        self.assertEqual(exact, [(kw.benchmark("KW-0001"), 0)])
+        # The constant from U would put t' = 0 and t' = -0.3 almost at the same distance.
+        hubbard = kw.nearest(kw.models.Hubbard(L=8, U=7, n_up=28, n_down=28), n=100)
+        self.assertEqual(hubbard[0].problem.id, "KW-0006")
+        tilted = next(x for x in hubbard if x.problem.tp and x.problem.U == 8)
+        self.assertGreater(tilted.distance, 1.2 * hubbard[0].distance)
+        for bad in (0, -1, 1.5, True):
+            with self.assertRaises(ValueError):
+                kw.nearest(custom, n=bad)
+        with self.assertRaisesRegex(ValueError, "No benchmark has this Hilbert space"):
+            kw.nearest(kw.models.J1J2(L=11, J2=0.5, sz="1/2"))
+
     def test_reject_drift_and_ambiguous_keys(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

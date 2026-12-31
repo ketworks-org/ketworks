@@ -35,6 +35,7 @@ Compare Hamiltonians however they were written, or find the benchmark behind you
 
 ```python
 kw.distance(H, problem)        # Hilbert–Schmidt distance, 0.0
+kw.nearest(H)                  # closest benchmarks, with relative distances
 match = kw.recognize(H)        # also up to units, constants, signs and site numbering
 ```
 

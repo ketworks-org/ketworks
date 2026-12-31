@@ -117,7 +117,23 @@ dictionaries or NetKet operators, on the same Hilbert space and sector.
 `kw.identify` and `check_hamiltonian` accept a NetKet operator at a relative distance below
 10⁻⁹, or 10⁻⁶ in single precision.
 
-Constants, units, site numbering and sign rules do change the distance. `kw.recognize`
+`kw.nearest` ranks the benchmarks on the same sites and sector, for an operator that is not
+in the catalogue.
+
+```python
+custom = kw.models.J1J2(L=10, J2=0.52)
+for problem, distance in kw.nearest(custom):
+    print(problem.id, round(distance, 3))
+# KW-0001 0.018
+# KW-0059 0.027
+# KW-0058 0.062
+```
+
+This distance is relative to the norm of the operator and leaves out constants. Changing U
+in a Hubbard model shifts a constant that depends only on the particle numbers and would
+otherwise dominate the ranking. Units, site numbering and sign rules still matter.
+
+Constants, units, site numbering and sign rules do change `kw.distance`. `kw.recognize`
 looks for a benchmark up to these conventions and converts the energy.
 
 ```python

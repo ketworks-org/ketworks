@@ -238,6 +238,22 @@ class NativeOperators(unittest.TestCase):
         self.assertAlmostEqual(match.shift, 8 * (64 / 4 - 56 / 2))
         self.assertEqual(kw.identify(symmetric - match.shift), hubbard)
 
+    def test_nearest_to_a_netket_operator(self):
+        for problem, code in (
+            (kw.models.J1J2(L=6, J2=0.52), "KW-0041"),
+            (kw.models.Hubbard(L=8, U=7, n_up=28, n_down=28), "KW-0006"),
+            (kw.models.Ising(L=12, pbc=False, h=2.9), "KW-0191"),
+        ):
+            with self.subTest(problem=problem):
+                op = problem.hamiltonian(backend="netket")
+                found = kw.nearest(op)
+                self.assertEqual(found[0].problem.id, code)
+                for a, b in zip(found, kw.nearest(problem), strict=True):
+                    self.assertEqual(a.problem, b.problem)
+                    self.assertAlmostEqual(a.distance, b.distance)
+                shifted = kw.nearest(op + 5.0) if code == "KW-0041" else found
+                self.assertAlmostEqual(shifted[0].distance, found[0].distance)
+
     def test_recognize_other_conventions(self):
         m, op = kw.models, nk.operator
         # NetKet's defaults: Pauli matrices, Marshall signs and its own site numbering.

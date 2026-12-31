@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from itertools import product
 import math
+from typing import NamedTuple
 
 from .models import _Problem
 
@@ -188,6 +189,44 @@ def same(a, b):
         return False
     difference = a.minus(b)
     return difference.norm() <= difference.accuracy * max(b.norm(), a.norm())
+
+
+class Neighbor(NamedTuple):
+    """A benchmark and its relative distance from an operator."""
+
+    problem: _Problem
+    distance: float
+
+
+def nearest(operator, n=3, problems=None):
+    """The n closest benchmarks on the same Hilbert space and sector, closest first.
+
+    The distance is that of `distance` without the constant part, divided by the norm of the
+    operator without its constant: 0.05 means couplings that differ by about 5 %. A constant
+    does not change the physics, but for Hubbard models it would dominate the ranking, since
+    U contributes one that only depends on the particle numbers.
+
+    Units, site numbering and sign rules matter, as for `distance`. Candidates are the
+    catalogue or the given problems.
+    """
+    if not isinstance(n, int) or isinstance(n, bool) or n < 1:
+        raise ValueError("Expected a positive number of benchmarks")
+    if problems is None:
+        from .catalogue import _catalogue
+
+        problems = _catalogue()[1]
+    a = expand(operator)
+    size = a.norm(constant=False)
+    if not size:
+        raise ValueError("The operator is a constant")
+    found = [
+        Neighbor(p, a.minus(expand(p)).norm(constant=False) / size)
+        for p in problems
+        if p._space() == a.space
+    ]
+    if not found:
+        raise ValueError(f"No benchmark has this Hilbert space and sector: {a.space}")
+    return sorted(found, key=lambda x: x.distance)[:n]
 
 
 @dataclass(frozen=True)
