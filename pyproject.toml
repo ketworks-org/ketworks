@@ -11,7 +11,8 @@ license = "MIT"
 license-files = ["LICENSE"]
 
 [project.optional-dependencies]
-netket = ["netket>=3.22.4,<4"]
+# Flax 0.12.12 imports a tree registry absent in JAX 0.12.2.
+netket = ["netket>=3.22.4,<4", "jax<=0.12.0.1"]
 
 [tool.setuptools]
 packages = ["ketworks"]

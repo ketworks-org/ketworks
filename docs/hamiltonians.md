@@ -17,7 +17,9 @@ and conventions**. Existing links and result files still use that key.
 ## Use an existing NetKet workflow
 
 From a checkout, run `python -m pip install '.[netket]'` with Python 3.11 or
-newer. The catalogue ships with the package. A lookup never contacts the
+newer. Use a fresh environment if you already have a newer JAX installation.
+The optional extra limits JAX to 0.12.0.1 or earlier because Flax 0.12.12
+fails to import with JAX 0.12.2. The catalogue ships with the package. A lookup never contacts the
 website. The site build and exact JSON export use only the Python standard
 library for the Hamiltonians.
 
