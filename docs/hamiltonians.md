@@ -37,7 +37,7 @@ need link variables, unbounded phonons or two species per site, which this forma
 
 ## Work with exact operators in Python
 
-Run `python -m pip install .` from this checkout with Python 3.11 or newer.
+Run `pip install ketworks` with Python 3.11 or newer.
 The catalogue ships with the package and works offline.
 
 ```python
@@ -68,9 +68,9 @@ The first six IDs retain their original operator fingerprints.
 From a checkout, use Python 3.11 or newer. Choose the command that fits
 your environment.
 
-- If NetKet already works, `python -m pip install .` leaves your numerical stack alone.
-- For a new environment, `python -m pip install '.[netket]'` installs NetKet 3.23 or later in the 3.x series. This extra limits JAX to 0.12.0.1 or earlier because Flax 0.12.12 fails to import with JAX 0.12.2.
-- For a new environment with NetKet 3.22.4, `python -m pip install '.[netket322]'` installs the tested stack with JAX 0.10.1. NetKet 3.22.4 has a separate import failure with JAX 0.12.0.1.
+- If NetKet already works, `pip install ketworks` leaves your numerical stack alone.
+- For a new environment, `pip install 'ketworks[netket]'` installs NetKet 3.23 or later in the 3.x series. This extra limits JAX to 0.12.0.1 or earlier because Flax 0.12.12 fails to import with JAX 0.12.2.
+- For a new environment with NetKet 3.22.4, `pip install 'ketworks[netket322]'` installs the tested stack with JAX 0.10.1. NetKet 3.22.4 has a separate import failure with JAX 0.12.0.1.
 
 Request a native operator with `backend="netket"`. The separate `graph()`
 method builds the NetKet spatial graph.
@@ -292,3 +292,12 @@ A change to one of these fields requires review even if it is editorial.
 Links, categories and descriptions can change freely. Update the source digest only after checking the correspondence again.
 Published IDs keep their original key and operator. Assign a new ID to a
 different physical problem.
+
+## Releasing the package
+
+The catalogue ships inside the package, so new IDs reach users with a new release.
+
+1. Raise `version` in [pyproject.toml](../pyproject.toml) in a pull request and merge it.
+   PyPI never accepts the same version twice.
+2. On GitHub, publish a release whose tag is `v` followed by that version, such as `v0.1.0`.
+   The [release workflow](../.github/workflows/release.yml) tests the package and uploads it.

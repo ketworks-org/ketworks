@@ -13,7 +13,7 @@ Pages are marked as drafts until a maintainer has reviewed them.
 
 ## Python interface
 
-Run `python -m pip install .` from this checkout. The default Hamiltonian
+Run `pip install ketworks`. The default Hamiltonian
 is an exact, JSON-compatible dictionary. It needs no numerical libraries.
 
 ```python
