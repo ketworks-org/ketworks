@@ -491,4 +491,7 @@ def identify(operator, problems=None):
                 shift = difference.terms.get((), 0).real
                 signs = tuple(signs[sites[m % n] + m // n * n] for m in range(modes))
                 return Match(problem, scale, shift, sites, signs)
-    raise ValueError("No Ketboard match for this operator. kw.nearest lists close ones")
+    raise ValueError(
+        "No Ketboard match for this operator. kw.nearest lists close ones, and newer "
+        "releases of ketworks may know more benchmarks"
+    )
