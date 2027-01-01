@@ -403,7 +403,7 @@ class HamiltonianTests(unittest.TestCase):
 
     def test_explicit_backend_required_for_hilbert(self):
         problem = kw.benchmark("KW-0002")
-        with self.assertRaisesRegex(ValueError, "hilbert requires"):
+        with self.assertRaisesRegex(ValueError, "hilbert and sign_rule require"):
             problem.hamiltonian(hilbert=object())
         with self.assertRaisesRegex(ValueError, "backend"):
             problem.hamiltonian(backend="typo")

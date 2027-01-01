@@ -2,7 +2,7 @@
 from html.parser import HTMLParser
 import unittest
 
-from nqsbot.build import nav_html
+from nqsbot.build import nav_html, outline
 
 
 class Navigation(HTMLParser):
@@ -47,6 +47,14 @@ class NavigationTests(unittest.TestCase):
 
         home = Navigation(nav_html(pages, {}))
         self.assertFalse(any("open" in group for _, groups in home.links for group in groups))
+
+    def test_package_menu_follows_the_headings_of_its_page(self):
+        headings = [{"id": i, "text": i.title(), "level": level} for i, level in (("install", 2), ("train", 2), ("reference", 2), ("functions", 3), ("models", 3))]
+        package = outline(headings)
+        self.assertEqual(package, {"Guide": [("install", "Install"), ("train", "Train")], "Reference": [("functions", "Functions"), ("models", "Models")]})
+        for current in (None, "python"):
+            links = [(a["href"], "open" in groups[-1]) for a, groups in Navigation(nav_html([], {}, "../", current, package)).links if "#" in a["href"] and "python/" in a["href"]]
+            self.assertEqual(links, [(f"../python/#{i}", current == "python") for i in ("install", "train", "functions", "models")])
 
 
 if __name__ == "__main__":

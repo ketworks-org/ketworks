@@ -25,17 +25,18 @@ import ketworks as kw
 
 problem = kw.benchmark("KW-0001")
 problem.sites                                # 100
+hilbert = problem.hilbert()                  # NetKet Hilbert space with the sector
+graph = problem.graph()                      # NetKet graph
 H = problem.hamiltonian(backend="netket")    # NetKet operator
-spec = problem.hamiltonian()                 # dictionary with exact couplings, no NetKet needed
 ```
 
-If you already have a variational state, build the operator on its Hilbert space with `problem.hamiltonian(backend="netket", hilbert=state.hilbert)`.
+The total energy of `H` divided by `problem.sites` is the energy on the page. `problem.hamiltonian()` without a backend returns a dictionary with the exact couplings and needs no NetKet.
 
-## Train a state and compare it with Ketboard
+## Train a state
 
 This example trains a small restricted Boltzmann machine on [KW-0126](../#benchmarks?system=KW-0126), the periodic Heisenberg chain of 16 spins. It takes about half a minute on a CPU.
 
-It uses the operator `nk.operator.Heisenberg` of NetKet, as most scripts do. That operator has Pauli matrices instead of spins and a sign rule on one sublattice, so its energy is not the one on the page. `kw.identify` finds the benchmark and converts the energy.
+The network has real parameters and cannot represent the signs of an antiferromagnet. `sign_rule=True` rotates the spins on one sublattice, which removes these signs and leaves the energy unchanged.
 
 ```python
 import ketworks as kw
@@ -43,12 +44,10 @@ import netket as nk
 import optax
 
 problem = kw.benchmark("KW-0126")
-graph = problem.graph()
-hilbert = nk.hilbert.Spin(0.5, N=problem.sites, total_sz=0)
-H = nk.operator.Heisenberg(hilbert, graph)
+H = problem.hamiltonian(backend="netket", sign_rule=True)
 
 state = nk.vqs.MCState(
-    nk.sampler.MetropolisExchange(hilbert, graph=graph),
+    nk.sampler.MetropolisExchange(problem.hilbert(), graph=problem.graph()),
     nk.models.RBM(alpha=2),
     n_samples=1024,
     seed=1,
@@ -64,21 +63,18 @@ driver.run(300)
 
 state.n_samples = 16384
 energy = state.expect(H)
-
-match = kw.identify(H)
-match.id                                               # "KW-0126"
-per_site = match.energy_per_site(energy.mean.real)
-error = energy.error_of_mean / (match.scale * problem.sites)
+per_site = energy.mean.real / problem.sites
+error = energy.error_of_mean / problem.sites
 print(f"{per_site:.5f} ± {error:.5f}")
 ```
 
-One run printed −0.44629 ± 0.00003. The exact energy is −0.446394 per site, and Ketboard lists −0.446383 for a vision transformer. Your digits depend on the versions of NetKet and JAX.
+One run printed −0.44625 ± 0.00004. The exact energy is −0.446394 per site, and Ketboard lists −0.446383 for a vision transformer. Your digits depend on the versions of NetKet and JAX.
 
 If your energy is for a paper, [submit it](../#submit).
 
-## Find the benchmark of your operator
+## Match your own operator
 
-`kw.identify` accepts a different unit of energy, a constant shift, another numbering of the sites and other signs of the basis states. `match.exact` is true only if nothing had to be converted.
+If your script builds its own operator, `kw.identify` finds the benchmark and converts the energy. It accepts a different unit of energy, a constant shift, another numbering of the sites and other signs of the basis states. `match.exact` is true only if nothing had to be converted.
 
 ```python
 kagome = nk.graph.Kagome((6, 6))
@@ -89,6 +85,8 @@ match.id       # "KW-0146"
 match.exact    # False, the conventions differ
 match.scale    # 4.0, from Pauli matrices to spins
 ```
+
+`match.energy_per_site(E)` turns the total energy `E` of your operator into the energy per site on Ketboard.
 
 It raises `ValueError` if nothing matches. `kw.nearest` then lists the closest benchmarks on the same sites and sector. The distance goes from 0 to 1, and 0.05 means couplings that differ by about 5 %.
 
@@ -103,7 +101,7 @@ for close, distance, scale in kw.nearest(custom):
 
 To be sure that a script uses exactly the operator of a benchmark, call `problem.check_hamiltonian(H)`. It raises `ValueError` on any difference, including units and signs.
 
-## Define your own model
+## Define a model
 
 The same classes describe problems that are not on Ketboard. Change any parameter with `replace`. The `id` is `None` if the result is not a benchmark.
 
@@ -160,7 +158,8 @@ All arguments are given by name. `ShastrySutherland` exists only on the periodic
 | `problem.sites` | The number of sites. |
 | `problem.unit` | The unit of energy. |
 | `problem.hamiltonian()` | A dictionary with the exact bonds, couplings and sector. |
-| `problem.hamiltonian(backend="netket", hilbert=None)` | A NetKet operator, on your Hilbert space if you give one. |
+| `problem.hamiltonian(backend="netket")` | The NetKet operator. Options: `hilbert`, to use the Hilbert space of an existing state, and `sign_rule=True`, for Marshall's sign rule in exchange models with two sublattices. |
+| `problem.hilbert()` | The NetKet Hilbert space with the sector. |
 | `problem.graph()` | The NetKet graph. Edge colors number the couplings. |
 | `problem.replace(**changes)` | A new problem with other parameters. |
 | `problem.check_hamiltonian(operator)` | Nothing if the operator is the same. Raises `ValueError` otherwise. |
@@ -178,6 +177,6 @@ All arguments are given by name. `ShastrySutherland` exists only on the periodic
 | `match.scale`, `match.shift` | The factor and the constant. Divide an error bar by `match.scale * match.problem.sites`. |
 | `match.sites`, `match.signs` | The site of the benchmark for each of your sites, and the sign of each mode. |
 
-## Conventions
+### Conventions
 
 Site order, operator signs, the order of spin-up and spin-down modes, and the file format are in [Hamiltonians and conventions](https://github.com/ketworks-org/ketworks/blob/main/docs/hamiltonians.md). Report a problem on [GitHub](https://github.com/ketworks-org/ketworks/issues).

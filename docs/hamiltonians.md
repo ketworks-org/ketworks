@@ -91,7 +91,7 @@ The first six IDs retain their original operator fingerprints.
 ## Conventions of the NetKet operators
 
 - Exchange models are native Heisenberg local operators, with coefficients divided by four
-  for the Pauli convention and the sign rule disabled. Edge colors of the graph number the
+  for the Pauli convention. The sign rule is off unless you pass `sign_rule=True`. Edge colors of the graph number the
   couplings in the order J₁, J₂, or J, J′.
 - The Ising model is an `IsingJax` with J = −1, the ferromagnetic sign in NetKet.
 - The Hubbard Hamiltonian is a native `FermiHubbardJax`. Its Hilbert space

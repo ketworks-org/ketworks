@@ -32,6 +32,8 @@ p{margin-top:0}
 [data-area=wiki]{--area:var(--red);--area-ink:#b32a1f;--mark-radius:0;--mark-clip:none}
 [data-area=board]{--area:var(--blue);--area-ink:var(--blue);--mark-radius:50%;--mark-clip:none}
 [data-area=contribute]{--area:var(--yellow);--area-ink:var(--ochre);--mark-radius:0;--mark-clip:polygon(50% 0,100% 100%,0 100%)}
+/* The Python package has the closing bracket of the logo. */
+[data-area=python]{--area:var(--ink);--area-ink:var(--ink);--mark-radius:0;--mark-clip:polygon(15% 0,50% 0,90% 50%,50% 100%,15% 100%,55% 50%)}
 [data-area=home]{--area:var(--ink);--area-ink:var(--ink);--mark-radius:0;--mark-clip:none}
 .eyebrow.mark:before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;background:var(--area);border-radius:var(--mark-radius);clip-path:var(--mark-clip);vertical-align:-1px}
 .dot{color:var(--area)}

@@ -19,6 +19,7 @@ Pages are marked as drafts until a maintainer has reviewed them.
 import ketworks as kw
 
 problem = kw.benchmark("KW-0001")
+hilbert = problem.hilbert()                  # NetKet Hilbert space with the sector
 H = problem.hamiltonian(backend="netket")    # without backend: an exact dictionary, no NetKet needed
 match = kw.identify(H)                       # also in other units, site orders and sign rules
 ```

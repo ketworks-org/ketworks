@@ -25,13 +25,25 @@ def parts_of(benchmarks):
 
 # Pages outside Ketbook: file in pages/, title, description and the area of the site that colors them.
 PAGES = {
-    "python": ("Python package", "Load Ketboard Hamiltonians in Python, match your own NetKet operator, and compare energies.", "board"),
+    "python": ("Python package", "Load Ketboard Hamiltonians in Python, match your own NetKet operator, and compare energies.", "python"),
     "about": ("About", "Ketworks: what it is, how to contribute, and who supports it.", "home"),
 }
 
 
-def nav_html(index, registry, prefix="", current=None):
-    """Site-wide left navigation: collapsed sections of wiki pages and Ketboard instances, open only where the reader is."""
+def outline(headings):
+    """Menu of a page from its headings: a section with subsections is a group, the others form the guide."""
+    groups = {"Guide": []}
+    for i, h in enumerate(headings):
+        nested = h["level"] == 2 and i + 1 < len(headings) and headings[i + 1]["level"] > 2
+        if h["level"] == 2:
+            group = h["text"] if nested else "Guide"
+        if not nested:
+            groups.setdefault(group, []).append((h["id"], h["text"]))
+    return groups
+
+
+def nav_html(index, registry, prefix="", current=None, package=None):
+    """Site-wide left navigation: collapsed sections of wiki pages, Ketboard instances and the package documentation (its outline), open only where the reader is."""
     def group(title, href, key, sections, area):
         parts = [f'<div class="nav-group" data-area="{area}"><p class="nav-title"><a href="{href}" data-nav="{key}">{html.escape(title)}</a></p>']
         for name, links, is_open in sections:
@@ -64,7 +76,10 @@ def nav_html(index, registry, prefix="", current=None):
                     f'<a href="{prefix}#benchmarks?family={quote(family)}&amp;part={quote(part)}" data-part="{html.escape(part)}">{html.escape(part)}</a>' for part in parts) + "</span>")
         if links:
             board_sections.append((title, links, False))
-    python = f'<div class="nav-group" data-area="board"><p class="nav-title"><a href="{prefix}python/" data-nav="python"' + (' aria-current="page"' if current == "python" else "") + '>Python package</a></p></div>'
+    package_sections = [(name, [f'<a href="{prefix}python/#{key}">{html.escape(title)}</a>' for key, title in links], current == "python") for name, links in (package or {}).items()]
+    python = group("Python package", prefix + "python/", "python", package_sections, "python")
+    if current == "python":
+        python = python.replace('data-nav="python"', 'data-nav="python" aria-current="page"')
     contribute = (f'<div class="nav-group" data-area="contribute"><p class="nav-title"><a href="{prefix}#contribute" data-nav="contribute">Contribute</a></p>'
                   f'<a href="{prefix}#submit" data-nav="submit">Submit a result</a>'
                   '<a href="https://github.com/ketworks-org/ketworks/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribution guide ↗</a>'
@@ -86,7 +101,7 @@ def supporters_html(prefix=""):
 
 def render_content(root, destination, registry):
     if not (root / "wiki/index.json").exists():
-        return [], {}
+        return [], {}, None
     index = json.loads((root / "wiki/index.json").read_text())
     seen = set()
     for page in index:
@@ -110,10 +125,11 @@ def render_content(root, destination, registry):
     source_ref = quote(os.getenv("KETWORKS_SOURCE_REF", "main"), safe="/")
     template = (root / "site/wiki.template.html").read_text()
     sections = list(dict.fromkeys(page["section"] for page in index))
+    menu = next((outline(a["headings"]) for a in rendered["articles"] if a["slug"] == "python"), None)
     for article in rendered["articles"]:
         slug = article["slug"]
         if slug in PAGES:
-            values = {"TITLE": html.escape(article["title"]), "DESCRIPTION": html.escape(article["summary"], quote=True), "SLUG": slug, "AREA": PAGES[slug][2], "NAV": nav_html(index, registry, "../", slug), "CONTENT": article["html"]}
+            values = {"TITLE": html.escape(article["title"]), "DESCRIPTION": html.escape(article["summary"], quote=True), "SLUG": slug, "AREA": PAGES[slug][2], "NAV": nav_html(index, registry, "../", slug, menu), "CONTENT": article["html"]}
             page_html = re.sub(r"\{\{([A-Z_]+)\}\}", lambda match: values[match[1]], (root / "site/page.template.html").read_text())
             # About shows the supporters large, inside the article. Other pages have the strip above the footer.
             large = supporters_html("../").replace('class="supporters"', 'class="supporters supporters-large"') if slug == "about" else ""
@@ -127,7 +143,7 @@ def render_content(root, destination, registry):
             raise ValueError(f"{slug}: status must be draft or reviewed")
         status_html = '<span class="status status-reviewed">Reviewed</span>' if status == "reviewed" else '<span class="status status-draft">Draft · not yet reviewed by a curator</span>'
         section_label = " · ".join(filter(None, (article["section"], article.get("subsection"))))
-        values = {"TITLE": html.escape(article["title"]), "DESCRIPTION": html.escape(article["summary"], quote=True), "SECTION": html.escape(section_label), "NAV": nav_html(index, registry, "../../", slug), "TOC": toc, "STATUS": status_html,
+        values = {"TITLE": html.escape(article["title"]), "DESCRIPTION": html.escape(article["summary"], quote=True), "SECTION": html.escape(section_label), "NAV": nav_html(index, registry, "../../", slug, menu), "TOC": toc, "STATUS": status_html,
                   "SLUG": slug, "EDIT_URL": f"https://github.com/ketworks-org/ketworks/edit/{source_ref}/wiki/{slug}.md", "HISTORY_URL": f"https://github.com/ketworks-org/ketworks/commits/{source_ref}/wiki/{slug}.md", "CONTENT": article["html"]}
         page_html = re.sub(r"\{\{([A-Z_]+)\}\}", lambda match: values[match[1]], template).replace("<!--SUPPORT-->", supporters_html("../../"))
         page_dir = destination / "wiki" / slug
@@ -139,7 +155,7 @@ def render_content(root, destination, registry):
     shutil.copy2(package / "dist/katex.min.css", vendor / "katex.min.css")
     shutil.copy2(package / "LICENSE", vendor / "LICENSE")
     shutil.copytree(package / "dist/fonts", vendor / "fonts", dirs_exist_ok=True)
-    return index, rendered["equations"]
+    return index, rendered["equations"], menu
 
 
 SITE_URL = os.getenv("KETWORKS_SITE_URL", "https://ketworks.org").rstrip("/")
@@ -188,7 +204,7 @@ def build(root=ROOT, destination=None):
         elif path.is_dir():
             # The search tagger's weights and vocabulary (site/search-model, written by tagger/train.py).
             shutil.copytree(path, destination / path.name, dirs_exist_ok=True)
-    wiki, equations = render_content(root, destination, registry)
+    wiki, equations, menu = render_content(root, destination, registry)
     slugs = {page["slug"] for page in wiki}
     for benchmark in registry.values():
         if wiki and benchmark.get("wiki") and benchmark["wiki"] not in slugs:
@@ -204,7 +220,7 @@ def build(root=ROOT, destination=None):
     source_ref = os.getenv("KETWORKS_SOURCE_REF", "main")
     home = destination / "index.html"
     if home.exists():
-        home_html = home.read_text().replace("<!--HERO_MATH-->", equations.get("hero", "")).replace("<!--NAV-->", nav_html(registry=registry, index=wiki)).replace("<!--SUPPORT-->", supporters_html()).replace("<!--BOARD_STATS-->", html.escape(board_stats(rows)))
+        home_html = home.read_text().replace("<!--HERO_MATH-->", equations.get("hero", "")).replace("<!--NAV-->", nav_html(registry=registry, index=wiki, package=menu)).replace("<!--SUPPORT-->", supporters_html()).replace("<!--BOARD_STATS-->", html.escape(board_stats(rows)))
         for action in ("new", "edit", "blob"):
             home_html = home_html.replace(f"https://github.com/ketworks-org/ketworks/{action}/main/", f"https://github.com/ketworks-org/ketworks/{action}/{quote(source_ref, safe='/')}/")
             home_html = home_html.replace(f"https://github.com/ketworks-org/ketworks/{action}/main?", f"https://github.com/ketworks-org/ketworks/{action}/{quote(source_ref, safe='/')}?")

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ketworks"
-version = "0.1.0"
+version = "0.2.0"
 description = "Exact lattice Hamiltonians of the Ketboard benchmarks, with optional NetKet operators"
 readme = "docs/pypi.md"
 authors = [{ name = "Ketworks contributors" }]
