@@ -26,8 +26,9 @@
 <div id="home-board"></div>
 
 <div class="section-top" data-area="python"><div><p class="eyebrow mark">Python package</p><h2>Load a benchmark</h2></div><a class="text-link" href="python/">Documentation →</a></div>
-<p class="section-lede">Lattice benchmarks have a short ID at the top of their page. The package turns it into a NetKet operator, and finds the benchmark of an operator written in other units or conventions.</p>
-<pre class="home-code"><code>pip install ketworks</code></pre>
+<p class="section-lede">Lattice benchmarks have a short ID at the top of their page. The package turns it into a NetKet operator, finds the benchmark of an operator written in other units or conventions, and lists the published energies.</p>
+<pre class="home-code"><code>pip install ketworks
+ketworks energies KW-0001                    # published energies and their papers</code></pre>
 <pre class="home-code"><code>import ketworks as kw
 
 problem = kw.benchmark("KW-0001")            # J₁–J₂ model on 10 × 10 sites
