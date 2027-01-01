@@ -29,7 +29,7 @@ H = problem.hamiltonian(backend="netket")    # NetKet operator
 H.hilbert                                    # its Hilbert space, with the sector
 ```
 
-The total energy of `H` divided by `problem.sites` is the energy on the page. For a model on a lattice, `problem.graph()` returns the NetKet graph. Some samplers and networks need it, and the operator does not keep it. All current benchmarks are lattice models, but code for any problem should not rely on a graph.
+The total energy of `H` divided by `problem.sites` is the energy on the page. For a model on a lattice, `problem.graph()` returns the NetKet graph. Some samplers and networks need it. NetKet keeps only the edges, and only in some operators, such as `H.edges` of Ising and Bose–Hubbard. All current benchmarks are lattice models, but code for any problem should not rely on a graph.
 
 `problem.hamiltonian()` without a backend returns a dictionary with the exact couplings and needs no NetKet.
 
