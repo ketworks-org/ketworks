@@ -20,7 +20,6 @@ import ketworks as kw
 
 problem = kw.benchmark("KW-0001")
 H = problem.hamiltonian(backend="netket")    # without backend: an exact dictionary, no NetKet needed
-graph = problem.graph()                      # NetKet graph, for samplers and networks
 match = kw.identify(H)                       # also in other units, site orders and sign rules
 ```
 

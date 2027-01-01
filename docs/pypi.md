@@ -19,7 +19,6 @@ import ketworks as kw
 problem = kw.benchmark("KW-0001")
 spec = problem.hamiltonian()                  # exact dictionary: sites, bonds, sector
 H = problem.hamiltonian(backend="netket")     # native NetKet operator, with its H.hilbert
-graph = problem.graph()                       # NetKet graph, for samplers and networks
 ```
 
 ## Find the benchmark of your own operator

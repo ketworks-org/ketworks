@@ -143,7 +143,7 @@ class _Problem:
         object.__setattr__(self, name, int(n))
 
     def graph(self):
-        """NetKet spatial graph, which the operators do not expose.
+        """NetKet graph of the lattice, which the operators do not expose.
 
         Edge colors distinguish the couplings.
         """
