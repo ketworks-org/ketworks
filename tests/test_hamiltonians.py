@@ -23,6 +23,12 @@ class HamiltonianTests(unittest.TestCase):
         cls.registry = benchmarks()
         cls.entries = json.loads((ROOT / "ketworks/hamiltonians.json").read_text())
 
+    def test_documentation_covers_the_public_interface(self):
+        page = (ROOT / "pages/python.md").read_text()
+        names = [f"kw.{n}(" for n in kw.__all__ if n != "models"]
+        names += [f"`kw.models.{n}`" for n in (*kw.models.MODELS, "Heisenberg")]
+        self.assertEqual([n for n in names if n not in page], [])
+
     def test_reference_operators(self):
         # Determine each pair by minimum-image distance, independently of the generator.
         expected = {

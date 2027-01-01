@@ -20,7 +20,7 @@ license-files = ["LICENSE"]
 
 [project.urls]
 Homepage = "https://ketworks.org"
-Documentation = "https://github.com/ketworks-org/ketworks/blob/main/docs/hamiltonians.md"
+Documentation = "https://ketworks.org/python/"
 Source = "https://github.com/ketworks-org/ketworks"
 Issues = "https://github.com/ketworks-org/ketworks/issues"
 

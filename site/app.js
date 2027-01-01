@@ -405,6 +405,20 @@ function renderWiki() {
 function currentRows() {
   return sortRows(filterRows(dataset.results, {benchmarkId: $('system-select').value, methodClass: $('class-filter').value, query: $('search').value}), sort.key, sort.direction);
 }
+// Code that loads this Hamiltonian with the ketworks package, with a button that copies it.
+function pythonSnippet(id) {
+  const value = text('dd', '', 'python-snippet');
+  const code = text('pre', `import ketworks as kw\nH = kw.benchmark("${id}").hamiltonian(backend="netket")`);
+  const copy = text('button', 'Copy', 'text-link'); copy.type = 'button';
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(code.textContent); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy failed'; }
+    setTimeout(() => { copy.textContent = 'Copy'; }, 1500);
+  });
+  const guide = text('a', 'How to use it', 'text-link'); guide.href = 'python/';
+  const actions = text('p', ''); actions.append(copy, guide);
+  value.append(code, actions);
+  return value;
+}
 function renderResults() {
   const b = dataset.benchmarks.find(b => b.id === $('system-select').value); if (!b) return;
   $('system-name').textContent = `${b.family} · ${b.part}`; const back = document.querySelector('#board-detail .back-link'); if (back) { back.href = partLink(b.family, b.part); back.textContent = `All instances: ${b.family} · ${b.part}`; }
@@ -434,6 +448,7 @@ function renderResults() {
     file.download = b.short_id + '.json';
     const value = text('dd', ''); value.append(file);
     dl.append(text('dt', 'Operator'), value);
+    dl.append(text('dt', 'Python'), pythonSnippet(b.short_id));
     conventions.append(text('p', 'Result key'), text('code', b.id, 'key'));
   }
   $('system-definition').append(dl, conventions);

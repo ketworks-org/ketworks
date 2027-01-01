@@ -1,7 +1,11 @@
 """Integration checks against native NetKet. Run on CPU in a separate CI job."""
 
+from contextlib import redirect_stdout
 from fractions import Fraction
 from importlib.util import find_spec
+from io import StringIO
+from pathlib import Path
+import re
 import unittest
 
 import ketworks as kw
@@ -363,6 +367,25 @@ class NativeOperators(unittest.TestCase):
         psi = np.asarray(state.to_array())
         target = np.vdot(psi, reference_matrix(problem, op.hilbert) @ psi)
         np.testing.assert_allclose(state.expect(op).mean, target, rtol=1e-6)
+
+    def test_examples_of_the_documentation(self):
+        """Run every Python block of the page in order, as a reader would."""
+        page = Path(__file__).resolve().parents[1] / "pages/python.md"
+        names, results = {}, []
+        for block in re.findall(r"^```python\n(.*?)^```$", page.read_text(), re.M | re.S):
+            with redirect_stdout(StringIO()) as printed:
+                exec(compile(block, str(page), "exec"), names)
+            results.append((block, dict(names), printed.getvalue()))
+        (trained,) = [n for block, n, _ in results if "driver.run" in block]
+        self.assertEqual(trained["match"].id, "KW-0126")
+        # Exact ground-state energy per site of the 16-spin chain
+        self.assertLess(abs(trained["per_site"] + 0.4463935), 1e-3)
+        self.assertLess(trained["error"], 2e-4)
+        (kagome,) = [n for block, n, _ in results if "nk.graph.Kagome" in block]
+        self.assertEqual((kagome["match"].id, kagome["match"].exact), ("KW-0146", False))
+        self.assertAlmostEqual(kagome["match"].scale, 4)
+        (block, printed), = [(b, out) for b, _, out in results if "kw.nearest" in b]
+        self.assertEqual(printed.split("\n")[:-1], re.findall(r"^# (.*)$", block, re.M))
 
     def test_existing_hilbert_space_and_mismatches(self):
         problem = kw.benchmark("KW-0004")

@@ -23,6 +23,13 @@ def parts_of(benchmarks):
     return sorted(seen, key=lambda p: PART_ORDER.index(p) if p in PART_ORDER else len(PART_ORDER) + seen.index(p))
 
 
+# Pages outside Ketbook: file in pages/, title, description and the area of the site that colors them.
+PAGES = {
+    "python": ("Python package", "Load Ketboard Hamiltonians in Python, match your own NetKet operator, and compare energies.", "board"),
+    "about": ("About", "Ketworks: what it is, how to contribute, and who supports it.", "home"),
+}
+
+
 def nav_html(index, registry, prefix="", current=None):
     """Site-wide left navigation: collapsed sections of wiki pages and Ketboard instances, open only where the reader is."""
     def group(title, href, key, sections, area):
@@ -57,12 +64,13 @@ def nav_html(index, registry, prefix="", current=None):
                     f'<a href="{prefix}#benchmarks?family={quote(family)}&amp;part={quote(part)}" data-part="{html.escape(part)}">{html.escape(part)}</a>' for part in parts) + "</span>")
         if links:
             board_sections.append((title, links, False))
+    python = f'<div class="nav-group" data-area="board"><p class="nav-title"><a href="{prefix}python/" data-nav="python"' + (' aria-current="page"' if current == "python" else "") + '>Python package</a></p></div>'
     contribute = (f'<div class="nav-group" data-area="contribute"><p class="nav-title"><a href="{prefix}#contribute" data-nav="contribute">Contribute</a></p>'
                   f'<a href="{prefix}#submit" data-nav="submit">Submit a result</a>'
                   '<a href="https://github.com/ketworks-org/ketworks/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribution guide ↗</a>'
                   '<a href="https://github.com/ketworks-org/ketworks" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>')
     about = f'<div class="nav-group" data-area="home"><p class="nav-title"><a href="{prefix}about/" data-nav="about"' + (' aria-current="page"' if current == "about" else "") + f'>About</a></p><p class="nav-title"><a href="{prefix}#settings" data-nav="settings">Settings</a></p></div>'
-    return group("Ketbook", prefix + "#wiki", "wiki", wiki_sections, "wiki") + group("Ketboard", prefix + "#benchmarks", "benchmarks", board_sections, "board") + contribute + about
+    return group("Ketbook", prefix + "#wiki", "wiki", wiki_sections, "wiki") + group("Ketboard", prefix + "#benchmarks", "benchmarks", board_sections, "board") + python + contribute + about
 
 
 SUPPORTERS = (("https://www.epfl.ch/labs/cqsl/", "logo-cqsl.svg", "CQSL", "Computational Quantum Science Laboratory"),
@@ -88,11 +96,12 @@ def render_content(root, destination, registry):
     # Energy tables are generated from the current Ketboard entries and reference energies (nqsbot/energies.py).
     tables = Tables(root, registry)
     articles = [{**page, "markdown": tables.expand((root / "wiki" / (page["slug"] + ".md")).read_text())} for page in index]
-    if "about" in seen:
-        raise ValueError("The slug 'about' is reserved for the About page")
-    about = root / "pages/about.md"
-    if about.exists():
-        articles.append({"slug": "about", "title": "About", "section": "", "summary": "Ketworks: what it is, how to contribute, and who supports it.", "markdown": about.read_text()})
+    if seen & PAGES.keys():
+        raise ValueError(f"Slugs reserved for other pages: {sorted(seen & PAGES.keys())}")
+    for slug, (title, summary, _) in PAGES.items():
+        source = root / f"pages/{slug}.md"
+        if source.exists():
+            articles.append({"slug": slug, "title": title, "section": "", "summary": summary, "markdown": source.read_text()})
     equations = {"hero": r"E_\theta = \frac{\langle\Psi_\theta|H|\Psi_\theta\rangle}{\langle\Psi_\theta|\Psi_\theta\rangle} \geq E_0"}
     equations.update({key: value["hamiltonian_latex"] for key, value in registry.items() if "hamiltonian_latex" in value})
     equations.update({key + ":parameters": value["parameters_latex"] for key, value in registry.items() if "parameters_latex" in value})
@@ -103,11 +112,14 @@ def render_content(root, destination, registry):
     sections = list(dict.fromkeys(page["section"] for page in index))
     for article in rendered["articles"]:
         slug = article["slug"]
-        if slug == "about":
-            values = {"TITLE": "About", "DESCRIPTION": html.escape(article["summary"], quote=True), "SLUG": "about", "NAV": nav_html(index, registry, "../", "about"), "CONTENT": article["html"]}
+        if slug in PAGES:
+            values = {"TITLE": html.escape(article["title"]), "DESCRIPTION": html.escape(article["summary"], quote=True), "SLUG": slug, "AREA": PAGES[slug][2], "NAV": nav_html(index, registry, "../", slug), "CONTENT": article["html"]}
             page_html = re.sub(r"\{\{([A-Z_]+)\}\}", lambda match: values[match[1]], (root / "site/page.template.html").read_text())
-            (destination / "about").mkdir(parents=True, exist_ok=True)
-            (destination / "about/index.html").write_text(page_html.replace("<!--SUPPORTERS_LARGE-->", supporters_html("../").replace('class="supporters"', 'class="supporters supporters-large"')).replace("<!--SUPPORT-->", ""))
+            # About shows the supporters large, inside the article. Other pages have the strip above the footer.
+            large = supporters_html("../").replace('class="supporters"', 'class="supporters supporters-large"') if slug == "about" else ""
+            small = "" if slug == "about" else supporters_html("../")
+            (destination / slug).mkdir(parents=True, exist_ok=True)
+            (destination / slug / "index.html").write_text(page_html.replace("<!--SUPPORTERS_LARGE-->", large).replace("<!--SUPPORT-->", small))
             continue
         toc = "".join(f'<a href="#{h["id"]}" class="toc-{h["level"]}">{html.escape(h["text"])}</a>' for h in article["headings"] if h["level"] == 2)
         status = article.get("status", "draft")
@@ -134,8 +146,8 @@ SITE_URL = os.getenv("KETWORKS_SITE_URL", "https://ketworks.org").rstrip("/")
 
 
 def sitemap(wiki):
-    """The landing page and every Ketbook page; Ketboard views are part of the landing page."""
-    urls = [SITE_URL + "/", SITE_URL + "/about/"] + [f"{SITE_URL}/wiki/{page['slug']}/" for page in wiki]
+    """The landing page, the pages outside Ketbook and every Ketbook page; Ketboard views are part of the landing page."""
+    urls = [SITE_URL + "/"] + [f"{SITE_URL}/{slug}/" for slug in PAGES] + [f"{SITE_URL}/wiki/{page['slug']}/" for page in wiki]
     entries = "".join(f"  <url><loc>{html.escape(url)}</loc></url>\n" for url in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n'
 

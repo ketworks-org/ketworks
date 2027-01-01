@@ -51,6 +51,6 @@ environment, `pip install "ketworks[netket]"` installs both.
 
 New benchmarks come with new releases: `pip install --upgrade ketworks`.
 
-[Documentation](https://github.com/ketworks-org/ketworks/blob/main/docs/hamiltonians.md) ·
+[Documentation](https://ketworks.org/python/) ·
 [Source](https://github.com/ketworks-org/ketworks) ·
 [Ketboard](https://ketworks.org/#benchmarks)
