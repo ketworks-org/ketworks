@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ketworks"
-version = "0.2.0"
+version = "0.3.0"
 description = "Exact lattice Hamiltonians of the Ketboard benchmarks, with optional NetKet operators"
 readme = "docs/pypi.md"
 authors = [{ name = "Ketworks contributors" }]
@@ -23,6 +23,9 @@ Homepage = "https://ketworks.org"
 Documentation = "https://ketworks.org/python/"
 Source = "https://github.com/ketworks-org/ketworks"
 Issues = "https://github.com/ketworks-org/ketworks/issues"
+
+[project.scripts]
+ketworks = "ketworks.__main__:main"
 
 [project.optional-dependencies]
 # Flax 0.12.12 imports a tree registry absent in JAX 0.12.2.

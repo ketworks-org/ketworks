@@ -138,6 +138,39 @@ class EligibilityTests(unittest.TestCase):
             for page in ("about", "python"):
                 self.assertIn(f"<loc>https://ketworks.org/{page}/</loc>", (root / "dist/sitemap.xml").read_text())
 
+    def test_new_entries_reach_the_energy_files_of_the_package(self):
+        entries = json.loads((schema.ROOT / "ketworks/hamiltonians.json").read_text())
+        code = next(e["short_id"] for e in entries if e["benchmark_id"] == BENCHMARK)
+        added = dict(REGISTRY[BENCHMARK], id="new-instance", instance_label="a new instance")
+        reference = {"benchmark_id": BENCHMARK, "method": "Test DMRG", "kind": "upper_bound", "energy_token": "-0.4990(1)", "normalization": "per_site", "unit": REGISTRY[BENCHMARK]["unit"], "source": "Author, arXiv:2601.00002, Table I", "notes": ""}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for folder in ("site", "ketworks", "data/results", "data/proposals", "data/references"):
+                (root / folder).mkdir(parents=True)
+            (root / "ketworks/hamiltonians.json").write_text(json.dumps(entries))
+            (root / "data/benchmarks.json").write_text(json.dumps([*REGISTRY.values(), added]))
+            (root / "data/proposals/2601.00001.json").write_text(json.dumps(record(dict(ROW, benchmark_id=None))))
+
+            def published(name):
+                return json.loads((root / f"dist/energies/{name}.json").read_text())["energies"]
+            build(root)
+            self.assertEqual({p.stem for p in (root / "dist/energies").iterdir()}, {*REGISTRY, "new-instance", *(e["short_id"] for e in entries)})
+            self.assertEqual([published(n) for n in (code, BENCHMARK, "new-instance")], [[], [], []])
+            # A new paper with one result on each instance, and a reference energy
+            path = root / "data/results/2601.00001.json"
+            path.write_text(json.dumps(dict(record(), results=[ROW, dict(ROW, benchmark_id="new-instance")])))
+            (root / "data/references/test.json").write_text(json.dumps({"schema_version": 1, "references": [reference]}))
+            build(root)
+            self.assertEqual(published(code), published(BENCHMARK))
+            self.assertEqual([(r["text"], r["kind"], r["printed"]) for r in published(code)], [("-0.50000(20)", "neural", "-50.000(20)"), ("-0.4990(1)", "upper bound", "-0.4990(1)")])
+            self.assertEqual(published(code)[0]["url"], "https://arxiv.org/abs/2601.00001v1")
+            self.assertEqual([r["kind"] for r in published("new-instance")], ["neural"])
+            # A corrected value replaces the old one
+            path.write_text(json.dumps(record(dict(ROW, energy="-50.010", energy_token="-50.010(20)"))))
+            build(root)
+            self.assertEqual([r["text"] for r in published(code)], ["-0.50010(20)", "-0.4990(1)"])
+            self.assertEqual(published("new-instance"), [])
+
     def test_preview_summary_links_changed_instances_entries_and_pages(self):
         registry = json.dumps(list(REGISTRY.values()))
         path = "data/results/2601.00001.json"

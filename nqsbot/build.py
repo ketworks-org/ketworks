@@ -8,7 +8,7 @@ import shutil
 import subprocess
 from urllib.parse import quote
 
-from .energies import Tables
+from .energies import Tables, instance_files
 from .hamiltonians import definitions, write_definitions
 from .schema import CATEGORIES, ROOT, per_site, validate_tree, variance_per_site
 
@@ -229,6 +229,10 @@ def build(root=ROOT, destination=None):
     write_definitions(destination, documents)
     for key, doc in documents.items():
         registry[key] = {**registry[key], "short_id": doc["short_id"]}
+    # One small file per instance, read by the ketworks package and its command line.
+    (destination / "energies").mkdir()
+    for name, document in instance_files(root, registry).items():
+        (destination / "energies" / f"{name}.json").write_text(json.dumps(document, ensure_ascii=False, separators=(",", ":")) + "\n")
     # Proposal files and extraction artifacts never enter the public payload.
     payload = {"source_ref": source_ref, "benchmarks": [{**b, "hamiltonian_html": equations.get(b["id"]), "parameters_html": equations.get(b["id"] + ":parameters")} for b in registry.values()], "wiki": wiki, "results": rows, "papers": records, "paper_count": len(papers), "categories": CATEGORIES}
     (destination / "data.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
