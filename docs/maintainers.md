@@ -1,6 +1,6 @@
 # Maintaining Ketworks
 
-Notes for maintainers: how the site is deployed and how `main` is protected. Contributors do not need any of this; see [CONTRIBUTING.md](../CONTRIBUTING.md).
+Notes for maintainers: how the site is deployed, how `main` is protected, how benchmark IDs are added and how the Python package is released. Contributors do not need any of this; see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Deployment
 
@@ -19,6 +19,41 @@ GitHub Pages is not used (`PUBLISH_PAGES` unset); Netlify serves the site.
 `main` should only change through pull requests that pass the `validate` check. Protect it under Settings, Branches (or Rules) with: require a pull request before merging; require the status check `validate`; block force pushes and deletion.
 
 While there is a single maintainer, set the number of required approvals to 0 and leave administrators able to bypass. GitHub does not let anyone approve their own pull request, so a required approval with one maintainer blocks every merge. Once there are two or more curators, raise it to 1 and require code-owner review; `.github/ruleset.example.json` holds that stricter ruleset, and the reviewers are listed in `.github/CODEOWNERS`.
+
+## Benchmark IDs
+
+To add or review an ID:
+
+1. Review the instance in [the benchmark catalogue](../data/benchmarks.json).
+   Give the definition a fresh ID in [the mapping](../ketworks/hamiltonians.json).
+   IDs do not encode physical parameters or depend on list order.
+2. Compare every coupling, sector, boundary and unit with the page. The build
+   reads the problem again from the Hamiltonian, geometry and sector of the page
+   (`problem_of`) and rejects any difference or unknown wording. Check
+   the bond list independently. The build computes `source_sha256` from the
+   fields of the source row that state the problem (`SOURCE_FIELDS` in
+   [nqsbot/hamiltonians.py](../nqsbot/hamiltonians.py)) and `operator_sha256` from the expanded `operator`.
+   Both use SHA-256 over JSON with sorted object keys, ASCII escapes and
+   separators `(",", ":")`, without a trailing newline. The Python helpers
+   are `nqsbot.hamiltonians.source_fingerprint`,
+   `ketworks.catalogue.fingerprint` and `problem.spec()`.
+3. Run `python -m nqsbot.schema`, `python -m unittest discover -s tests`,
+   `npm test` and `python -m nqsbot.build`. Check the downloaded file and
+   both links in the PR preview.
+
+A change to one of these fields requires review even if it is editorial.
+Links, categories and descriptions can change freely. Update the source digest only after checking the correspondence again.
+Published IDs keep their original key and operator. Assign a new ID to a
+different physical problem.
+
+## Releasing the package
+
+The catalogue ships inside the package, so new IDs reach users with a new release.
+
+1. Raise `version` in [pyproject.toml](../pyproject.toml) in a pull request and merge it.
+   PyPI never accepts the same version twice.
+2. On GitHub, publish a release whose tag is `v` followed by that version, such as `v0.1.0`.
+   The [release workflow](../.github/workflows/release.yml) tests the package and uploads it.
 
 ## The arXiv bot
 

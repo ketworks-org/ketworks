@@ -4,7 +4,7 @@ import netket as nk
 import numpy as np
 
 from .compare import SINGLE, Expansion, add_boson_hop
-from .models import TV, BoseHubbard, Hubbard, Ising
+from .models import TV, BoseHubbard, Hubbard, Ising, _Exchange
 
 
 def graph(problem):
@@ -12,7 +12,7 @@ def graph(problem):
     return nk.graph.Graph(edges=edges, n_nodes=problem.sites)
 
 
-def _space(problem):
+def hilbert(problem):
     n = problem.sites
     if isinstance(problem, Hubbard):
         # NetKet's first spin block has sz = -1, whereas the download lists up first.
@@ -29,37 +29,68 @@ def _space(problem):
     return nk.hilbert.Spin(0.5, N=n, total_sz=float(problem.sz))
 
 
-def hamiltonian(problem, hilbert=None):
-    expected = _space(problem)
-    if hilbert is None:
-        hilbert = expected
-    elif hilbert != expected:
+def _sign_rule(problem):
+    """For each coupling, whether its bonds join the two sublattices of the first one."""
+    bonds = [(i, j, c) for i, j, c, _ in problem._bonds()]
+    links = [[] for _ in range(problem.sites)]
+    for i, j, c in bonds:
+        if c == 0:
+            links[i].append(j)
+            links[j].append(i)
+    side = [None] * problem.sites
+    for root in range(problem.sites):
+        stack = [root] if side[root] is None else []
+        side[root] = side[root] or 0
+        while stack:
+            i = stack.pop()
+            for j in links[i]:
+                if side[j] is None:
+                    side[j] = 1 - side[i]
+                    stack.append(j)
+    joins = [set() for _ in problem._weights()]
+    for i, j, c in bonds:
+        joins[c].add(side[i] != side[j])
+    if joins[0] != {True} or any(len(x) > 1 for x in joins):
+        raise ValueError("The sign rule needs two sublattices")
+    return [True in x for x in joins]
+
+
+def hamiltonian(problem, space=None, sign_rule=False):
+    expected = hilbert(problem)
+    if space is None:
+        space = expected
+    elif space != expected:
         raise ValueError("Incompatible Hilbert space or sector")
+    if sign_rule and not isinstance(problem, _Exchange):
+        raise ValueError("The sign rule applies to exchange models")
     g = graph(problem)
     if isinstance(problem, Ising):
-        return nk.operator.IsingJax(hilbert, g, h=float(problem.h), J=-1.0)
+        return nk.operator.IsingJax(space, g, h=float(problem.h), J=-1.0)
     if isinstance(problem, BoseHubbard):
-        return nk.operator.BoseHubbardJax(hilbert, g, U=float(problem.U), J=1.0)
+        return nk.operator.BoseHubbardJax(space, g, U=float(problem.U), J=1.0)
 
     weights = [float(w) for w in problem._weights()]
     hopping = {(i, j): weights[c] * s for i, j, c, s in problem._bonds()}
     if isinstance(problem, Hubbard):
         t = [hopping[tuple(sorted(e))] for e in g.edges()]
         t = 1.0 if all(x == 1 for x in t) else t
-        return nk.operator.FermiHubbardJax(hilbert, g, t=t, U=float(problem.U))
+        return nk.operator.FermiHubbardJax(space, g, t=t, U=float(problem.U))
     if isinstance(problem, TV):
         terms, coefficients = [], []
         for (i, j), t in hopping.items():
             terms.extend([((i, 1), (j, 0)), ((j, 1), (i, 0))])
             terms.append(((i, 1), (i, 0), (j, 1), (j, 0)))
             coefficients.extend([-t, -t, float(problem.V)])
-        return nk.operator.FermionOperator2ndJax(hilbert, terms, coefficients)
+        return nk.operator.FermionOperator2ndJax(space, terms, coefficients)
 
-    # NetKet Heisenberg acts with Pauli matrices. Disable the automatic
-    # bipartite sign transformation even on the nearest-neighbor model.
+    # NetKet Heisenberg acts with Pauli matrices. Its automatic sign rule depends on the
+    # graph, so always state the rule.
     couplings = [w / 4 for w in weights]
     op = nk.operator.Heisenberg(
-        hilbert, g, J=couplings, sign_rule=[False] * len(couplings)
+        space,
+        g,
+        J=couplings,
+        sign_rule=_sign_rule(problem) if sign_rule else [False] * len(couplings),
     )
     if min(map(abs, couplings)) <= op.mel_cutoff:
         raise ValueError("Exchange too small for NetKet's matrix element cutoff")

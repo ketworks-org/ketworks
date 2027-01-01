@@ -18,7 +18,7 @@ import ketworks as kw
 
 problem = kw.benchmark("KW-0001")
 spec = problem.hamiltonian()                  # exact dictionary: sites, bonds, sector
-H = problem.hamiltonian(backend="netket")     # native NetKet operator
+H = problem.hamiltonian(backend="netket")     # native NetKet operator, with its H.hilbert
 ```
 
 ## Find the benchmark of your own operator
@@ -51,6 +51,6 @@ environment, `pip install "ketworks[netket]"` installs both.
 
 New benchmarks come with new releases: `pip install --upgrade ketworks`.
 
-[Documentation](https://github.com/ketworks-org/ketworks/blob/main/docs/hamiltonians.md) ·
+[Documentation](https://ketworks.org/python/) ·
 [Source](https://github.com/ketworks-org/ketworks) ·
 [Ketboard](https://ketworks.org/#benchmarks)

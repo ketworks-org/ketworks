@@ -1,7 +1,11 @@
 """Integration checks against native NetKet. Run on CPU in a separate CI job."""
 
+from contextlib import redirect_stderr, redirect_stdout
 from fractions import Fraction
 from importlib.util import find_spec
+from io import StringIO
+from pathlib import Path
+import re
 import unittest
 
 import ketworks as kw
@@ -363,6 +367,64 @@ class NativeOperators(unittest.TestCase):
         psi = np.asarray(state.to_array())
         target = np.vdot(psi, reference_matrix(problem, op.hilbert) @ psi)
         np.testing.assert_allclose(state.expect(op).mean, target, rtol=1e-6)
+
+    def test_hilbert_space_and_sign_rule(self):
+        for _, problem in sorted(_catalogue()[0].items()):
+            problem = problem[0]
+            self.assertEqual(problem.hilbert(), problem.hamiltonian(backend="netket").hilbert)
+        for problem, rule in (
+            (kw.models.Heisenberg(L=8, lattice="chain"), "J"),
+            (kw.models.J1J2(L=8, lattice="chain", J2="2/5", sz=1), "J1, J2"),
+            (kw.models.J1J2(L=(4, 3), pbc=(True, False), J2="1/2"), "open"),
+            (kw.models.ShastrySutherland(L=4, J="4/5", sz=5), "dimers"),
+        ):
+            with self.subTest(rule):
+                plain = problem.hamiltonian(backend="netket")
+                signed = problem.hamiltonian(backend="netket", sign_rule=True)
+                a, b = plain.to_dense(), signed.to_dense()
+                np.testing.assert_allclose(np.linalg.eigvalsh(a), np.linalg.eigvalsh(b), atol=1e-10)
+                match = kw.identify(signed, problems=[problem])
+                self.assertFalse(match.exact)
+                self.assertAlmostEqual(match.scale, 1)
+                self.assertAlmostEqual(match.shift, 0)
+        # Only the nearest-neighbor model has no positive matrix element left.
+        chain = kw.models.Heisenberg(L=8, lattice="chain")
+        dense = chain.hamiltonian(backend="netket", sign_rule=True).to_dense()
+        self.assertLessEqual((dense - np.diag(np.diag(dense))).max(), 0)
+        for problem in (
+            kw.models.Heisenberg(L=3, lattice="triangular", sz="1/2"),
+            kw.models.Heisenberg(L=5, lattice="chain", sz="1/2"),
+            kw.models.Hubbard(L=4, U=8, n_up=2, n_down=2),
+        ):
+            with self.assertRaisesRegex(ValueError, "sign rule"):
+                problem.hamiltonian(backend="netket", sign_rule=True)
+        with self.assertRaisesRegex(ValueError, "netket"):
+            chain.hamiltonian(sign_rule=True)
+
+    def test_examples_of_the_documentation(self):
+        """Run every Python block of the page in order, as a reader would."""
+        root = Path(__file__).resolve().parents[1]
+        home = (root / "site/index.html").read_text()
+        (example,) = re.findall(r"<code>(import ketworks.*?)</code>", home, re.S)
+        names = {}
+        exec(example, names)
+        self.assertTrue(names["kw"].identify(names["H"]).exact)
+        page = root / "pages/python.md"
+        names, results = {}, []
+        for block in re.findall(r"^```python\n(.*?)^```$", page.read_text(), re.M | re.S):
+            with redirect_stdout(StringIO()) as printed, redirect_stderr(StringIO()):
+                exec(compile(block, str(page), "exec"), names)
+            results.append((block, dict(names), printed.getvalue()))
+        (trained,) = [n for block, n, _ in results if "driver.run" in block]
+        self.assertEqual(trained["problem"].id, "KW-0126")
+        # Exact ground-state energy per site of the 16-spin chain
+        self.assertLess(abs(trained["per_site"] + 0.4463935), 1e-3)
+        self.assertLess(trained["error"], 2e-4)
+        (kagome,) = [n for block, n, _ in results if "nk.graph.Kagome" in block]
+        self.assertEqual((kagome["match"].id, kagome["match"].exact), ("KW-0146", False))
+        self.assertAlmostEqual(kagome["match"].scale, 4)
+        (block, printed), = [(b, out) for b, _, out in results if "kw.nearest" in b]
+        self.assertEqual(printed.split("\n")[:-1], re.findall(r"^# (.*)$", block, re.M))
 
     def test_existing_hilbert_space_and_mismatches(self):
         problem = kw.benchmark("KW-0004")

@@ -11,39 +11,19 @@ Spin, Hubbard, t–V and Bose–Hubbard instances on lattices have [short benchm
 
 Pages are marked as drafts until a maintainer has reviewed them.
 
-## Python interface
+## Python package
 
-Run `pip install ketworks`. The default Hamiltonian
-is an exact, JSON-compatible dictionary. It needs no numerical libraries.
+`pip install ketworks` gives you the Hamiltonian of any benchmark from its ID, and finds the benchmark that matches an operator of your own.
 
 ```python
 import ketworks as kw
 
 problem = kw.benchmark("KW-0001")
-operator = problem.hamiltonian()
-assert kw.identify(operator).id == "KW-0001"
-other = problem.replace(L=20, J2=0.45)
+H = problem.hamiltonian(backend="netket")    # without backend: an exact dictionary, no NetKet needed
+match = kw.identify(H)                       # also in other units, site orders and sign rules
 ```
 
-With NetKet installed, request a native operator explicitly.
-
-```python
-H = problem.hamiltonian(backend="netket")
-```
-
-Compare Hamiltonians however they were written, or find the benchmark behind your own operator.
-
-```python
-kw.distance(H, problem)        # Hilbert–Schmidt distance, 0.0
-match = kw.identify(H)         # search across conventions and numerical tolerances
-assert match.exact             # this example uses the benchmark convention
-problem.check_hamiltonian(H)   # raise ValueError on a strict mismatch
-match.energy_per_site(E)       # total energy E of H, as listed on Ketboard
-kw.nearest(H)                  # closest benchmarks, if there is no match
-```
-
-See [NetKet installation and conventions](docs/hamiltonians.md#use-an-existing-netket-workflow)
-for supported versions, spin normalization, fermion ordering and sector checks.
+**[Documentation](https://ketworks.org/python/)** with a complete NetKet example and the reference. Its source is [`pages/python.md`](pages/python.md). The exact definitions are in [Hamiltonians and conventions](docs/hamiltonians.md).
 
 ## Contributing
 
@@ -73,9 +53,11 @@ This needs Python 3.12 and Node.js 22. The build renders LaTeX with KaTeX and wr
 | `site/` | Page templates, styles and scripts; `site/search.mjs` reads Ketboard search queries |
 | `site/search-model/`, `tagger/` | The learned search tagger: its weights, and the code that trains it ([tagger/README.md](tagger/README.md)) |
 | `nqsbot/` | Validation, paper metadata from arXiv, and the site build |
-| `pages/` | Pages outside Ketbook, such as About |
+| `ketworks/` | The Python package, with the mapping from IDs to Hamiltonians |
+| `pages/` | Pages outside Ketbook: the Python documentation and About |
+| `docs/hamiltonians.md` | Hamiltonians, file format and operator conventions |
 | `brand/` | The Ketworks mark, avatar and social-preview image; supporter logos in `brand/supporters/` |
-| `docs/maintainers.md` | Deployment and repository rules |
+| `docs/maintainers.md` | Deployment, repository rules, benchmark IDs and package releases |
 
 ## Support
 

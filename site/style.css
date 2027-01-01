@@ -32,6 +32,8 @@ p{margin-top:0}
 [data-area=wiki]{--area:var(--red);--area-ink:#b32a1f;--mark-radius:0;--mark-clip:none}
 [data-area=board]{--area:var(--blue);--area-ink:var(--blue);--mark-radius:50%;--mark-clip:none}
 [data-area=contribute]{--area:var(--yellow);--area-ink:var(--ochre);--mark-radius:0;--mark-clip:polygon(50% 0,100% 100%,0 100%)}
+/* The Python package has the closing bracket of the logo. */
+[data-area=python]{--area:var(--ink);--area-ink:var(--ink);--mark-radius:0;--mark-clip:polygon(15% 0,50% 0,90% 50%,50% 100%,15% 100%,55% 50%)}
 [data-area=home]{--area:var(--ink);--area-ink:var(--ink);--mark-radius:0;--mark-clip:none}
 .eyebrow.mark:before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;background:var(--area);border-radius:var(--mark-radius);clip-path:var(--mark-clip);vertical-align:-1px}
 .dot{color:var(--area)}
@@ -74,13 +76,15 @@ main{max-width:1240px;margin:auto;padding:0 56px}.view{padding-bottom:80px}.inte
 .hero-footnote{font:700 9.5px/1.5 var(--display);text-transform:uppercase;letter-spacing:.2em;margin:46px 0 0;color:var(--muted)}
 .logo-plate{border:2px solid var(--ink);max-width:420px;width:100%;justify-self:end;align-self:start;margin-top:96px}.logo-plate svg{display:block;width:100%}
 .name-block{display:grid;grid-template-columns:48px 1fr;gap:22px;align-items:start;padding:24px 0;border-top:2px solid var(--ink)}.name-block+.name-block{border-top-width:1px;border-color:var(--line)}
-.name-mark{width:48px;height:48px;margin-top:10px}.name-mark.square{background:var(--red)}.name-mark.circle{background:var(--blue);border-radius:50%}.name-mark.triangle{background:var(--yellow);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.name-mark{width:48px;height:48px;margin-top:10px}.name-mark.square{background:var(--red)}.name-mark.circle{background:var(--blue);border-radius:50%}.name-mark.triangle{background:var(--yellow);clip-path:polygon(50% 0,100% 100%,0 100%)}.name-mark.bracket{background:var(--ink);clip-path:var(--mark-clip)}
 .project-name{font-size:clamp(64px,7.4vw,104px);font-weight:900;letter-spacing:-.045em;line-height:.95;margin:6px 0 14px}.project-lede{font-size:19px;line-height:1.45;color:var(--secondary);margin:0 0 30px;max-width:540px}
 .name-block h1,.name-block h2{font-size:clamp(38px,3.8vw,54px);font-weight:900;letter-spacing:-.05em;line-height:1;margin:0 0 10px}.name-block p{font-size:17px;line-height:1.5;color:var(--secondary);margin:0;max-width:520px}.name-block p.board-stats,.board-stats{font:13px/1.4 var(--mono);color:var(--muted);margin:10px 0 0}.lede+.board-stats{margin:-14px 0 28px}.name-block:hover h1,.name-block:hover h2{color:var(--area-ink)}.name-block:hover .name-mark{transform:translateX(4px)}
 .hero-note{font-size:15.5px;color:var(--muted);margin:24px 0 0;max-width:560px;border-top:2px solid var(--ink);padding-top:18px}
 .manifesto{display:grid;grid-template-columns:100px 1fr 240px;gap:25px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:27px 0;align-items:center}
 .section-number{font:12px/1 var(--mono)}.manifesto p{font:700 25px/1.25 var(--display);letter-spacing:-.03em;margin:0}.manifesto-note{font-size:14px;font-style:italic;color:var(--muted)}
 
+/* Landing: the Python package */
+.home-code{margin:0 0 14px;padding:18px 22px;font-size:13.5px}
 /* Landing: contents of the book */
 .section-top{display:flex;justify-content:space-between;align-items:end;margin:64px 0 26px}.section-top h2{margin:0}.section-top .eyebrow{margin-bottom:12px}
 .book-contents{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
@@ -138,6 +142,7 @@ input,select,textarea{border:1px solid var(--ink);background:var(--white);paddin
 .definition{border:2px solid var(--ink);border-left:8px solid var(--blue);padding:25px 28px;margin-bottom:40px;background:var(--white)}
 .definition-head{display:flex;justify-content:space-between;align-items:start;gap:24px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:22px}.definition-head .eyebrow{margin-bottom:8px}.definition-head h2{font-size:30px;margin-bottom:6px}.instance-label{font:500 15px/1.4 var(--display);color:var(--muted);margin:0}
 .definition dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:13px 15px;font-size:15px;margin:0}.definition dt{font:700 10px/1.6 var(--display);text-transform:uppercase;letter-spacing:.12em}.definition dd{margin:0;overflow:auto}.definition .katex-display{margin:0;text-align:left}.definition .katex-display>.katex{text-align:left}
+.python-snippet pre{margin:0;padding:14px 18px}.python-snippet p{display:flex;gap:22px;margin:10px 0 0}.python-snippet button{border:0;background:transparent;color:inherit;padding:0;cursor:pointer}
 .instance-conventions{border-top:1px solid var(--line);margin-top:22px;padding-top:15px;font-size:14px}.instance-conventions summary{font:700 11px/1.5 var(--display);cursor:pointer}.instance-conventions p{margin:14px 0 0;color:var(--muted)}
 #system-wiki,#add-like{display:inline-block;margin-top:18px;margin-right:24px}
 
@@ -194,6 +199,7 @@ pre{white-space:pre;overflow:auto;font-size:12.5px;background:var(--sand);paddin
 .article-content p{margin-bottom:20px}.article-content a{color:#b32a1f;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.article-content a:hover{color:#7d1a12;text-decoration-thickness:2px}
 .article-content strong{font-weight:600}.article-content em{font-style:italic}
 .article-content code{font-size:.82em;background:var(--sand);padding:2px 5px}
+.article-content pre{margin:0 0 26px;padding:18px 22px;font-size:13.5px}.article-content pre code{font-size:inherit;background:none;padding:0}
 .article-content .katex-display{overflow-x:auto;overflow-y:hidden;padding:22px 16px;background:var(--sand);font-size:.98em;margin:24px 0;border-left:3px solid var(--ink)}.article-content .katex{font-size:1.06em}
 .article-content ul,.article-content ol{padding-left:24px;margin-bottom:20px}.article-content li{margin-bottom:8px}.article-content li::marker{font-family:var(--mono);font-size:.85em;color:var(--muted)}
 .article-content h2:has(+ ul) + ul,.article-content h2 + p + ul{margin-top:0}

@@ -143,27 +143,37 @@ class _Problem:
         object.__setattr__(self, name, int(n))
 
     def graph(self):
-        """NetKet spatial graph. Edge colors distinguish the couplings."""
+        """NetKet graph of the lattice. Edge colors distinguish the couplings."""
         from ._netket import graph
 
         return graph(self)
 
-    def hamiltonian(self, *, backend="spec", hilbert=None):
+    def hilbert(self):
+        """NetKet Hilbert space with the sector: H.hilbert, without building the operator H."""
+        from ._netket import hilbert
+
+        return hilbert(self)
+
+    def hamiltonian(self, *, backend="spec", hilbert=None, sign_rule=False):
         """Return the exact operator dictionary or opt into a native NetKet operator.
 
         The default is the operator section of the JSON download. Only
-        backend="netket" accepts an existing NetKet Hilbert space.
+        backend="netket" accepts an existing NetKet Hilbert space and the sign rule.
+
+        sign_rule=True rotates the spins of one sublattice by π about z (Marshall's rule), so
+        that a wave function without signs can describe an antiferromagnet. The energies do
+        not change. The nearest-neighbor bonds must join two sublattices.
         """
         if backend == "spec":
-            if hilbert is not None:
-                raise ValueError('hilbert requires backend="netket"')
+            if hilbert is not None or sign_rule:
+                raise ValueError('hilbert and sign_rule require backend="netket"')
             return self.spec()
         if backend != "netket":
             raise ValueError('Expected backend="spec" or backend="netket"')
 
         from ._netket import hamiltonian
 
-        return hamiltonian(self, hilbert)
+        return hamiltonian(self, hilbert, sign_rule)
 
     def check_hamiltonian(self, operator):
         """Check an exact operator dictionary or a supported NetKet operator."""
