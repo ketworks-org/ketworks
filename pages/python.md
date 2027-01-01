@@ -1,6 +1,6 @@
 # Ketworks in Python
 
-The `ketworks` package gives you the Hamiltonian of a [Ketboard](../#benchmarks) benchmark from its short ID, and finds the benchmark that matches an operator of your own. It covers 262 lattice instances and works offline. [NetKet](https://www.netket.org) is optional.
+The `ketworks` package gives you the Hamiltonian of a [Ketboard](../#benchmarks) benchmark from its short ID, and finds the benchmark that matches an operator of your own. It covers 262 lattice instances. Hamiltonians work offline, and published energies are read from this site. [NetKet](https://www.netket.org) is optional.
 
 ## Install
 
@@ -73,6 +73,32 @@ One run printed −0.44625 ± 0.00004. The exact energy is −0.446394 per site,
 
 If your energy is for a paper, [submit it](../#submit).
 
+## Get published energies
+
+`energies` returns what is recorded for a benchmark: the neural quantum states on Ketboard and the energies of other methods, such as exact diagonalization or DMRG. They are in the unit of the page, lowest first.
+
+```python
+problem = kw.benchmark("KW-0036")            # J1-J2 model on 4 × 4 sites
+for entry in problem.energies():
+    print(entry.text, entry.kind, entry.method, entry.source)
+
+lowest = problem.energies()[0]
+lowest.energy, lowest.error                  # numbers, to compare with your own
+lowest.url                                   # the paper
+```
+
+The same from the command line:
+
+```sh
+ketworks energies KW-0036
+ketworks energies KW-0001 --only references
+ketworks energies KW-0001 --json
+```
+
+`kind` is `"neural"` for a neural quantum state. Other methods are `"exact"`, `"upper bound"` if the energy is variational, or `"estimate"` if it is not, such as an extrapolation. An estimate can lie below the exact energy.
+
+`kw.energies` and the command also accept the key of an instance without an ID, such as `mol-be-isolated-atom-s0`. The key is at the top of its page. Each call reads the current data from ketworks.org, so it needs a connection.
+
 ## Match your own operator
 
 If your script builds its own operator, `kw.identify` finds the benchmark and converts the energy. It accepts a different unit of energy, a constant shift, another numbering of the sites and other signs of the basis states. `match.exact` is true only if nothing had to be converted.
@@ -128,6 +154,7 @@ kagome = kw.models.Heisenberg(L=6, lattice="kagome", sz=18)
 | Function | Result |
 | --- | --- |
 | `kw.benchmark(code)` | The problem with this ID, such as `"KW-0001"`. |
+| `kw.energies(benchmark)` | The published energies of a problem, an ID or a Ketboard key, lowest first. |
 | `kw.identify(operator)` | A match with a benchmark in any convention. Raises `ValueError` if there is none. |
 | `kw.nearest(operator, n=3)` | The `n` closest benchmarks on the same sites and sector, as `(problem, distance, scale)`. |
 | `kw.distance(a, b)` | Hilbert–Schmidt distance $\sqrt{\operatorname{Tr}\lvert A-B\rvert^2/D}$ in the unit of the operators. Conventions matter here. |
@@ -162,8 +189,19 @@ All arguments are given by name. `ShastrySutherland` exists only on the periodic
 | `problem.hamiltonian(backend="netket")` | The NetKet operator. Options: `hilbert`, to use the Hilbert space of an existing state, and `sign_rule=True`, for Marshall's sign rule in exchange models with two sublattices. |
 | `problem.hilbert()` | The same Hilbert space as `H.hilbert`, without building the operator. |
 | `problem.graph()` | The NetKet graph of a lattice model, for samplers and networks. Edge colors number the couplings. |
+| `problem.energies()` | The published energies, as `kw.energies(problem)`. |
 | `problem.replace(**changes)` | A new problem with other parameters. |
 | `problem.check_hamiltonian(operator)` | Nothing if the operator is the same. Raises `ValueError` otherwise. |
+
+### Energies
+
+| Attribute | Value |
+| --- | --- |
+| `entry.energy`, `entry.error` | Numbers. The error is `None` if none is given. |
+| `entry.text` | The energy with its error bar, such as `"-0.49755(1)"`. |
+| `entry.kind` | `"neural"`, `"exact"`, `"upper bound"` or `"estimate"`. |
+| `entry.method`, `entry.source`, `entry.url` | The method, the citation and the link to the paper. |
+| `entry.unit` | The unit and normalization, such as `"J1 per site"`. |
 
 ### Matches
 

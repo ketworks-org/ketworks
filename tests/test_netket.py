@@ -412,6 +412,8 @@ class NativeOperators(unittest.TestCase):
         page = root / "pages/python.md"
         names, results = {}, []
         for block in re.findall(r"^```python\n(.*?)^```$", page.read_text(), re.M | re.S):
+            if ".energies()" in block:
+                continue  # Needs the site data, see test_energies.py
             with redirect_stdout(StringIO()) as printed, redirect_stderr(StringIO()):
                 exec(compile(block, str(page), "exec"), names)
             results.append((block, dict(names), printed.getvalue()))

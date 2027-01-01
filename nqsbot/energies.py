@@ -103,6 +103,60 @@ def verdict(diff, sigma):
     return "neural lower" if diff < 0 else "other lower"
 
 
+def full_method(row):
+    """The method and its variant, without repeating the name."""
+    return row["variant"] if row["method"].casefold() in row["variant"].casefold() else f"{row['method']}, {row['variant']}"
+
+
+def with_error(energy, error, bound=False):
+    """A value with its error bar as Ketboard writes it (withErrorBar in site/leaderboard.mjs)."""
+    if error is None:
+        return energy
+    if bound:
+        return f"{energy} ± <{error}"
+    decimals = len(energy.split(".")[1]) if "." in energy else 0
+    digits = Decimal(error).scaleb(decimals)
+    if digits > 0 and digits == digits.to_integral():
+        return f"{energy}({int(digits)})"
+    return f"{energy} ± {error}"
+
+
+def instance_files(root, registry):
+    """The energies of every instance for the ketworks package, by key and by short ID."""
+    rows = {key: [] for key in registry}
+    for path in sorted((root / "data/results").glob("*.json")):
+        record = json.loads(path.read_text())
+        paper = record["paper"]
+        for row in record["results"]:
+            energy, error = per_site(row, registry)
+            bound = row["uncertainty_type"] == "upper_bound"
+            rows[row["benchmark_id"]].append({
+                "energy": energy, "error": error, "text": with_error(energy, error, bound), "kind": "neural",
+                "method": full_method(row),
+                "source": f"{short_authors(paper['authors'])}, arXiv:{paper['id']}", "url": f"https://arxiv.org/abs/{paper['id']}",
+                "error_type": row["uncertainty_type"], "method_class": row["method_class"], "printed": row["energy_token"],
+                "location": row["source_location"], "title": paper["title"], "published": paper["published"][:10]})
+    for path in sorted((root / "data/references").glob("*.json")):
+        for reference in json.loads(path.read_text())["references"]:
+            energy, error = per_site(reference_row(reference), registry)
+            match = re.search(r"arXiv:([^\s,;)]+)", reference["source"])
+            rows[reference["benchmark_id"]].append({
+                "energy": energy, "error": error, "text": with_error(energy, error), "kind": KIND[reference["kind"]],
+                "method": reference["method"], "source": reference["source"], "url": match and f"https://arxiv.org/abs/{match[1]}",
+                "printed": reference["energy_token"], "notes": reference["notes"]})
+    files = {}
+    for key, b in registry.items():
+        per = {"system": "total energy"}.get(b.get("per"), f"per {b.get('per') or 'site'}")
+        document = {"schema_version": 1, "id": b.get("short_id"), "benchmark_id": key,
+                    "title": " · ".join((b["family"], b["part"], b["instance_label"])),
+                    "unit": f"{b['unit']}, {per}" if per == "total energy" else f"{b['unit']} {per}",
+                    "energies": sorted(rows[key], key=lambda r: Decimal(r["energy"]))}
+        files[key] = document
+        if b.get("short_id"):
+            files[b["short_id"]] = document
+    return files
+
+
 class Tables:
     def __init__(self, root, registry):
         self.registry = registry
@@ -112,9 +166,8 @@ class Tables:
             source = f"{short_authors(record['paper']['authors'])}, arXiv:{record['paper']['id']}"
             for row in record["results"]:
                 energy, error = per_site(row, registry)
-                variant = row["variant"] if row["method"].casefold() in row["variant"].casefold() else f"{row['method']}, {row['variant']}"
                 self.entries.setdefault(row["benchmark_id"], []).append(
-                    {"energy": energy, "error": error, "method": variant, "source": source, "paper": record["paper"]["id"], "variant": row["variant"]})
+                    {"energy": energy, "error": error, "method": full_method(row), "source": source, "paper": record["paper"]["id"], "variant": row["variant"]})
         for path in sorted((root / "data/references").glob("*.json")):
             for reference in json.loads(path.read_text())["references"]:
                 energy, error = per_site(reference_row(reference), registry)

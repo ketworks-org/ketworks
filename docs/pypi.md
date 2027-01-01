@@ -8,7 +8,7 @@ for the periodic 10 × 10 J₁–J₂ model at J₂ = 1/2.
 pip install ketworks
 ```
 
-The package needs Python 3.11 or newer and no other library. It works offline.
+The package needs Python 3.11 or newer and no other library. Hamiltonians work offline.
 [NetKet](https://www.netket.org) is optional and gives native operators.
 
 ## Get a benchmark
@@ -31,6 +31,19 @@ match.energy_per_site(E)      # total energy E of H, as listed on Ketboard
 kw.nearest(H)                 # closest benchmarks, if there is no match
 kw.distance(H, problem)       # Hilbert–Schmidt distance
 ```
+
+## Get published energies
+
+```python
+for entry in problem.energies():              # Ketboard and other methods, lowest first
+    print(entry.text, entry.kind, entry.method, entry.source)
+```
+
+```sh
+ketworks energies KW-0001
+```
+
+Energies are read from ketworks.org, so they are always current.
 
 ## Define other problems
 

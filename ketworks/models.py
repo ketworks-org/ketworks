@@ -142,6 +142,12 @@ class _Problem:
             )
         object.__setattr__(self, name, int(n))
 
+    def energies(self):
+        """Current energies on Ketboard and from other methods. See kw.energies."""
+        from .board import energies
+
+        return energies(self)
+
     def graph(self):
         """NetKet graph of the lattice. Edge colors distinguish the couplings."""
         from ._netket import graph

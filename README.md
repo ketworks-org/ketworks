@@ -23,6 +23,8 @@ H = problem.hamiltonian(backend="netket")    # without backend: an exact diction
 match = kw.identify(H)                       # also in other units, site orders and sign rules
 ```
 
+`ketworks energies KW-0001` prints the energies recorded for it, from Ketboard and from other methods.
+
 **[Documentation](https://ketworks.org/python/)** with a complete NetKet example and the reference. Its source is [`pages/python.md`](pages/python.md). The exact definitions are in [Hamiltonians and conventions](docs/hamiltonians.md).
 
 ## Contributing
