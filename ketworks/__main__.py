@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import shutil
 import sys
 
@@ -60,6 +61,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         args.run(args)
+        sys.stdout.flush()
+    except BrokenPipeError:
+        # The reader, such as head, has enough. Keep Python from flushing again on exit.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
     except (ConnectionError, ValueError) as exc:
         sys.exit(f"ketworks: {exc}")
 

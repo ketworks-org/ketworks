@@ -5,6 +5,8 @@ from io import BytesIO, StringIO
 import json
 import os
 import re
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
@@ -103,6 +105,15 @@ class EnergyTests(unittest.TestCase):
             kw.energies("KW-0001")
         with patch("ketworks.board.urlopen", return_value=BytesIO(b'{"schema_version": 2}')), self.assertRaisesRegex(ValueError, "Upgrade"):
             kw.energies("KW-0001")
+
+    def test_a_closed_pipe_is_not_an_error(self):
+        code = ("import json, sys; from io import BytesIO; import ketworks.board as b; from ketworks.__main__ import main; "
+                "data = json.dumps(json.load(sys.stdin)).encode(); b.urlopen = lambda *a, **k: BytesIO(data); main(['energies', 'KW-0001', '--json'])")
+        read, write = os.pipe()
+        os.close(read)
+        with os.fdopen(write, "w") as closed:
+            done = subprocess.run([sys.executable, "-c", code], input=json.dumps(self.files["KW-0001"]), stdout=closed, stderr=subprocess.PIPE, text=True, cwd=ROOT)
+        self.assertEqual((done.returncode, done.stderr), (0, ""))
 
     def test_example_of_the_documentation(self):
         blocks = re.findall(r"^```python\n(.*?)^```$", (ROOT / "pages/python.md").read_text(), re.M | re.S)
