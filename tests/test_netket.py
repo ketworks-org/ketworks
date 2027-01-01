@@ -403,7 +403,13 @@ class NativeOperators(unittest.TestCase):
 
     def test_examples_of_the_documentation(self):
         """Run every Python block of the page in order, as a reader would."""
-        page = Path(__file__).resolve().parents[1] / "pages/python.md"
+        root = Path(__file__).resolve().parents[1]
+        home = (root / "site/index.html").read_text()
+        (example,) = re.findall(r"<code>(import ketworks.*?)</code>", home, re.S)
+        names = {}
+        exec(example, names)
+        self.assertTrue(names["kw"].identify(names["H"]).exact)
+        page = root / "pages/python.md"
         names, results = {}, []
         for block in re.findall(r"^```python\n(.*?)^```$", page.read_text(), re.M | re.S):
             with redirect_stdout(StringIO()) as printed, redirect_stderr(StringIO()):
