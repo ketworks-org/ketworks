@@ -143,13 +143,16 @@ class _Problem:
         object.__setattr__(self, name, int(n))
 
     def graph(self):
-        """NetKet spatial graph. Edge colors distinguish the couplings."""
+        """NetKet spatial graph, which the operators do not expose.
+
+        Edge colors distinguish the couplings.
+        """
         from ._netket import graph
 
         return graph(self)
 
     def hilbert(self):
-        """NetKet Hilbert space of the benchmark, with its sector."""
+        """NetKet Hilbert space with the sector: H.hilbert, without building the operator H."""
         from ._netket import hilbert
 
         return hilbert(self)

@@ -408,7 +408,7 @@ function currentRows() {
 // Code that loads this Hamiltonian with the ketworks package, with a button that copies it.
 function pythonSnippet(id) {
   const value = text('dd', '', 'python-snippet');
-  const code = text('pre', `import ketworks as kw\nproblem = kw.benchmark("${id}")\nhilbert = problem.hilbert()\nH = problem.hamiltonian(backend="netket")`);
+  const code = text('pre', `import ketworks as kw\nproblem = kw.benchmark("${id}")\nH = problem.hamiltonian(backend="netket")\ngraph = problem.graph()`);
   const copy = text('button', 'Copy', 'text-link'); copy.type = 'button';
   copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(code.textContent); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy failed'; }

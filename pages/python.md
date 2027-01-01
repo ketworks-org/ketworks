@@ -25,9 +25,9 @@ import ketworks as kw
 
 problem = kw.benchmark("KW-0001")
 problem.sites                                # 100
-hilbert = problem.hilbert()                  # NetKet Hilbert space with the sector
-graph = problem.graph()                      # NetKet graph
 H = problem.hamiltonian(backend="netket")    # NetKet operator
+H.hilbert                                    # its Hilbert space, with the sector
+graph = problem.graph()                      # NetKet graph, which the operator does not keep
 ```
 
 The total energy of `H` divided by `problem.sites` is the energy on the page. `problem.hamiltonian()` without a backend returns a dictionary with the exact couplings and needs no NetKet.
@@ -47,7 +47,7 @@ problem = kw.benchmark("KW-0126")
 H = problem.hamiltonian(backend="netket", sign_rule=True)
 
 state = nk.vqs.MCState(
-    nk.sampler.MetropolisExchange(problem.hilbert(), graph=problem.graph()),
+    nk.sampler.MetropolisExchange(H.hilbert, graph=problem.graph()),
     nk.models.RBM(alpha=2),
     n_samples=1024,
     seed=1,
@@ -159,8 +159,8 @@ All arguments are given by name. `ShastrySutherland` exists only on the periodic
 | `problem.unit` | The unit of energy. |
 | `problem.hamiltonian()` | A dictionary with the exact bonds, couplings and sector. |
 | `problem.hamiltonian(backend="netket")` | The NetKet operator. Options: `hilbert`, to use the Hilbert space of an existing state, and `sign_rule=True`, for Marshall's sign rule in exchange models with two sublattices. |
-| `problem.hilbert()` | The NetKet Hilbert space with the sector. |
-| `problem.graph()` | The NetKet graph. Edge colors number the couplings. |
+| `problem.hilbert()` | The same Hilbert space as `H.hilbert`, without building the operator. |
+| `problem.graph()` | The NetKet graph, for samplers and networks. The operators do not expose it. Edge colors number the couplings. |
 | `problem.replace(**changes)` | A new problem with other parameters. |
 | `problem.check_hamiltonian(operator)` | Nothing if the operator is the same. Raises `ValueError` otherwise. |
 
